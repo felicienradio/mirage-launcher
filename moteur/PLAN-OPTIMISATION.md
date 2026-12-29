@@ -89,3 +89,26 @@ Les réglages qui gagnent doivent finir dans Mirage : soit comme valeur par déf
 Un tableau des essais (réglage, images par seconde moyennes, 1 % le plus bas, écart avec la référence), la liste de ce
 qui est gardé et de ce qui est rejeté, et les changements proposés pour Mirage dans une branche à part, sans rien
 publier : c'est l'utilisateur qui décide de la mise à jour.
+
+## Résultats du 29/12/2026
+
+PC : AMD EPYC 7543P (machine virtuelle, 4 cœurs / 8 fils), 28 Go de RAM, RTX A4500, 1920x1080, moteur Mirage 9 (Suspect Native 3.1.0).
+Deux endroits de la ville à midi, caméra fixe, 25 s de mesure à chacun, passages alternés. Le processeur est à 100 % ; réduire
+l'image à 30 % ne change rien, donc c'est bien lui qui limite. Moyennes ; sous 3 % d'écart, on ne conclut pas.
+
+| Configuration | ms par image | Images/s | Passages | Remarque |
+|---|---|---|---|---|
+| Qualité d'origine (100 / 100 / 100 %) | 51,4 | 19,5 | 3 | passants / circulation / distance d'affichage |
+| Fluide actuel (50 / 50 / 80 %) : la référence | 44,1 | 22,7 | 6 | 99e centile : 51 ms |
+| AVX2 pour tout le moteur | 44,4 | 22,5 | 3 | aucun gain, rejeté |
+| Moteur sans guet des fils, `opt_level 3`, une seule unité, AVX2 | 46,0 | 21,7 | 3 | aucun gain, retiré de `mirage.py` |
+| Le même avec 8 fils d'enregistrement | 43,2 | 23,1 | 3 | sous le bruit |
+| 25 / 25 / 50 % (moteur modifié) | 37,6 | 26,6 | 6 | |
+| 25 / 25 / 50 % et ray tracing coupé (moteur modifié) | 35,0 | 28,6 | 3 | passages de 31 à 37 ms : non confirmé |
+| **25 / 25 / 30 %, moteur actuel** | **34,0** | **29,4** | 3 | 99e centile : 42 ms ; gardé, « petite config » |
+| 10 / 10 / 30 % et ray tracing coupé (moteur modifié) | 32,0 | 31,3 | 3 | ville très vide |
+
+Pas mesurés sur trois passages : `PC_JOB_ORDER`, `PC_RENDER_LEARN`, `RECORD_SIDE`, `CVV`, PGO.
+
+Sept des huit choix de la page « Moteur (essais) » ne sont lus nulle part dans le moteur natif, donc sans effet : `REBAR_POOLS`,
+`COPIES_AHEAD`, `TIGHT_COPIES`, `TEXTURE_AT_CACHE`, `COPY_MEMO`, `SAFECOPY_AVX2`, `WAIT_SPIN_US`. Seul `RECORD_SIDE` est lu.
