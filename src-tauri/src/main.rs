@@ -1258,7 +1258,29 @@ fn mp_join(app: AppHandle, address: String, password: String, name: String) -> R
     Ok(())
 }
 
+#[link(name = "shell32")]
+extern "system" {
+    fn IsUserAnAdmin() -> i32;
+    fn ShellExecuteW(window: *mut std::ffi::c_void, verb: *const u16, file: *const u16, args: *const u16, dir: *const u16, show: i32) -> isize;
+}
+
+/// Mirage demande les droits administrateur à son ouverture (le moteur en a besoin pour régler le pilote de la carte).
+/// Vrai : Windows a dit oui et une copie de Mirage avec ces droits s'ouvre, celle-ci s'arrête. Sur un non, Mirage continue sans.
+fn ask_admin() -> bool {
+    use std::os::windows::ffi::OsStrExt;
+    if cfg!(debug_assertions) || std::env::args().any(|a| a == "--sans-admin") || unsafe { IsUserAnAdmin() } != 0 {
+        return false;
+    }
+    let Ok(exe) = std::env::current_exe() else { return false };
+    let wide = |s: &std::ffi::OsStr| s.encode_wide().chain(Some(0)).collect::<Vec<u16>>();
+    let (verb, file, args) = (wide("runas".as_ref()), wide(exe.as_os_str()), wide("--sans-admin".as_ref()));
+    unsafe { ShellExecuteW(std::ptr::null_mut(), verb.as_ptr(), file.as_ptr(), args.as_ptr(), std::ptr::null(), 1) > 32 }
+}
+
 fn main() {
+    if ask_admin() {
+        return;
+    }
     tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
         .setup(|app| {
