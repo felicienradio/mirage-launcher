@@ -23,7 +23,7 @@ const TEXT = {
     g_launch: 'Lancement', console: 'Profil de console', consoleX: 'Xbox Series X', consoleS: 'Xbox Series S', input: 'Jouer avec', inputKeys: 'Clavier et souris', inputPad: 'Manette', inputAuto: 'Les deux (automatique)',
     k_move: 'Déplacement', k_foot: 'À pied', k_car: 'Véhicule', k_air: 'Avion et hélicoptère', k_other: 'Menus et divers', k_mouse: 'Souris', sens: 'Sensibilité de la souris', invertY: 'Inverser l’axe vertical', yes: 'Oui', no: 'Non',
     keyNone: 'Aucune', keyWait: 'Appuie sur une touche…', keyClear: 'Enlever la touche', keyBad: 'Cette touche n’est pas prise en charge par le moteur.', keyNote: 'Clique sur une touche puis appuie sur la nouvelle (Échap pour annuler). AZERTY et QWERTY remettent toutes les touches du préréglage. Se change jeu fermé.',
-    ownTitle: 'Moteur du jeu', ownText: 'Le moteur Mirage est Suspect Native avec les couleurs de Mirage en jeu et sans le menu F10. En cas de souci, repasse sur celui de Suspect.', ownOn: 'Moteur Mirage', ownOff: 'Moteur Suspect', ownName: 'Mirage, base Suspect Native ',
+    ownTitle: 'Moteur du jeu', ownText: 'Le moteur Mirage est Suspect Native avec les couleurs de Mirage en jeu et sans le menu F10. En cas de souci, repasse sur celui de Suspect.', ownOn: 'Moteur Mirage', ownOff: 'Moteur Suspect', ownName: 'Moteur Mirage',
     mirTitle: 'Mises à jour', mirHave: 'Mirage {v} est à jour. Il vérifie à chaque ouverture, pour lui et pour son moteur.', mirBusy: 'Recherche en cours…', mirGet: 'Téléchargement de Mirage {v} · {p} %', mirWait: 'Mirage {v} est prêt : il s’installera à la fermeture du jeu.', mirInstall: 'Installation de Mirage {v} : il va se rouvrir.', mirFail: 'La recherche a échoué. Vérifie ta connexion.',
     updTitle: 'Mises à jour du moteur', updCheck: 'Chercher les mises à jour', updHave: 'Suspect Native {v} en place. Mirage vérifie à chaque ouverture.', updNone: 'Moteur absent.', updBusy: 'Recherche en cours…', updFail: 'La recherche a échoué. Vérifie ta connexion.',
     g_picture: 'Image', g_scale: 'Mise à l’échelle', g_frames: 'Fluidité', g_world: 'Monde', g_game: 'Jeu et interface',
@@ -35,6 +35,7 @@ const TEXT = {
     never: 'Aucune', minutes: ' min', play: 'Jouer', setup: 'Ouvrir les réglages', launching: 'Lancement',
     noGame: 'Mirage lance ta copie du jeu. Il ne fournit pas le jeu.',
     goTitleMp: 'Connexion au serveur', pipesDone: '{a} pipelines sur {b}', pipesLeft: 'il en reste {n}', left: 'encore environ {t}', leftSoon: 'moins d’une minute', presetAzerty: 'Tout régler · AZERTY', presetQwerty: 'Tout régler · QWERTY', lmb: 'Clic gauche sans arme', lmbOff: 'Gâchette (d’origine)', lmbX: 'Coup de poing', lmbB: 'S’accroupir', lmbBoth: 'Coup de poing + gâchette',
+    gateTitle: 'Connecte-toi pour jouer', gateText: 'Mirage a besoin de ton compte Discord : il sert à tes statistiques, à tes journaux et au multijoueur.', gateGo: 'Se connecter avec Discord', gateNote: 'La connexion se fait dans ton navigateur. Mirage ne voit jamais ton mot de passe.', gateQuit: 'Quitter', gateWait: 'Termine la connexion dans ton navigateur…', gateCheck: 'Vérification du compte…', accTitle: 'Compte Discord', accIn: 'Connecté : {n}', accOut: 'Se déconnecter', err_login: 'Connecte-toi avec Discord pour jouer.', err_login_refused: 'La connexion a été annulée. Réessaie.', err_login_banned: 'Ce compte Discord ne peut pas utiliser Mirage.', err_login_timeout: 'La connexion a pris trop de temps. Réessaie.', err_login_browser: 'Le navigateur ne s’est pas ouvert.',
     goTitle: 'Le jeu se lance', goText: 'Mirage se range dans la zone de notification, près de l’horloge, et revient quand tu quittes le jeu.',
     gameFolder: 'Dossier du jeu', engineFolder: 'Dossier de Suspect Native', choose: 'Choisir', notSet: 'Aucun dossier choisi',
     disclaimer: 'Mirage ne contient, ne télécharge et ne partage aucun fichier du jeu. Il faut déjà avoir le jeu.',
@@ -66,7 +67,7 @@ const TEXT = {
     g_launch: 'Launch', console: 'Console profile', consoleX: 'Xbox Series X', consoleS: 'Xbox Series S', input: 'Play with', inputKeys: 'Keyboard and mouse', inputPad: 'Controller', inputAuto: 'Both (automatic)',
     k_move: 'Movement', k_foot: 'On foot', k_car: 'Vehicle', k_air: 'Plane and helicopter', k_other: 'Menus and misc', k_mouse: 'Mouse', sens: 'Mouse sensitivity', invertY: 'Invert vertical axis', yes: 'Yes', no: 'No',
     keyNone: 'None', keyWait: 'Press a key…', keyClear: 'Remove the key', keyBad: 'The engine does not support this key.', keyNote: 'Click a key, then press the new one (Esc to cancel). AZERTY and QWERTY put back every key of the preset. Change them with the game closed.',
-    ownTitle: 'Game engine', ownText: 'The Mirage engine is Suspect Native with Mirage’s colours in game and without the F10 menu. If something goes wrong, switch back to Suspect’s.', ownOn: 'Mirage engine', ownOff: 'Suspect engine', ownName: 'Mirage, based on Suspect Native ',
+    ownTitle: 'Game engine', ownText: 'The Mirage engine is Suspect Native with Mirage’s colours in game and without the F10 menu. If something goes wrong, switch back to Suspect’s.', ownOn: 'Mirage engine', ownOff: 'Suspect engine', ownName: 'Mirage engine',
     mirTitle: 'Updates', mirHave: 'Mirage {v} is up to date. It checks at every start, for itself and its engine.', mirBusy: 'Checking…', mirGet: 'Downloading Mirage {v} · {p} %', mirWait: 'Mirage {v} is ready: it will install when the game closes.', mirInstall: 'Installing Mirage {v}: it will reopen.', mirFail: 'The check failed. Check your connection.',
     updTitle: 'Engine updates', updCheck: 'Check for updates', updHave: 'Suspect Native {v} installed. Mirage checks at every start.', updNone: 'Engine missing.', updBusy: 'Checking…', updFail: 'The check failed. Check your connection.',
     g_picture: 'Picture', g_scale: 'Upscaling', g_frames: 'Smoothness', g_world: 'World', g_game: 'Game and interface',
@@ -78,6 +79,7 @@ const TEXT = {
     never: 'None', minutes: ' min', play: 'Play', setup: 'Open settings', launching: 'Starting',
     noGame: 'Mirage launches your copy of the game. It does not provide the game.',
     goTitleMp: 'Joining the server', pipesDone: '{a} of {b} pipelines', pipesLeft: '{n} left', left: 'about {t} left', leftSoon: 'less than a minute', presetAzerty: 'Set everything · AZERTY', presetQwerty: 'Set everything · QWERTY', lmb: 'Left click when unarmed', lmbOff: 'Trigger (original)', lmbX: 'Punch', lmbB: 'Crouch', lmbBoth: 'Punch + trigger',
+    gateTitle: 'Sign in to play', gateText: 'Mirage needs your Discord account: it is used for your stats, your logs and multiplayer.', gateGo: 'Sign in with Discord', gateNote: 'You sign in in your browser. Mirage never sees your password.', gateQuit: 'Quit', gateWait: 'Finish signing in in your browser…', gateCheck: 'Checking the account…', accTitle: 'Discord account', accIn: 'Signed in: {n}', accOut: 'Sign out', err_login: 'Sign in with Discord to play.', err_login_refused: 'Sign-in was cancelled. Try again.', err_login_banned: 'This Discord account cannot use Mirage.', err_login_timeout: 'Sign-in took too long. Try again.', err_login_browser: 'The browser did not open.',
     goTitle: 'The game is starting', goText: 'Mirage goes to the notification area, next to the clock, and comes back when you quit the game.',
     gameFolder: 'Game folder', engineFolder: 'Suspect Native folder', choose: 'Choose', notSet: 'No folder chosen',
     disclaimer: 'Mirage does not contain, download or share any game file. You must already have the game.',
@@ -105,6 +107,7 @@ const t = (key) => TEXT[lang][key] ?? key;
 
 function explain(error) {
   const text = String(error);
+  for (const k of ['login_refused', 'login_banned', 'login_timeout', 'login_browser', 'login']) if (text.startsWith(k)) return t('err_' + k);
   if (text.startsWith('start_failed')) return t('err_start') + text.slice(13);
   if (text.startsWith('no_engine:')) return t('err_engine');
   return TEXT[lang]['err_' + text] ?? text;
@@ -140,7 +143,7 @@ document.querySelectorAll('button.tab').forEach((el) => el.classList.toggle('on'
   $('state').textContent = busy && !st.running ? t('launching') : st.running ? t('running') : ready ? t('ready') : t('notReady');
   $('dot').className = ready ? 'dot' : 'dot warn';
   $('engine').textContent = engine.phase === 'download' ? t('engineGet') + Math.floor(engine.done * 100 / Math.max(1, engine.total)) + ' %' : engine.phase === 'check' ? t('engineCheck')
-    : st.engine_ok ? (st.own_engine ? t('ownName') : 'Suspect Native ') + st.engine_version.replace(/^v/, '') + (st.from_suspect && !st.own_engine ? t('fromSuspect') : '') : engine.phase === 'failed' ? t('engineFail') : t('engineBad');
+    : st.engine_ok ? (st.own_engine ? t('ownName') : 'Suspect Native ' + st.engine_version.replace(/^v/, '')) + (st.from_suspect && !st.own_engine ? t('fromSuspect') : '') : engine.phase === 'failed' ? t('engineFail') : t('engineBad');
   $('engine').className = st.engine_ok || loading ? '' : 'bad';
   const active = parties.find((p) => p.active);
   $('party').textContent = active ? active.name : '';
@@ -468,6 +471,25 @@ $('mpJoin').addEventListener('click', async () => {
   renderMp();
 });
 
+let account = { signed: false, name: '', avatar: '' };
+function renderAccount() {
+  $('gate').hidden = account.signed;
+  $('accText').textContent = account.signed ? t('accIn').replace('{n}', account.name || 'Discord') : '';
+}
+async function loadAccount() {
+  $('gateState').textContent = t('gateCheck');
+  try { account = await invoke('account_get'); } catch (error) { /* le compte gardé reste */ }
+  $('gateState').textContent = '';
+  renderAccount();
+}
+$('gateGo').addEventListener('click', async () => {
+  $('gateGo').disabled = true; $('gateState').textContent = t('gateWait');
+  try { account = await invoke('account_login'); $('gateState').textContent = ''; } catch (error) { $('gateState').textContent = explain(error); }
+  $('gateGo').disabled = false; renderAccount();
+});
+$('gateQuit').addEventListener('click', () => invoke('window_action', { action: 'close' }).catch(() => window.close()));
+$('accOut').addEventListener('click', async () => { try { await invoke('account_logout'); } catch (error) { /* rien */ } account = { signed: false, name: '', avatar: '' }; renderAccount(); });
+
 async function refresh() {
   st = await invoke('status');
   await loadSaves();
@@ -534,6 +556,6 @@ listen('game-ended', async (event) => {
 
 listen('selfupdate', (event) => { selfUp = event.payload; if (st) render(); });
 $('mirCheck').addEventListener('click', () => invoke('self_update'));
-refresh().then(() => { invoke('engine_update'); invoke('self_update'); });
+refresh().then(() => { loadAccount(); invoke('engine_update'); invoke('self_update'); });
 invoke('home_images').then((list) => { if (Array.isArray(list) && list.every((u) => /^https:\/\/vi\.felicien\.xyz\/files\/slides\/[0-9]+\.(jpg|png)$/.test(u))) { images = list; render(); } }).catch(() => {});
 setTimeout(() => $('intro')?.remove(), 3300);

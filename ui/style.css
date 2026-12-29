@@ -189,3 +189,10 @@ button.tab:hover{background:#e7ddff1a;color:#faf8ff}
 .olink{flex:none;font-size:15px;font-weight:600;color:#faf8ff;border-bottom:1.5px solid #c9a8ff;padding-bottom:1px}
 
 #goMore{margin:6px 0 0;min-height:20px;color:#cfc6e4;font-size:14.5px;font-variant-numeric:tabular-nums}
+
+#gate{position:absolute;inset:0;z-index:60;display:grid;place-items:center;background:radial-gradient(900px 520px at 70% 0,#2a1456 0,#0d0719 60%,#05030a 100%)}
+#gate[hidden]{display:none}
+.gatebox{width:460px;padding:38px 40px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px}
+.gatebox p{margin:0;color:#cfc6e4}
+.gatebox .use{width:100%;margin-top:8px}
+#gateState{min-height:20px;color:#c9a8ff}

@@ -9,6 +9,7 @@
 mod adopt;
 mod engine;
 mod journal;
+mod account;
 mod mp;
 mod update;
 mod options;
@@ -63,6 +64,13 @@ struct Config {
     overlay: std::collections::BTreeMap<String, String>,
     #[serde(default)]
     last_session_secs: u64,
+    /// Le compte Discord du joueur : le jeton de session donné par le panel, son nom et son image.
+    #[serde(default)]
+    account_token: String,
+    #[serde(default)]
+    account_name: String,
+    #[serde(default)]
+    account_avatar: String,
     /// La partie dont les sauvegardes sont en place dans le jeu.
     #[serde(default)]
     active_party: String,
@@ -160,6 +168,79 @@ struct Status {
     own_engine: bool,
     discord: bool,
     send_logs: bool,
+}
+
+#[derive(Serialize)]
+struct Account {
+    signed: bool,
+    name: String,
+    avatar: String,
+}
+
+fn account_of(cfg: &Config) -> Account {
+    Account { signed: !cfg.account_token.is_empty(), name: cfg.account_name.clone(), avatar: cfg.account_avatar.clone() }
+}
+
+/// Le compte connecté. Le panel est demandé : s'il ne connaît plus la session, elle est oubliée ; sans réseau, elle reste.
+#[tauri::command(async)]
+fn account_get() -> Account {
+    let mut cfg = load_config();
+    if cfg.account_token.is_empty() {
+        return account_of(&cfg);
+    }
+    match account::me(&cfg.account_token) {
+        Ok(Some(user)) => {
+            if user.name != cfg.account_name || user.avatar != cfg.account_avatar {
+                (cfg.account_name, cfg.account_avatar) = (user.name, user.avatar);
+                let _ = save_config(&cfg);
+            }
+        }
+        Ok(None) => {
+            journal::log("info", "compte: session refusée par le panel, oubliée");
+            (cfg.account_token, cfg.account_name, cfg.account_avatar) = Default::default();
+            let _ = save_config(&cfg);
+        }
+        Err(_) => {}
+    }
+    account_of(&cfg)
+}
+
+/// Ouvre la connexion Discord dans le navigateur et attend que le panel la confirme (cinq minutes au plus).
+#[tauri::command(async)]
+fn account_login() -> Result<Account, String> {
+    use std::os::windows::process::CommandExt;
+    let (code, url) = account::start();
+    Command::new("rundll32").args(["url.dll,FileProtocolHandler", &url]).creation_flags(CREATE_NO_WINDOW).spawn().map_err(|e| format!("login_browser: {e}"))?;
+    journal::log("info", "compte: connexion Discord ouverte dans le navigateur");
+    for _ in 0..150 {
+        std::thread::sleep(Duration::from_secs(2));
+        match account::poll(&code) {
+            Ok(account::Poll::Waiting) | Err(_) => {}
+            Ok(account::Poll::Refused(why)) => {
+                journal::log("warn", &format!("compte: connexion refusée ({why})"));
+                return Err(if why == "banni" { "login_banned".into() } else { "login_refused".into() });
+            }
+            Ok(account::Poll::Done(token, user)) => {
+                let mut cfg = load_config();
+                (cfg.account_token, cfg.account_name, cfg.account_avatar) = (token, user.name, user.avatar);
+                save_config(&cfg)?;
+                journal::log("info", "compte: connecté");
+                return Ok(account_of(&cfg));
+            }
+        }
+    }
+    Err("login_timeout".into())
+}
+
+#[tauri::command(async)]
+fn account_logout() -> Result<(), String> {
+    let mut cfg = load_config();
+    if !cfg.account_token.is_empty() {
+        account::logout(&cfg.account_token);
+    }
+    (cfg.account_token, cfg.account_name, cfg.account_avatar) = Default::default();
+    journal::log("info", "compte: déconnecté");
+    save_config(&cfg)
 }
 
 #[tauri::command]
@@ -592,6 +673,9 @@ struct Ended {
 /// Lance le jeu du joueur avec Suspect Native, range Mirage dans la zone de notification et le rouvre à la fin.
 #[tauri::command(async)]
 fn play(app: AppHandle) -> Result<(), String> {
+    if load_config().account_token.is_empty() {
+        return Err("login".into());
+    }
     use std::os::windows::process::CommandExt;
     let cfg = load_config();
     if !game_ok(&cfg) {
@@ -873,6 +957,9 @@ fn vimp_config(program: &Path, key: &str, value: &str) -> Result<(), String> {
 /// le temps de la partie : le multijoueur joue dans sa propre partie, « Multijoueur ».
 #[tauri::command(async)]
 fn mp_join(app: AppHandle, address: String, password: String, name: String) -> Result<(), String> {
+    if load_config().account_token.is_empty() {
+        return Err("login".into());
+    }
     use std::os::windows::process::CommandExt;
     let (address, name) = (address.trim().to_owned(), name.trim().to_owned());
     if !mp::address_ok(&address) {
@@ -1106,7 +1193,7 @@ fn main() {
             .build(app)?;
             Ok(())
         })
-        .invoke_handler(tauri::generate_handler![self_update, play_now, mp_get, mp_servers, mp_join, status, set_lang, pick_folder, window_action, play, engine_update, saves_list, saves_change, set_send_logs, home_images, options_get, options_set, launch_get, launch_set, keys_get, keys_set, overlay_get, overlay_set, set_engine])
+        .invoke_handler(tauri::generate_handler![account_get, account_login, account_logout, self_update, play_now, mp_get, mp_servers, mp_join, status, set_lang, pick_folder, window_action, play, engine_update, saves_list, saves_change, set_send_logs, home_images, options_get, options_set, launch_get, launch_set, keys_get, keys_set, overlay_get, overlay_set, set_engine])
         .run(tauri::generate_context!())
         .expect("Mirage n'a pas pu démarrer");
 }
