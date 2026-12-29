@@ -232,3 +232,11 @@ button.tab[hidden]{display:none}
 #mpAsk .use{margin-top:16px}
 #mpAskName{text-align:center;font-weight:700;color:#faf8ff}
 #mpAskServer{text-align:center}
+.cpu{display:flex;align-items:center;gap:14px;margin:0 0 12px}
+.cpu .k{font-weight:650}
+.cpu .seg{flex:none}
+.cpu .seg button{padding:0 16px;width:auto}
+.cpu .note{margin:0;flex:1}
+.cpu .seg{display:flex;width:auto}
+.cpu .seg button{flex:none;height:40px}
+.cpu .seg button{font-size:16px}

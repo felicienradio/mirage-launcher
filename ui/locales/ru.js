@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 LOCALES['ru'] = {
-  text: { mpHint: "Ты подключишься к серверу Mirage.", mpDown: "Сервер Mirage сейчас не отвечает. Попробуй чуть позже.", err_login_down: "Discord сейчас не отвечает. В этот раз можно играть; Mirage спросит снова при следующем запуске.",
+  text: { cpuLabel: "Плавность в городе", cpuQuality: "Качество", cpuBalanced: "Баланс", cpuSmooth: "Плавно", cpuNote: "Меньше пешеходов, машин и дальности прорисовки: это сильнее всего разгружает процессор в городе.", mpHint: "Ты подключишься к серверу Mirage.", mpDown: "Сервер Mirage сейчас не отвечает. Попробуй чуть позже.", err_login_down: "Discord сейчас не отвечает. В этот раз можно играть; Mirage спросит снова при следующем запуске.",
     navPlay: "Играть",
     navSaves: "Сохранения",
     navGraphics: "Графика",

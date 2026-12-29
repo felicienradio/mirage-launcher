@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 LOCALES['tr'] = {
-  text: { mpHint: "Mirage sunucusuna katılacaksın.", mpDown: "Mirage sunucusu şu anda yanıt vermiyor. Biraz sonra tekrar dene.", err_login_down: "Discord şu anda yanıt vermiyor. Bu sefer oynayabilirsin; Mirage bir sonraki açılışta yeniden soracak.",
+  text: { cpuLabel: "Şehirde akıcılık", cpuQuality: "Kalite", cpuBalanced: "Dengeli", cpuSmooth: "Akıcı", cpuNote: "Daha az yaya, trafik ve çizim mesafesi: şehirde işlemciyi en çok bu rahatlatır.", mpHint: "Mirage sunucusuna katılacaksın.", mpDown: "Mirage sunucusu şu anda yanıt vermiyor. Biraz sonra tekrar dene.", err_login_down: "Discord şu anda yanıt vermiyor. Bu sefer oynayabilirsin; Mirage bir sonraki açılışta yeniden soracak.",
     navPlay: "Oyna",
     navSaves: "Kayıtlar",
     navGraphics: "Grafikler",

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 LOCALES['es'] = {
-  text: { mpHint: "Te unirás al servidor de Mirage.", mpDown: "El servidor de Mirage no responde ahora. Inténtalo en un momento.", err_login_down: "Discord no responde ahora. Puedes jugar esta vez; Mirage volverá a preguntar al próximo inicio.",
+  text: { cpuLabel: "Fluidez en ciudad", cpuQuality: "Calidad", cpuBalanced: "Equilibrado", cpuSmooth: "Fluido", cpuNote: "Menos peatones, tráfico y distancia de dibujado: lo que más alivia al procesador en ciudad.", mpHint: "Te unirás al servidor de Mirage.", mpDown: "El servidor de Mirage no responde ahora. Inténtalo en un momento.", err_login_down: "Discord no responde ahora. Puedes jugar esta vez; Mirage volverá a preguntar al próximo inicio.",
     navPlay: "Jugar", navSaves: "Partidas", navGraphics: "Gráficos", navKeys: "Controles", navMulti: "Multijugador", navSettings: "Ajustes",
     soon: "Próximamente", noServer: "Aún no hay ningún servidor conectado", minimize: "Minimizar", close: "Cerrar", solo: "Un jugador", multi: "Multijugador",
     mpOff: "Multijugador no disponible: aún no hay ningún servidor conectado.",
