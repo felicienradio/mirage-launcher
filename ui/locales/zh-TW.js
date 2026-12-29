@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 LOCALES['zh-TW'] = {
- text: { cpuLabel: "城市流暢度", cpuQuality: "畫質", cpuBalanced: "均衡", cpuSmooth: "流暢", cpuNote: "減少行人、車流與繪製距離：這最能減輕城市中的處理器負擔。", mpHint: "你將加入 Mirage 伺服器。", mpDown: "Mirage 伺服器目前沒有回應，請稍後再試。", err_login_down: "Discord 目前沒有回應。這次可以直接遊玩；下次啟動時 Mirage 會再次詢問。",
+ text: { c_engine: "引擎（試驗）", tuOn: "開啟", cpuLabel: "城市流暢度", cpuQuality: "畫質", cpuBalanced: "均衡", cpuSmooth: "流暢", cpuNote: "減少行人、車流與繪製距離：這最能減輕城市中的處理器負擔。", mpHint: "你將加入 Mirage 伺服器。", mpDown: "Mirage 伺服器目前沒有回應，請稍後再試。", err_login_down: "Discord 目前沒有回應。這次可以直接遊玩；下次啟動時 Mirage 會再次詢問。",
   navPlay: '開始遊戲',
   navSaves: '存檔',
   navGraphics: '畫面',

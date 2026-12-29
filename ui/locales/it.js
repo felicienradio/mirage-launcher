@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 LOCALES['it'] = {
-  text: { cpuLabel: "Fluidità in città", cpuQuality: "Qualità", cpuBalanced: "Bilanciato", cpuSmooth: "Fluido", cpuNote: "Meno pedoni, traffico e distanza visiva: ciò che alleggerisce di più il processore in città.", mpHint: "Entrerai nel server di Mirage.", mpDown: "Il server di Mirage non risponde al momento. Riprova tra poco.", err_login_down: "Discord non risponde al momento. Puoi giocare questa volta; Mirage lo richiederà al prossimo avvio.",
+  text: { c_engine: "Motore (prove)", tuOn: "Attivo", cpuLabel: "Fluidità in città", cpuQuality: "Qualità", cpuBalanced: "Bilanciato", cpuSmooth: "Fluido", cpuNote: "Meno pedoni, traffico e distanza visiva: ciò che alleggerisce di più il processore in città.", mpHint: "Entrerai nel server di Mirage.", mpDown: "Il server di Mirage non risponde al momento. Riprova tra poco.", err_login_down: "Discord non risponde al momento. Puoi giocare questa volta; Mirage lo richiederà al prossimo avvio.",
     navPlay: "Gioca",
     navSaves: "Salvataggi",
     navGraphics: "Grafica",

@@ -63,6 +63,9 @@ struct Config {
     /// Les overlays du moteur en jeu (`show`, `size`, `corner`, `color`, `opacity`) ; ce qui manque est le choix de Mirage.
     #[serde(default)]
     overlay: std::collections::BTreeMap<String, String>,
+    /// Les essais de vitesse du moteur que le joueur a allumés (voir `TUNE`).
+    #[serde(default)]
+    tune: std::collections::BTreeMap<String, String>,
     #[serde(default)]
     last_session_secs: u64,
     /// Le compte Discord du joueur : le jeton de session donné par le panel, son nom et son image.
@@ -379,6 +382,45 @@ const OVERLAY: [(&str, &str, &[&str], &str); 5] = [
 
 fn overlay_of(cfg: &Config) -> std::collections::BTreeMap<String, String> {
     OVERLAY.iter().map(|(key, _, values, usual)| (key.to_string(), cfg.overlay.get(*key).filter(|v| values.contains(&v.as_str())).cloned().unwrap_or_else(|| usual.to_string()))).collect()
+}
+
+/// Les essais de vitesse du moteur : le nom du choix, la variable du moteur, ses valeurs. Rien de choisi : la variable n'est pas posée.
+const TUNE: [(&str, &str, &[&str]); 8] = [
+    ("rebar_pools", "SUSPECT_NATIVE_REBAR_POOLS", &["1"]),
+    ("copies_ahead", "SUSPECT_NATIVE_COPIES_AHEAD", &["64", "128", "256"]),
+    ("tight_copies", "SUSPECT_NATIVE_TIGHT_COPIES", &["1"]),
+    ("texture_cache", "SUSPECT_NATIVE_TEXTURE_AT_CACHE", &["1"]),
+    ("copy_memo", "SUSPECT_NATIVE_COPY_MEMO", &["1"]),
+    ("avx2", "SUSPECT_NATIVE_SAFECOPY_AVX2", &["1"]),
+    ("record_side", "SUSPECT_NATIVE_RECORD_SIDE", &["1"]),
+    ("wait_spin", "SUSPECT_NATIVE_WAIT_SPIN_US", &["50", "100", "200"]),
+];
+
+fn tune_env(cmd: &mut Command, cfg: &Config) {
+    for (key, variable, values) in TUNE {
+        if let Some(v) = cfg.tune.get(key).filter(|v| values.contains(&v.as_str())) {
+            cmd.env(variable, v);
+            journal::log("info", &format!("essai moteur: {variable}={v}"));
+        }
+    }
+}
+
+#[tauri::command]
+fn tune_get() -> std::collections::BTreeMap<String, String> {
+    load_config().tune
+}
+
+#[tauri::command]
+fn tune_set(key: String, value: String) -> Result<(), String> {
+    let mut cfg = load_config();
+    if value == "default" && TUNE.iter().any(|(k, _, _)| *k == key) {
+        cfg.tune.remove(&key);
+    } else if TUNE.iter().any(|(k, _, values)| *k == key && values.contains(&value.as_str())) {
+        cfg.tune.insert(key, value);
+    } else {
+        return Err("bad_value".into());
+    }
+    save_config(&cfg)
 }
 
 #[tauri::command]
@@ -809,6 +851,7 @@ fn play(app: AppHandle) -> Result<(), String> {
     for (key, name, _, _) in OVERLAY {
         cmd.env(name, &overlay[key]);
     }
+    tune_env(&mut cmd, &cfg);
     journal::log("info", &format!("jeu: console {:?}, commandes {}", cfg.console, input_of(&cfg)));
     let mut child = match cmd.spawn() {
         Ok(child) => child,
@@ -1145,6 +1188,7 @@ fn mp_join(app: AppHandle, address: String, password: String, name: String) -> R
     for (key, variable, _, _) in OVERLAY {
         cmd.env(variable, &overlay[key]);
     }
+    tune_env(&mut cmd, &cfg);
     let mut child = match cmd.spawn() {
         Ok(child) => child,
         Err(e) => {
@@ -1240,7 +1284,7 @@ fn main() {
             .build(app)?;
             Ok(())
         })
-        .invoke_handler(tauri::generate_handler![clean_scan, clean_delete, account_get, account_login, account_logout, self_update, play_now, mp_get, mp_servers, mp_join, status, set_lang, pick_folder, window_action, play, engine_update, saves_list, saves_change, set_send_logs, home_images, options_get, options_set, launch_get, launch_set, keys_get, keys_set, overlay_get, overlay_set, set_engine])
+        .invoke_handler(tauri::generate_handler![clean_scan, clean_delete, account_get, account_login, account_logout, self_update, play_now, mp_get, mp_servers, mp_join, status, set_lang, pick_folder, window_action, play, engine_update, saves_list, saves_change, set_send_logs, home_images, options_get, options_set, launch_get, launch_set, keys_get, keys_set, overlay_get, overlay_set, tune_get, tune_set, set_engine])
         .run(tauri::generate_context!())
         .expect("Mirage n'a pas pu démarrer");
 }
