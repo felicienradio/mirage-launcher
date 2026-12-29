@@ -1,0 +1,481 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Mirage Launcher : interface. Aucun fichier du jeu n'est fourni ni téléchargé.
+const { invoke } = window.__TAURI__.core;
+const { listen } = window.__TAURI__.event;
+const $ = (id) => document.getElementById(id);
+
+const TEXT = {
+  fr: {
+    navPlay: 'Jouer', navSaves: 'Sauvegardes', navGraphics: 'Graphismes', navKeys: 'Touches', navMulti: 'Multijoueur', navSettings: 'Réglages',
+    soon: 'Bientôt disponible', noServer: 'Aucun serveur connecté pour l’instant', minimize: 'Réduire', close: 'Fermer',
+    solo: 'Solo', multi: 'Multijoueur', mpOff: 'Multijoueur indisponible : aucun serveur connecté pour l’instant.',
+    engine: 'Moteur', game: 'Jeu', last: 'Dernière session',
+    ready: 'Prêt à jouer', notReady: 'À configurer', running: 'Jeu en cours',
+    engineBad: 'Sera téléchargé', engineCheck: 'Vérification', engineGet: 'Téléchargement ', engineFail: 'Téléchargement impossible', fromSuspect: ', repris de Suspect',
+    party: 'Sauvegarde', newParty: 'Nouvelle partie', newName: 'Nouvelle partie', partyName: 'Nom de la partie', playTime: 'Temps de jeu avec Mirage', slots: 'Emplacements dans le jeu', size: 'Taille', duplicate: 'Dupliquer', active: 'ACTIVE',
+    del: 'Supprimer', delSure: 'Confirmer ?', party_active: 'Cette partie est en place dans le jeu : joue d’abord avec une autre pour pouvoir la supprimer.',
+    useThis: 'Jouer avec cette partie', isActive: 'Partie en place', hours: ' h ', slotWord: ' emplacement', slotsWord: ' emplacements', empty: 'Partie neuve',
+    savesNote: 'Changer de partie ne supprime rien : Mirage copie d’abord celle en place. Le temps de jeu est compté par Mirage ; la progression et l’image de chaque partie viendront ensuite.',
+    beta: 'BÊTA', optDefault: 'Par défaut', optNote: 'Ce sont les réglages du moteur Suspect Native, ceux de son menu en jeu. « Par défaut » laisse le moteur choisir. Se change jeu fermé.', optStart: 'au prochain lancement', optReset: 'au prochain chargement',
+    g_overlay: 'Overlays en jeu (F9)', ov_show: 'Affichage au lancement', ov_size: 'Taille des overlays', ov_corner: 'Position', ov_color: 'Couleur du fond', ov_opacity: 'Opacité du fond',
+    ov_off: 'Caché', ov_small: 'Compact', ov_medium: 'Détaillé', 'ov_top-left': 'En haut à gauche', 'ov_top-right': 'En haut à droite', 'ov_bottom-left': 'En bas à gauche', 'ov_bottom-right': 'En bas à droite',
+    ov_violet: 'Violet Mirage', ov_midnight: 'Minuit', ov_plum: 'Prune', ov_black: 'Noir', ov_graphite: 'Graphite', ov_navy: 'Marine', ov_petrol: 'Pétrole', ov_forest: 'Forêt', ov_wine: 'Bordeaux', ov_brown: 'Brun',
+    g_launch: 'Lancement', console: 'Profil de console', consoleX: 'Xbox Series X', consoleS: 'Xbox Series S', input: 'Jouer avec', inputKeys: 'Clavier et souris', inputPad: 'Manette', inputAuto: 'Les deux (automatique)',
+    k_move: 'Déplacement', k_foot: 'À pied', k_car: 'Véhicule', k_air: 'Avion et hélicoptère', k_other: 'Menus et divers', k_mouse: 'Souris', sens: 'Sensibilité de la souris', invertY: 'Inverser l’axe vertical', yes: 'Oui', no: 'Non',
+    keyNone: 'Aucune', keyWait: 'Appuie sur une touche…', keyClear: 'Enlever la touche', keyBad: 'Cette touche n’est pas prise en charge par le moteur.', keyNote: 'Clique sur une touche puis appuie sur la nouvelle (Échap pour annuler). AZERTY et QWERTY remettent toutes les touches du préréglage. Se change jeu fermé.',
+    ownTitle: 'Moteur du jeu', ownText: 'Le moteur Mirage est Suspect Native avec les couleurs de Mirage en jeu et sans le menu F10. En cas de souci, repasse sur celui de Suspect.', ownOn: 'Moteur Mirage', ownOff: 'Moteur Suspect', ownName: 'Mirage, base Suspect Native ',
+    mirTitle: 'Mises à jour de Mirage', mirHave: 'Mirage {v} est à jour. Il vérifie à chaque ouverture ; le moteur Mirage arrive avec.', mirBusy: 'Recherche en cours…', mirGet: 'Téléchargement de Mirage {v} · {p} %', mirWait: 'Mirage {v} est prêt : il s’installera à la fermeture du jeu.', mirInstall: 'Installation de Mirage {v} : il va se rouvrir.', mirFail: 'La recherche a échoué. Vérifie ta connexion.',
+    updTitle: 'Mises à jour du moteur', updCheck: 'Chercher les mises à jour', updHave: 'Suspect Native {v} en place. Mirage vérifie à chaque ouverture.', updNone: 'Moteur absent.', updBusy: 'Recherche en cours…', updFail: 'La recherche a échoué. Vérifie ta connexion.',
+    g_picture: 'Image', g_scale: 'Mise à l’échelle', g_frames: 'Fluidité', g_world: 'Monde', g_game: 'Jeu et interface',
+    playNow: 'Jouer maintenant',
+    stepPrograms: 'Préparation du jeu', stepPipelines: 'Compilation des pipelines', stepWait: 'Démarrage de Suspect Native', stepOf: ' sur ',
+    logsTitle: 'Journaux techniques', logsText: 'Mirage envoie à son panel ce qu’il fait (ouverture, moteur, lancement, erreurs) pour trouver les pannes. Aucun nom ni dossier, seulement un identifiant au hasard.', logsOn: 'Envoi activé', logsOff: 'Envoi coupé',
+    err_no_party: 'Cette partie n’est plus là.', err_engine: 'Suspect Native n’a pas pu être téléchargé. Vérifie ta connexion, puis réessaie.', gameOk: 'Dossier trouvé', gameBad: 'Dossier à choisir',
+    never: 'Aucune', minutes: ' min', play: 'Jouer', setup: 'Ouvrir les réglages', launching: 'Lancement',
+    noGame: 'Mirage lance ta copie du jeu. Il ne fournit pas le jeu.',
+    goTitle: 'Le jeu se lance', goText: 'Mirage se range dans la zone de notification, près de l’horloge, et revient quand tu quittes le jeu.',
+    gameFolder: 'Dossier du jeu', engineFolder: 'Dossier de Suspect Native', choose: 'Choisir', notSet: 'Aucun dossier choisi',
+    disclaimer: 'Mirage ne contient, ne télécharge et ne partage aucun fichier du jeu. Il faut déjà avoir le jeu.',
+    credits: 'Moteur : Suspect Native, du projet Suspect (GPL-3.0). Mirage est un logiciel libre sous licence GPL-3.0.',
+    err_no_game: 'Ce dossier ne contient pas le programme du jeu (game_scarlett_master.exe). Choisis le dossier où il se trouve.',
+    err_no_engine: 'Ce dossier ne contient pas suspect-native.exe. Choisis le dossier « native » de Suspect.',
+    mpBeta: 'VI:MP · ESSAI', mpAddress: 'Adresse du serveur', mpName: 'Ton nom de joueur', mpPass: 'Mot de passe du serveur', mpJoin: 'Rejoindre', mpLocked: 'Mot de passe demandé.', mpNone: 'Aucun serveur annoncé pour l’instant. Tu peux taper une adresse à droite.', mpLoading: 'Recherche des serveurs…',
+    mpGet: 'Téléchargement de VI:MP', mpStarting: 'Lancement du jeu…', mpPlaying: 'En jeu',
+    mpNote: 'Le multijoueur passe par VI:MP, un projet libre que Mirage télécharge depuis sa page officielle. Tes sauvegardes du solo sont mises de côté pendant la partie et remises ensuite. Jamais essayé avec le moteur Mirage : dis-nous ce qui se passe.',
+    err_mp_never: 'Le jeu ne s’est pas ouvert en multijoueur. Le détail est dans le journal envoyé au panel.', err_mp_address: 'Cette adresse de serveur n’est pas valable (exemple : jeu.exemple.fr:7788).', err_mp_name: 'Choisis un nom de 2 à 24 lettres ou chiffres.', err_mp_password: 'Ce mot de passe contient un caractère refusé.', err_vimp_no_file: 'La version de VI:MP n’a pas été trouvée sur sa page.', err_vimp_no_hash: 'VI:MP n’a pas pu être vérifié : rien n’a été installé.', err_vimp_unpack: 'L’archive de VI:MP n’a pas pu être ouverte.', err_bad_download: 'Le téléchargement est arrivé abîmé : rien n’a été installé. Réessaie.',
+    err_running: 'Le jeu est déjà en cours.', err_start: 'Suspect Native n’a pas pu démarrer : ',
+    err_never: 'Le jeu ne s’est pas ouvert. Lance-le une fois depuis Suspect pour voir le message d’erreur, puis réessaie.',
+  },
+  en: {
+    navPlay: 'Play', navSaves: 'Saves', navGraphics: 'Graphics', navKeys: 'Controls', navMulti: 'Multiplayer', navSettings: 'Settings',
+    soon: 'Coming soon', noServer: 'No server connected yet', minimize: 'Minimize', close: 'Close',
+    solo: 'Solo', multi: 'Multiplayer', mpOff: 'Multiplayer unavailable: no server connected yet.',
+    engine: 'Engine', game: 'Game', last: 'Last session',
+    ready: 'Ready to play', notReady: 'Setup needed', running: 'Game running',
+    engineBad: 'Will be downloaded', engineCheck: 'Checking', engineGet: 'Downloading ', engineFail: 'Download failed', fromSuspect: ', taken from Suspect',
+    party: 'Save', newParty: 'New game', newName: 'New game', partyName: 'Name of this game', playTime: 'Play time with Mirage', slots: 'Slots in the game', size: 'Size', duplicate: 'Duplicate', active: 'ACTIVE',
+    del: 'Delete', delSure: 'Confirm?', party_active: 'This game is in place in the game: play with another one first to delete it.',
+    useThis: 'Play with this game', isActive: 'Game in place', hours: ' h ', slotWord: ' slot', slotsWord: ' slots', empty: 'New game',
+    savesNote: 'Switching games deletes nothing: Mirage first copies the one in place. Play time is counted by Mirage; progress and a picture for each game will come later.',
+    beta: 'BETA', optDefault: 'Default', optNote: 'These are the settings of the Suspect Native engine, those of its in-game menu. “Default” lets the engine choose. Change them with the game closed.', optStart: 'at next launch', optReset: 'at next load',
+    g_overlay: 'In-game overlays (F9)', ov_show: 'Shown at launch', ov_size: 'Overlay size', ov_corner: 'Position', ov_color: 'Background colour', ov_opacity: 'Background opacity',
+    ov_off: 'Hidden', ov_small: 'Compact', ov_medium: 'Detailed', 'ov_top-left': 'Top left', 'ov_top-right': 'Top right', 'ov_bottom-left': 'Bottom left', 'ov_bottom-right': 'Bottom right',
+    ov_violet: 'Mirage violet', ov_midnight: 'Midnight', ov_plum: 'Plum', ov_black: 'Black', ov_graphite: 'Graphite', ov_navy: 'Navy', ov_petrol: 'Petrol', ov_forest: 'Forest', ov_wine: 'Wine', ov_brown: 'Brown',
+    g_launch: 'Launch', console: 'Console profile', consoleX: 'Xbox Series X', consoleS: 'Xbox Series S', input: 'Play with', inputKeys: 'Keyboard and mouse', inputPad: 'Controller', inputAuto: 'Both (automatic)',
+    k_move: 'Movement', k_foot: 'On foot', k_car: 'Vehicle', k_air: 'Plane and helicopter', k_other: 'Menus and misc', k_mouse: 'Mouse', sens: 'Mouse sensitivity', invertY: 'Invert vertical axis', yes: 'Yes', no: 'No',
+    keyNone: 'None', keyWait: 'Press a key…', keyClear: 'Remove the key', keyBad: 'The engine does not support this key.', keyNote: 'Click a key, then press the new one (Esc to cancel). AZERTY and QWERTY put back every key of the preset. Change them with the game closed.',
+    ownTitle: 'Game engine', ownText: 'The Mirage engine is Suspect Native with Mirage’s colours in game and without the F10 menu. If something goes wrong, switch back to Suspect’s.', ownOn: 'Mirage engine', ownOff: 'Suspect engine', ownName: 'Mirage, based on Suspect Native ',
+    mirTitle: 'Mirage updates', mirHave: 'Mirage {v} is up to date. It checks at every start; the Mirage engine comes with it.', mirBusy: 'Checking…', mirGet: 'Downloading Mirage {v} · {p} %', mirWait: 'Mirage {v} is ready: it will install when the game closes.', mirInstall: 'Installing Mirage {v}: it will reopen.', mirFail: 'The check failed. Check your connection.',
+    updTitle: 'Engine updates', updCheck: 'Check for updates', updHave: 'Suspect Native {v} installed. Mirage checks at every start.', updNone: 'Engine missing.', updBusy: 'Checking…', updFail: 'The check failed. Check your connection.',
+    g_picture: 'Picture', g_scale: 'Upscaling', g_frames: 'Smoothness', g_world: 'World', g_game: 'Game and interface',
+    playNow: 'Play now',
+    stepPrograms: 'Preparing the game', stepPipelines: 'Compiling pipelines', stepWait: 'Starting Suspect Native', stepOf: ' of ',
+    logsTitle: 'Technical logs', logsText: 'Mirage sends its panel what it does (opening, engine, launch, errors) to find faults. No name or folder, only a random identifier.', logsOn: 'Sending on', logsOff: 'Sending off',
+    err_no_party: 'That game is no longer there.', err_engine: 'Suspect Native could not be downloaded. Check your connection, then try again.', gameOk: 'Folder found', gameBad: 'Folder to choose',
+    never: 'None', minutes: ' min', play: 'Play', setup: 'Open settings', launching: 'Starting',
+    noGame: 'Mirage launches your copy of the game. It does not provide the game.',
+    goTitle: 'The game is starting', goText: 'Mirage goes to the notification area, next to the clock, and comes back when you quit the game.',
+    gameFolder: 'Game folder', engineFolder: 'Suspect Native folder', choose: 'Choose', notSet: 'No folder chosen',
+    disclaimer: 'Mirage does not contain, download or share any game file. You must already have the game.',
+    credits: 'Engine: Suspect Native, from the Suspect project (GPL-3.0). Mirage is free software under the GPL-3.0 license.',
+    err_no_game: 'This folder does not contain the game program (game_scarlett_master.exe). Choose the folder where it is.',
+    err_no_engine: 'This folder does not contain suspect-native.exe. Choose Suspect’s “native” folder.',
+    mpBeta: 'VI:MP · TEST', mpAddress: 'Server address', mpName: 'Your player name', mpPass: 'Server password', mpJoin: 'Join', mpLocked: 'Password required.', mpNone: 'No server announced yet. You can type an address on the right.', mpLoading: 'Looking for servers…',
+    mpGet: 'Downloading VI:MP', mpStarting: 'Starting the game…', mpPlaying: 'In game',
+    mpNote: 'Multiplayer goes through VI:MP, a free project that Mirage downloads from its official page. Your solo saves are set aside during the session and put back afterwards. Never tried with the Mirage engine: tell us what happens.',
+    err_mp_never: 'The game did not open in multiplayer. The detail is in the log sent to the panel.', err_mp_address: 'This server address is not valid (example: jeu.exemple.fr:7788).', err_mp_name: 'Pick a name of 2 to 24 letters or digits.', err_mp_password: 'This password has a character that is not accepted.', err_vimp_no_file: 'VI:MP’s version was not found on its page.', err_vimp_no_hash: 'VI:MP could not be verified: nothing was installed.', err_vimp_unpack: 'VI:MP’s archive could not be opened.', err_bad_download: 'The download arrived damaged: nothing was installed. Try again.',
+    err_running: 'The game is already running.', err_start: 'Suspect Native could not start: ',
+    err_never: 'The game did not open. Start it once from Suspect to see the error message, then try again.',
+  },
+};
+
+let lang = 'fr', st = null, view = 'play', busy = false;
+let engine = { phase: '', done: 0, total: 0 }, parties = [], picked = '';
+const SHOTS = ['linear-gradient(160deg,#b08cff,#6a3fd0 55%,#150b38)', 'linear-gradient(160deg,#ff9a6b,#c2477d 55%,#2b1558)', 'linear-gradient(160deg,#5fd6ff,#3a6fd8 55%,#150b38)', 'linear-gradient(160deg,#ffd27a,#e0703c 55%,#2b1558)', 'linear-gradient(160deg,#9ff0c8,#2f9a8a 55%,#150b38)'];
+let images = [], optValues = {}, launch = null, launchChoices = { console: '', input: 'keys' }, keyValues = {}, waiting = null, overlay = {}, sure = '', mpServers = [], mpLoaded = false, mpGoing = false, selfUp = { phase: 'none', version: '', percent: 0 };
+const shot = (id) => { const n = Number(id.slice(1)); return images.length ? `url("${images[n % images.length]}")` : SHOTS[n % SHOTS.length]; };
+const duration = (secs) => !secs ? t('never') : secs < 3600 ? Math.max(1, Math.round(secs / 60)) + t('minutes') : Math.floor(secs / 3600) + t('hours') + String(Math.floor(secs % 3600 / 60)).padStart(2, '0');
+const day = (secs) => secs ? new Date(secs * 1000).toLocaleDateString(lang === 'en' ? 'en-GB' : 'fr-FR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }) : t('never');
+const slotsText = (n) => !n ? t('empty') : n + (n > 1 ? t('slotsWord') : t('slotWord'));
+const t = (key) => TEXT[lang][key] ?? key;
+
+function explain(error) {
+  const text = String(error);
+  if (text.startsWith('start_failed')) return t('err_start') + text.slice(13);
+  if (text.startsWith('no_engine:')) return t('err_engine');
+  return TEXT[lang]['err_' + text] ?? text;
+}
+
+function render() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-t]').forEach((el) => { el.textContent = t(el.dataset.t); });
+  document.querySelectorAll('[data-title]').forEach((el) => { el.title = t(el.dataset.title); });
+  document.querySelectorAll('[data-aria]').forEach((el) => { el.setAttribute('aria-label', t(el.dataset.aria)); });
+  $('fr').className = lang === 'fr' ? 'on' : '';
+  $('en').className = lang === 'en' ? 'on' : '';
+  $('fr').setAttribute('aria-pressed', lang === 'fr');
+  $('en').setAttribute('aria-pressed', lang === 'en');
+  document.querySelectorAll('button.tab').forEach((el) => el.classList.toggle('on', el.dataset.view === view));
+  $('view-play').hidden = view !== 'play';
+  $('view-settings').hidden = view !== 'settings';
+  $('view-saves').hidden = view !== 'saves';
+  $('view-graphics').hidden = view !== 'graphics';
+  $('view-keys').hidden = view !== 'keys';
+  $('view-mp').hidden = view !== 'mp';
+  renderMp();
+  renderOptions();
+  renderKeys();
+  renderLaunch();
+  renderSaves();
+  $('mark').style.display = view === 'play' ? '' : 'none';
+  if (!st) return;
+  const ready = st.game_ok, loading = engine.phase === 'check' || engine.phase === 'download';
+  $('ver').textContent = st.version;
+  $('state').textContent = busy && !st.running ? t('launching') : st.running ? t('running') : ready ? t('ready') : t('notReady');
+  $('dot').className = ready ? 'dot' : 'dot warn';
+  $('engine').textContent = engine.phase === 'download' ? t('engineGet') + Math.floor(engine.done * 100 / Math.max(1, engine.total)) + ' %' : engine.phase === 'check' ? t('engineCheck')
+    : st.engine_ok ? (st.own_engine ? t('ownName') : 'Suspect Native ') + st.engine_version.replace(/^v/, '') + (st.from_suspect && !st.own_engine ? t('fromSuspect') : '') : engine.phase === 'failed' ? t('engineFail') : t('engineBad');
+  $('engine').className = st.engine_ok || loading ? '' : 'bad';
+  const active = parties.find((p) => p.active);
+  $('party').textContent = active ? active.name : '';
+  $('game').textContent = st.game_ok ? t('gameOk') : t('gameBad');
+  $('game').className = st.game_ok ? '' : 'bad';
+  $('playLabel').textContent = busy || st.running ? t('launching') : ready ? t('play') : t('setup');
+  $('play').disabled = busy || st.running || loading;
+  $('gamePath').textContent = st.game_dir || t('notSet');
+  $('gamePath').className = st.game_ok ? 'v' : 'v bad';
+  $('enginePath').textContent = st.native_dir;
+  $('updText').textContent = engine.phase === 'check' || engine.phase === 'download' ? t('updBusy') : engine.phase === 'failed' ? t('updFail') : st.engine_ok ? t('updHave').replace('{v}', st.engine_version.replace(/^v/, '')) : t('updNone');
+  $('updCheck').disabled = loading || busy || st.running;
+  const up = { check: 'mirBusy', get: 'mirGet', wait: 'mirWait', install: 'mirInstall', failed: 'mirFail' }[selfUp.phase] || 'mirHave';
+  $('mirText').textContent = t(up).replace('{v}', up === 'mirHave' ? st.version : selfUp.version).replace('{p}', Math.floor(selfUp.percent));
+  $('mirCheck').disabled = !['none', 'failed'].includes(selfUp.phase);
+  $('upBar').hidden = !['get', 'wait', 'install'].includes(selfUp.phase);
+  $('upBar').textContent = $('upBar').hidden ? '' : $('mirText').textContent;
+  $('engineRow').style.display = st.own_engine_there ? '' : 'none';
+  $('engineToggle').textContent = st.own_engine ? t('ownOn') : t('ownOff');
+  $('engineToggle').disabled = busy || st.running;
+  $('logsToggle').textContent = st.send_logs ? t('logsOn') : t('logsOff');
+  $('enginePath').className = st.engine_ok ? 'v' : 'v bad';
+}
+
+function renderLaunch() {
+  const step = launch && launch.stage !== 'playing' ? launch : null;
+  $('goStep').textContent = !step ? t('stepWait') : (step.stage === 'pipelines' ? t('stepPipelines') : t('stepPrograms')) + (step.parts > 1 ? ' · ' + step.part + t('stepOf') + step.parts : '') + ' · ' + Math.floor(step.percent) + ' %';
+  $('goNow').hidden = !(step && step.stage === 'pipelines');
+  $('goFill').style.width = (step ? step.percent : 0) + '%';
+  $('goBar').setAttribute('aria-valuenow', step ? Math.floor(step.percent) : 0);
+}
+
+// Une liste déroulante à nous : celle de Windows ne suit pas le style de Mirage.
+function picker(id, choices, value, change) {
+  const box = document.createElement('div'); box.className = 'pick';
+  const head = document.createElement('button'); head.type = 'button'; head.id = id; head.setAttribute('aria-haspopup', 'listbox'); head.setAttribute('aria-expanded', 'false');
+  const text = (v) => (choices.find((c) => c[0] === v) || choices[0])[1];
+  head.textContent = text(value);
+  const close = () => { box.querySelector('ul')?.remove(); head.setAttribute('aria-expanded', 'false'); document.removeEventListener('pointerdown', away, true); };
+  const away = (event) => { if (!box.contains(event.target)) close(); };
+  head.addEventListener('click', () => {
+    if (box.querySelector('ul')) return close();
+    document.querySelectorAll('.pick ul').forEach((el) => el.remove());
+    const list = document.createElement('ul'); list.setAttribute('role', 'listbox');
+    for (const [v, label] of choices) {
+      const li = document.createElement('li'), b = document.createElement('button');
+      b.type = 'button'; b.textContent = label; b.setAttribute('role', 'option'); b.setAttribute('aria-selected', v === value); if (v === value) b.className = 'on';
+      b.addEventListener('click', async () => { close(); head.focus(); if (v === value) return; if (await change(v)) { value = v; head.textContent = label; } });
+      li.append(b); list.append(li);
+    }
+    list.addEventListener('keydown', (event) => {
+      const all = [...list.querySelectorAll('button')], at = all.indexOf(document.activeElement);
+      if (event.key === 'Escape') { close(); head.focus(); } else if (event.key === 'ArrowDown') { all[Math.min(all.length - 1, at + 1)].focus(); event.preventDefault(); } else if (event.key === 'ArrowUp') { all[Math.max(0, at - 1)].focus(); event.preventDefault(); }
+    });
+    const room = box.closest('.opts').getBoundingClientRect().bottom - box.getBoundingClientRect().bottom;
+    box.classList.toggle('up', room < Math.min(236, choices.length * 32 + 14) + 8);
+    box.append(list); head.setAttribute('aria-expanded', 'true');
+    (list.querySelector('.on') || list.querySelector('button')).focus();
+    document.addEventListener('pointerdown', away, true);
+  });
+  box.append(head);
+  return box;
+}
+
+function optRow(id, label, about, small, choices, value, change) {
+  const row = document.createElement('div'); row.className = 'opt';
+  const name = document.createElement('label'); name.htmlFor = id; name.textContent = label; if (about) name.title = about;
+  if (small) { const s = document.createElement('small'); s.textContent = small; name.append(s); }
+  row.append(name, picker(id, choices, value, change));
+  return row;
+}
+
+function heading(text) { const h = document.createElement('h2'); h.textContent = text; return h; }
+
+function renderOptions() {
+  const box = $('opts'), stamp = lang + JSON.stringify(optValues) + JSON.stringify(launchChoices) + JSON.stringify(overlay);
+  if (box.dataset.stamp === stamp) return;
+  box.dataset.stamp = stamp;
+  const fail = (error) => { $('optError').textContent = explain(error); return false; };
+  const nodes = [heading(t('g_launch'))];
+  nodes.push(optRow('o_console', t('console'), '', t('optStart'), [['', t('optDefault')], ['series-x', t('consoleX')], ['series-s', t('consoleS')]], launchChoices.console, async (v) => {
+    $('optError').textContent = '';
+    try { await invoke('launch_set', { key: 'console', value: v }); launchChoices.console = v; box.dataset.stamp = lang + JSON.stringify(optValues) + JSON.stringify(launchChoices); return true; } catch (error) { return fail(error); }
+  }));
+  nodes.push(document.createElement('div'));
+  nodes.push(heading(t('g_overlay')));
+  const OV = { show: ['off', 'small', 'medium'], size: ['50', '60', '75', '90', '100', '125', '150'], corner: ['top-left', 'top-right', 'bottom-left', 'bottom-right'], color: ['violet', 'midnight', 'plum', 'black', 'graphite', 'navy', 'petrol', 'forest', 'wine', 'brown'], opacity: ['0', '25', '50', '75', '100'] };
+  for (const [key, values] of Object.entries(OV)) {
+    nodes.push(optRow('ov_' + key, t('ov_' + key), '', t('optStart'), values.map((v) => [v, /^\d+$/.test(v) ? v + ' %' : t('ov_' + v)]), overlay[key] ?? values[0], async (v) => {
+      $('optError').textContent = '';
+      try { await invoke('overlay_set', { key, value: v }); overlay[key] = v; box.dataset.stamp = ''; return true; } catch (error) { return fail(error); }
+    }));
+  }
+  nodes.push(document.createElement('div'));
+  for (const group of ['picture', 'scale', 'frames', 'world', 'game']) {
+    nodes.push(heading(t('g_' + group)));
+    for (const o of OPTIONS.filter((x) => x.group === group)) {
+      nodes.push(optRow('o_' + o.key, lang === 'en' ? o.en : o.fr, o.about, o.when === 'Now' ? '' : o.when === 'Start' ? t('optStart') : t('optReset'), [['default', t('optDefault')], ...o.choices.map((c) => [c, c])], optValues[o.key] ?? 'default', async (v) => {
+        $('optError').textContent = '';
+        try { await invoke('options_set', { key: o.key, value: v }); optValues[o.key] = v; box.dataset.stamp = lang + JSON.stringify(optValues) + JSON.stringify(launchChoices); return true; } catch (error) { return fail(error); }
+      }));
+    }
+  }
+  const top = box.scrollTop; box.replaceChildren(...nodes); box.scrollTop = top;
+}
+
+// Les noms de touches que le moteur connaît (parse_vk) : les lettres et chiffres sont ceux du clavier du joueur.
+const KEYNAMES = { ' ': 'SPACE', Shift: 'SHIFT', Control: 'CTRL', Alt: 'ALT', Tab: 'TAB', Enter: 'ENTER', Backspace: 'BACKSPACE', ArrowUp: 'UP', ArrowDown: 'DOWN', ArrowLeft: 'LEFT', ArrowRight: 'RIGHT', CapsLock: 'CAPSLOCK', Insert: 'INSERT', Delete: 'DELETE', Home: 'HOME', End: 'END', PageUp: 'PAGEUP', PageDown: 'PAGEDOWN' };
+const NUMPAD = { NumpadMultiply: 'NUMMULTIPLY', NumpadAdd: 'NUMADD', NumpadSubtract: 'NUMSUBTRACT', NumpadDecimal: 'NUMDECIMAL', NumpadDivide: 'NUMDIVIDE' };
+function keyName(event) {
+  if (/^Numpad\d$/.test(event.code)) return 'NUM' + event.code.slice(6);
+  if (NUMPAD[event.code]) return NUMPAD[event.code];
+  if (/^Digit\d$/.test(event.code)) return event.code.slice(5);
+  if (/^F([1-9]|1[0-2])$/.test(event.key)) return event.key;
+  if (KEYNAMES[event.key]) return KEYNAMES[event.key];
+  return /^[a-z]$/i.test(event.key) ? event.key.toUpperCase() : null;
+}
+const keyOf = (c) => keyValues[c.key] ?? c.def;
+const shown = (text) => !text || text.toLowerCase() === 'none' ? t('keyNone') : text.split(',').map((k) => k.trim()).join(' · ');
+
+async function keysWrite(changes) {
+  $('keyError').textContent = '';
+  // Tout le tableau est écrit : le fichier dit alors toutes les touches, pas seulement celle changée.
+  const all = { enabled: '1', profile: 'custom' };
+  for (const c of CONTROLS) all[c.key] = keyOf(c) || 'none';
+  for (const k of ['sensitivity', 'invert_y']) if (keyValues[k]) all[k] = keyValues[k];
+  Object.assign(all, changes);
+  try { await invoke('keys_set', { values: all }); keyValues = all; } catch (error) { $('keyError').textContent = explain(error); }
+  waiting = null; renderKeys(true);
+}
+
+function preset(azerty) {
+  const swap = { W: 'Z', Z: 'W', A: 'Q', Q: 'A' };
+  const changes = {};
+  for (const c of CONTROLS) changes[c.key] = (c.def || 'none').split(',').map((k) => k.trim()).map((k) => (azerty && swap[k.toUpperCase()]) || k).join(', ');
+  keysWrite(changes);
+}
+
+function renderKeys(force) {
+  const box = $('keys'), stamp = lang + launchChoices.input;
+  if (!force && box.dataset.stamp === stamp) return;
+  box.dataset.stamp = stamp;
+  const nodes = [heading(t('k_mouse'))];
+  nodes.push(optRow('k_input', t('input'), '', t('optStart'), [['keys', t('inputKeys')], ['pad', t('inputPad')], ['auto', t('inputAuto')]], launchChoices.input, async (v) => {
+    try { await invoke('launch_set', { key: 'input', value: v }); launchChoices.input = v; box.dataset.stamp = lang + v; return true; } catch (error) { $('keyError').textContent = explain(error); return false; }
+  }));
+  nodes.push(optRow('k_sens', t('sens'), '', '', ['0.25', '0.5', '0.75', '1.0', '1.25', '1.5', '2.0', '3.0'].map((v) => [v, v]), keyValues.sensitivity ?? '1.0', async (v) => { await keysWrite({ sensitivity: v }); return false; }));
+  nodes.push(optRow('k_inv', t('invertY'), '', '', [['0', t('no')], ['1', t('yes')]], keyValues.invert_y === '1' ? '1' : '0', async (v) => { await keysWrite({ invert_y: v }); return false; }));
+  nodes.push(document.createElement('div'));
+  for (const group of ['move', 'foot', 'car', 'air', 'other']) {
+    nodes.push(heading(t('k_' + group)));
+    for (const c of CONTROLS.filter((x) => x.group === group)) {
+      const row = document.createElement('div'); row.className = 'opt';
+      const name = document.createElement('label'); name.textContent = lang === 'en' ? c.en : c.fr;
+      const cap = document.createElement('button'); cap.type = 'button'; const value = keyOf(c);
+      cap.className = 'keycap' + (waiting === c.key ? ' wait' : !value || value.toLowerCase() === 'none' ? ' none' : '');
+      cap.textContent = waiting === c.key ? t('keyWait') : shown(value); cap.setAttribute('aria-label', name.textContent + ' : ' + cap.textContent);
+      cap.addEventListener('click', () => { waiting = waiting === c.key ? null : c.key; $('keyError').textContent = ''; renderKeys(true); });
+      const clear = document.createElement('button'); clear.type = 'button'; clear.className = 'keyx'; clear.textContent = '×'; clear.title = t('keyClear'); clear.setAttribute('aria-label', t('keyClear'));
+      clear.addEventListener('click', () => keysWrite({ [c.key]: 'none' }));
+      row.append(name, cap, clear); nodes.push(row);
+    }
+  }
+  const top = box.scrollTop; box.replaceChildren(...nodes); box.scrollTop = top;
+}
+
+function captured(name) {
+  if (!waiting) return;
+  if (!name) { $('keyError').textContent = t('keyBad'); return; }
+  keysWrite({ [waiting]: name });
+}
+addEventListener('keydown', (event) => {
+  if (!waiting) return;
+  event.preventDefault(); event.stopPropagation();
+  if (event.key === 'Escape') { waiting = null; renderKeys(true); return; }
+  captured(keyName(event));
+}, true);
+addEventListener('mousedown', (event) => {
+  if (!waiting || event.target.closest('.keycap, .keyx')) return;
+  event.preventDefault();
+  captured(['MOUSE1', 'MOUSE3', 'MOUSE2', 'MOUSE4', 'MOUSE5'][event.button] || null);
+}, true);
+
+function renderSaves() {
+  const box = $('parties');
+  box.replaceChildren(...parties.map((p) => {
+    const card = document.createElement('button');
+    card.className = p.id === picked ? 'card sel' : 'card';
+    card.setAttribute('aria-pressed', p.id === picked);
+    const img = document.createElement('span'); img.className = 'img'; img.style.display = 'block'; img.style.background = shot(p.id);
+    if (p.active) { const b = document.createElement('span'); b.className = 'badge'; b.textContent = t('active'); img.append(b); }
+    const txt = document.createElement('span'); txt.className = 'txt'; txt.style.display = 'block';
+    const nm = document.createElement('span'); nm.className = 'nm'; nm.style.display = 'block'; nm.textContent = p.name;
+    const sub = document.createElement('span'); sub.className = 'sub'; sub.style.display = 'block'; sub.textContent = slotsText(p.slots) + (p.play_secs ? ' · ' + duration(p.play_secs) : '');
+    txt.append(nm, sub); card.append(img, txt);
+    card.addEventListener('click', () => { picked = p.id; sure = ''; $('savesError').textContent = ''; renderSaves(); });
+    return card;
+  }));
+  const cur = parties.find((p) => p.id === picked);
+  if (!cur) return;
+  $('dShot').style.background = shot(cur.id);
+  if (document.activeElement !== $('dName')) $('dName').value = cur.name;
+  $('dTime').textContent = duration(cur.play_secs);
+  $('dLast').textContent = day(cur.last_played);
+  $('dSlots').textContent = slotsText(cur.slots);
+  $('dSize').textContent = (cur.bytes / 1048576).toFixed(1).replace('.', lang === 'en' ? '.' : ',') + (lang === 'en' ? ' MB' : ' Mo');
+  $('dUse').textContent = cur.active ? t('isActive') : t('useThis');
+  $('dUse').disabled = cur.active || busy || (st && st.running);
+  $('dDel').textContent = sure === cur.id ? t('delSure') : t('del');
+  $('dDel').className = sure === cur.id ? 'ghost dup del sure' : 'ghost dup del';
+  $('dDel').disabled = cur.active || busy || (st && st.running);
+}
+
+async function loadSaves() {
+  try { parties = (await invoke('saves_list')).parties; } catch (error) { $('savesError').textContent = explain(error); }
+  if (!parties.some((p) => p.id === picked)) picked = (parties.find((p) => p.active) || parties[0] || { id: '' }).id;
+}
+
+async function savesChange(what, id, name) {
+  $('savesError').textContent = '';
+  try { await invoke('saves_change', { what, id, name }); } catch (error) { $('savesError').textContent = explain(error); }
+  await loadSaves();
+  if (what === 'new') picked = (parties.find((p) => p.active) || { id: picked }).id;
+  render();
+}
+
+// ---------------------------------------------------------------- multijoueur
+function renderMp() {
+  const box = $('mpList');
+  if (!mpServers.length) {
+    const none = document.createElement('p'); none.className = 'note'; none.textContent = t(mpLoaded ? 'mpNone' : 'mpLoading');
+    box.replaceChildren(none);
+  } else {
+    box.replaceChildren(...mpServers.map((s) => {
+      const row = document.createElement('button');
+      row.className = s.address === $('mpAddress').value.trim() ? 'srv sel' : 'srv';
+      const nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = s.name;
+      const sub = document.createElement('span'); sub.className = 'sub'; sub.textContent = (s.note ? s.note + ' ' : '') + (s.password ? t('mpLocked') : '');
+      const ad = document.createElement('span'); ad.className = 'ad'; ad.textContent = s.address;
+      row.append(nm, ad, sub);
+      row.addEventListener('click', () => { $('mpAddress').value = s.address; $('mpError').textContent = ''; renderMp(); });
+      return row;
+    }));
+  }
+  const making = busy && mpGoing && launch && (launch.stage === 'pipelines' || launch.stage === 'programs');
+  const step = launch && launch.stage === 'vimp' ? t('mpGet') + (launch.percent ? ' ' + Math.floor(launch.percent) + ' %' : '') : making ? t(launch.stage === 'pipelines' ? 'stepPipelines' : 'stepPrograms') + ' · ' + Math.floor(launch.percent) + ' %' : (busy && mpGoing ? t(launch && launch.stage === 'playing' ? 'mpPlaying' : 'mpStarting') : '');
+  $('mpNow').hidden = !(making && launch.stage === 'pipelines');
+  $('mpStep').textContent = step;
+  $('mpJoin').disabled = busy || (st && st.running);
+}
+
+async function loadMp() {
+  try { const me = await invoke('mp_get'); if (!$('mpName').value) $('mpName').value = me.name || ''; } catch (error) { /* pas de nom gardé */ }
+  renderMp();
+  try { const list = await invoke('mp_servers'); mpServers = Array.isArray(list) ? list : []; } catch (error) { mpServers = []; }
+  mpLoaded = true;
+  if (!$('mpAddress').value && mpServers.length) $('mpAddress').value = mpServers[0].address;
+  renderMp();
+}
+
+$('mpAddress').addEventListener('input', renderMp);
+['mpNow', 'goNow'].forEach((id) => $(id).addEventListener('click', () => { invoke('play_now').catch(() => {}); }));
+$('mpJoin').addEventListener('click', async () => {
+  $('mpError').textContent = '';
+  busy = true; mpGoing = true; launch = null; renderMp();
+  try {
+    await invoke('mp_join', { address: $('mpAddress').value, password: $('mpPass').value, name: $('mpName').value });
+  } catch (error) {
+    busy = false; mpGoing = false; launch = null;
+    $('mpError').textContent = explain(error);
+  }
+  renderMp();
+});
+
+async function refresh() {
+  st = await invoke('status');
+  await loadSaves();
+  try { optValues = await invoke('options_get'); launchChoices = await invoke('launch_get'); overlay = await invoke('overlay_get'); keyValues = await invoke('keys_get'); } catch { optValues = {}; }
+  if (st.lang === 'en' || st.lang === 'fr') lang = st.lang;
+  render();
+}
+
+function setGo(on) {
+  document.getElementById('app').classList.toggle('go', on);
+  $('after').hidden = !on;
+}
+
+async function play() {
+  if (!st || busy) return;
+  if (!st.game_ok) { view = 'settings'; render(); return; }
+  $('error').textContent = '';
+  busy = true; launch = null; setGo(true); render();
+  // Le M se fend, puis le jeu démarre et Mirage se range.
+  await new Promise((done) => setTimeout(done, 1500));
+  try {
+    await invoke('play');
+  } catch (error) {
+    busy = false; setGo(false);
+    $('error').textContent = explain(error);
+    await refresh();
+  }
+}
+
+async function pick(kind) {
+  $('setError').textContent = '';
+  try { await invoke('pick_folder', { kind }); } catch (error) { $('setError').textContent = explain(error); }
+  await refresh();
+}
+
+document.querySelectorAll('button.tab').forEach((el) => el.addEventListener('click', () => { view = el.dataset.view; render(); if (view === 'mp') loadMp(); }));
+$('fr').addEventListener('click', () => { lang = 'fr'; invoke('set_lang', { lang }); render(); });
+$('en').addEventListener('click', () => { lang = 'en'; invoke('set_lang', { lang }); render(); });
+$('min').addEventListener('click', () => invoke('window_action', { action: 'minimize' }));
+$('close').addEventListener('click', () => invoke('window_action', { action: 'close' }));
+$('play').addEventListener('click', play);
+$('pickGame').addEventListener('click', () => pick('game'));
+$('pickEngine').addEventListener('click', () => pick('native'));
+$('updCheck').addEventListener('click', () => { engine = { phase: 'check' }; render(); invoke('engine_update', { force: true }); });
+$('presetAzerty').addEventListener('click', () => preset(true));
+$('presetQwerty').addEventListener('click', () => preset(false));
+$('engineToggle').addEventListener('click', async () => { await invoke('set_engine', { own: !st.own_engine }); await refresh(); });
+$('logsToggle').addEventListener('click', async () => { await invoke('set_send_logs', { on: !st.send_logs }); await refresh(); });
+$('newParty').addEventListener('click', () => savesChange('new', '', t('newName')));
+$('dUse').addEventListener('click', () => savesChange('use', picked, ''));
+$('dDup').addEventListener('click', () => savesChange('duplicate', picked, ''));
+// Supprimer ne se rattrape pas : il faut cliquer deux fois.
+$('dDel').addEventListener('click', async () => { if (sure !== picked) { sure = picked; renderSaves(); return; } sure = ''; const gone = picked; await savesChange('delete', gone, ''); if (!parties.some((p) => p.id === picked)) picked = (parties.find((p) => p.active) || parties[0] || {}).id; renderSaves(); });
+$('dName').addEventListener('change', () => { if ($('dName').value.trim()) savesChange('rename', picked, $('dName').value); });
+$('dName').addEventListener('keydown', (event) => { if (event.key === 'Enter') $('dName').blur(); });
+listen('launch', (event) => { launch = event.payload; renderLaunch(); renderMp(); });
+listen('engine', async (event) => { engine = event.payload; if (engine.phase === 'ready' || engine.phase === 'failed') await refresh(); else render(); });
+document.addEventListener('contextmenu', (event) => event.preventDefault());
+
+listen('game-ended', async (event) => {
+  busy = false; setGo(false);
+  if (mpGoing) { mpGoing = false; launch = null; $('mpError').textContent = event.payload.played ? '' : t('err_mp_never'); } else $('error').textContent = event.payload.played ? '' : t('err_never');
+  await refresh();
+});
+
+listen('selfupdate', (event) => { selfUp = event.payload; if (st) render(); });
+$('mirCheck').addEventListener('click', () => invoke('self_update'));
+refresh().then(() => { invoke('engine_update'); invoke('self_update'); });
+invoke('home_images').then((list) => { if (Array.isArray(list) && list.every((u) => /^https:\/\/vi\.felicien\.xyz\/files\/slides\/[0-9]+\.(jpg|png)$/.test(u))) { images = list; render(); } }).catch(() => {});
+setTimeout(() => $('intro')?.remove(), 3300);

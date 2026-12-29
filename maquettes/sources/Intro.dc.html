@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Intro d'ouverture de Mirage Launcher</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300..800&display=swap">
+<style>
+body{margin:0}
+@keyframes mtop{0%,6%{transform:translate(-560px,165px);opacity:0}12%{opacity:1}34%{transform:translate(14px,-4px)}42%,88%{transform:none;opacity:1}100%{transform:none;opacity:0}}
+@keyframes mbot{0%,6%{transform:translate(560px,-165px);opacity:0}12%{opacity:1}34%{transform:translate(-14px,4px)}42%,88%{transform:none;opacity:1}100%{transform:none;opacity:0}}
+@keyframes mglow{0%,32%{opacity:0}40%{opacity:1}55%,88%{opacity:.55}100%{opacity:0}}
+@keyframes mwrap{0%,34%{transform:scale(.94)}40%{transform:scale(1.05)}52%{transform:scale(1)}88%{transform:scale(1.02)}100%{transform:scale(1.04)}}
+@keyframes msheen{0%,42%{transform:translateX(-120px)}62%,100%{transform:translateX(760px)}}
+@keyframes flash{0%,33%{opacity:0}38%{opacity:.5}52%,100%{opacity:0}}
+@keyframes halo{0%,30%{opacity:0;transform:scale(.6)}42%{opacity:1;transform:scale(1.1)}60%,88%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(1.1)}}
+@keyframes letter{0%,48%{opacity:0;transform:translateY(22px);filter:blur(10px)}60%,88%{opacity:1;transform:none;filter:blur(0)}100%{opacity:0;transform:none;filter:blur(0)}}
+@keyframes sub{0%,64%{opacity:0;letter-spacing:.5em}76%,88%{opacity:1;letter-spacing:.32em}100%{opacity:0;letter-spacing:.32em}}
+@keyframes twinkle{0%,100%{opacity:.35}50%{opacity:1}}
+@keyframes drift{from{transform:translateX(0)}to{transform:translateX(-60px)}}
+.a{animation-duration:6.5s;animation-timing-function:cubic-bezier(.2,.7,.2,1);animation-iteration-count:infinite;animation-fill-mode:both}
+.mtop{animation:mtop 6.5s cubic-bezier(.2,.75,.2,1) infinite both}
+.mbot{animation:mbot 6.5s cubic-bezier(.2,.75,.2,1) infinite both}
+.mglow{animation:mglow 6.5s ease-out infinite both}
+.msheen{animation:msheen 6.5s ease-in-out infinite both}
+.mwrap{animation:mwrap 6.5s cubic-bezier(.2,.7,.2,1) infinite both;transform-origin:50% 50%}
+.stars{animation:twinkle 3.2s ease-in-out infinite,drift 6.5s linear infinite}
+.word span{display:inline-block;animation:letter 6.5s cubic-bezier(.2,.7,.2,1) infinite both;animation-delay:calc(var(--i)*70ms)}
+@media (prefers-reduced-motion: reduce){.a,.mtop,.mbot,.mglow,.msheen,.mwrap,.stars,.word span{animation:none}.flash{opacity:0}}
+</style>
+</helmet>
+<div style="position: relative; width: 1280px; height: 800px; overflow: hidden; color: #faf8ff; font-family: Inter, 'Segoe UI', sans-serif; background: #05030a">
+<div class="stars" style="position: absolute; inset: 0 -60px 0 0; background: radial-gradient(1.5px 1.5px at 12% 22%, #fff, transparent), radial-gradient(1px 1px at 26% 78%, #fffc, transparent), radial-gradient(1.5px 1.5px at 44% 12%, #fff, transparent), radial-gradient(1px 1px at 71% 30%, #fffc, transparent), radial-gradient(1.5px 1.5px at 88% 84%, #fff, transparent), radial-gradient(1px 1px at 8% 60%, #fffc, transparent), radial-gradient(1px 1px at 62% 88%, #fffc, transparent), radial-gradient(1.5px 1.5px at 93% 18%, #fff, transparent), radial-gradient(1px 1px at 33% 40%, #fffa, transparent), radial-gradient(1px 1px at 79% 58%, #fffa, transparent)"></div>
+<div class="a" style="animation-name: halo; position: absolute; left: 240px; top: -40px; width: 800px; height: 700px; background: radial-gradient(ellipse 50% 50% at 50% 50%, #3a1c7a, transparent 72%)"></div>
+<svg class="mwrap" aria-hidden="true" viewBox="0 0 400 400" style="position: absolute; left: 450px; top: 130px; width: 380px; height: 380px; overflow: visible">
+<defs>
+<linearGradient id="mg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#b9a4e6"/></linearGradient>
+<linearGradient id="ms1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<mask id="mm1" maskUnits="userSpaceOnUse" x="-50" y="-50" width="500" height="520"><rect x="-50" y="-50" width="500" height="520" fill="#fff"/><path d="M-50 282.750L450 135.250" stroke="#000" stroke-width="16"/></mask>
+<clipPath id="mc1"><polygon points="40,340 40,60 118,60 200,190 282,60 360,60 360,340 284,340 284,196 200,326 116,196 116,340"/></clipPath>
+<clipPath id="mt1"><polygon points="-400,-200 800,-200 800,32 -400,386"/></clipPath>
+<clipPath id="mb1"><polygon points="-400,386 800,32 800,700 -400,700"/></clipPath>
+<filter id="mf1" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="34"/></filter>
+<g id="mk1"><g mask="url(#mm1)"><polygon points="40,352 40,72 118,72 200,202 282,72 360,72 360,352 284,352 284,208 200,338 116,208 116,352" fill="#5b3fb0"/><polygon points="40,340 40,60 118,60 200,190 282,60 360,60 360,340 284,340 284,196 200,326 116,196 116,340" fill="url(#mg1)"/><g clip-path="url(#mc1)"><rect class="msheen" x="-160" y="0" width="110" height="400" fill="url(#ms1)" transform="skewX(-18)"/></g></g></g>
+</defs>
+<polygon class="mglow" points="40,340 40,60 118,60 200,190 282,60 360,60 360,340 284,340 284,196 200,326 116,196 116,340" fill="#8b5cff" opacity=".55" filter="url(#mf1)"/>
+<g clip-path="url(#mt1)"><g class="mtop"><use href="#mk1"/></g></g>
+<g clip-path="url(#mb1)"><g class="mbot"><use href="#mk1"/></g></g>
+</svg>
+<div class="a flash" style="animation-name: flash; position: absolute; inset: 0; background: radial-gradient(circle at 50% 40%, #efe4ff, transparent 60%); pointer-events: none"></div>
+<div class="word" style="position: absolute; left: 0; right: 0; top: 570px; text-align: center; font-size: 76px; font-weight: 740; letter-spacing: -.045em; line-height: 1; padding: 6px 0"><span style="--i: 0">M</span><span style="--i: 1">i</span><span style="--i: 2">r</span><span style="--i: 3">a</span><span style="--i: 4">g</span><span style="--i: 5">e</span></div>
+<div class="a" style="animation-name: sub; position: absolute; left: 0; right: 0; top: 664px; text-align: center; font-size: 15px; font-weight: 600; letter-spacing: .32em; color: #cfc6e4">LAUNCHER</div>
+<div style="position: absolute; left: 0; right: 0; bottom: 22px; text-align: center; font-size: 13.5px; color: #b9aed2">Maquette : l'intro tourne en boucle ici. Dans le launcher, elle joue une fois, environ 3 secondes.</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic { renderVals() { return {}; } }
+</script>
+</body>
+</html>

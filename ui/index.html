@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Mirage Launcher</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+<div id="upBar" role="status" hidden></div>
+<svg class="mark" id="mark" aria-hidden="true" viewBox="0 0 400 400">
+<defs>
+<linearGradient id="mg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#b9a4e6"/></linearGradient>
+<linearGradient id="ms1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<mask id="mm1" maskUnits="userSpaceOnUse" x="-50" y="-50" width="500" height="520"><rect x="-50" y="-50" width="500" height="520" fill="#fff"/><path d="M-50 282.750L450 135.250" stroke="#000" stroke-width="16"/></mask>
+<clipPath id="mc1"><polygon points="40,340 40,60 118,60 200,190 282,60 360,60 360,340 284,340 284,196 200,326 116,196 116,340"/></clipPath>
+<clipPath id="mt1"><polygon points="-400,-200 800,-200 800,32 -400,386"/></clipPath>
+<clipPath id="mb1"><polygon points="-400,386 800,32 800,700 -400,700"/></clipPath>
+<filter id="mf1" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="34"/></filter>
+<g id="mk1"><g mask="url(#mm1)"><polygon points="40,352 40,72 118,72 200,202 282,72 360,72 360,352 284,352 284,208 200,338 116,208 116,352" fill="#5b3fb0"/><polygon points="40,340 40,60 118,60 200,190 282,60 360,60 360,340 284,340 284,196 200,326 116,196 116,340" fill="url(#mg1)"/><g clip-path="url(#mc1)"><rect class="msheen" x="-160" y="0" width="110" height="400" fill="url(#ms1)" transform="skewX(-18)"/></g></g></g>
+</defs>
+<polygon class="mglow" points="40,340 40,60 118,60 200,190 282,60 360,60 360,340 284,340 284,196 200,326 116,196 116,340" fill="#8b5cff" opacity=".55" filter="url(#mf1)"/>
+<g clip-path="url(#mt1)"><g class="mtop"><use href="#mk1"/></g></g>
+<g clip-path="url(#mb1)"><g class="mbot"><use href="#mk1"/></g></g>
+</svg>
+<header data-tauri-drag-region>
+<div class="brand" data-tauri-drag-region><svg aria-hidden="true" width="28" height="28" viewBox="0 0 400 400"><polygon points="40,340 40,60 118,60 200,190 282,60 360,60 360,340 284,340 284,196 200,326 116,196 116,340" fill="#faf8ff"/><path d="M0 268L400 150" stroke="#05030a" stroke-width="22"/></svg><span class="name">Mirage</span><span class="ver" id="ver"></span></div>
+<nav aria-label="Pages">
+<button class="tab" data-view="play" data-t="navPlay"></button>
+<button class="tab" data-view="saves" data-t="navSaves"></button>
+<button class="tab" data-view="graphics" data-t="navGraphics"></button>
+<button class="tab" data-view="keys" data-t="navKeys"></button>
+<button class="tab" data-view="mp" data-t="navMulti"></button>
+<button class="tab" data-view="settings" data-t="navSettings"></button>
+</nav>
+<div class="right">
+<div class="lang" role="group" aria-label="Langue"><button id="fr">FR</button><button id="en">EN</button></div>
+<button class="win" id="min" data-aria="minimize"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
+<button class="win" id="close" data-aria="close"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+</header>
+
+<main id="view-play">
+<section class="glass panel home">
+<div class="state"><span class="dot" id="dot"></span><span id="state"></span></div>
+<h1 class="title">Grand Theft Auto VI</h1>
+<div class="rule"></div>
+<div class="label">MODE</div>
+<div class="seg" role="group" aria-label="Mode"><button aria-pressed="true" class="on" data-t="solo"></button><button aria-disabled="true" class="off" data-t="multi"></button></div>
+<div class="hint" data-t="mpOff"></div>
+<div class="row"><span data-t="engine"></span><b id="engine"></b></div>
+<div class="row"><span data-t="game"></span><b id="game"></b></div>
+<div class="row last"><span data-t="party"></span><b id="party"></b></div>
+<div class="grow"></div>
+<p class="error" id="error" role="alert"></p>
+<button class="silver play" id="play"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="currentColor"><path d="M6 3.5l15 8.5-15 8.5z"/></svg><span id="playLabel"></span></button>
+<div class="foot" data-t="noGame"></div>
+</section>
+<section class="glass after" id="after" hidden>
+<h2 class="title" data-t="goTitle"></h2>
+<p id="goStep"></p>
+<button class="ghost now" id="goNow" data-t="playNow" hidden></button>
+<div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="goBar"><div id="goFill"></div></div>
+<p data-t="goText"></p>
+</section>
+</main>
+
+<main id="view-saves" hidden>
+<section class="glass panel wide">
+<div class="head"><h1 class="title" data-t="navSaves"></h1><button class="ghost" id="newParty" data-t="newParty"></button></div>
+<div class="cols">
+<div class="grid" id="parties"></div>
+<aside class="detail">
+<div class="shot" id="dShot"></div>
+<label class="lab" for="dName" data-t="partyName"></label>
+<input id="dName" maxlength="40" autocomplete="off" spellcheck="false">
+<div class="drow"><span data-t="playTime"></span><b id="dTime"></b></div>
+<div class="drow"><span data-t="last"></span><b id="dLast"></b></div>
+<div class="drow"><span data-t="slots"></span><b id="dSlots"></b></div>
+<div class="drow"><span data-t="size"></span><b id="dSize"></b></div>
+<div class="grow"></div>
+<p class="error" id="savesError" role="alert"></p>
+<button class="silver use" id="dUse"></button>
+<div class="pair"><button class="ghost dup" id="dDup" data-t="duplicate"></button><button class="ghost dup del" id="dDel"></button></div>
+</aside>
+</div>
+<p class="note" data-t="savesNote"></p>
+</section>
+</main>
+
+<main id="view-graphics" hidden>
+<section class="glass panel wide">
+<div class="head"><h1 class="title" data-t="navGraphics"></h1><span class="beta" data-t="beta"></span></div>
+<div class="opts" id="opts"></div>
+<p class="error" id="optError" role="alert"></p>
+<p class="note" data-t="optNote"></p>
+</section>
+</main>
+
+<main id="view-keys" hidden>
+<section class="glass panel wide">
+<div class="head"><h1 class="title" data-t="navKeys"></h1><button class="ghost" id="presetAzerty">AZERTY</button><button class="ghost" id="presetQwerty">QWERTY</button><span class="beta" data-t="beta"></span></div>
+<div class="opts" id="keys"></div>
+<p class="error" id="keyError" role="alert"></p>
+<p class="note" data-t="keyNote"></p>
+</section>
+</main>
+
+<main id="view-mp" hidden>
+<section class="glass panel wide">
+<div class="head"><h1 class="title" data-t="navMulti"></h1><span class="beta" data-t="mpBeta"></span></div>
+<div class="cols">
+<div class="mplist" id="mpList"></div>
+<aside class="detail">
+<label class="lab first" for="mpAddress" data-t="mpAddress"></label>
+<input class="field" id="mpAddress" maxlength="90" autocomplete="off" spellcheck="false">
+<label class="lab" for="mpName" data-t="mpName"></label>
+<input class="field" id="mpName" maxlength="24" autocomplete="off" spellcheck="false">
+<label class="lab" for="mpPass" data-t="mpPass"></label>
+<input class="field" id="mpPass" type="password" maxlength="64" autocomplete="off">
+<div class="grow"></div>
+<p class="error" id="mpError" role="alert"></p>
+<p class="mpstep" id="mpStep" role="status"></p>
+<button class="ghost now" id="mpNow" data-t="playNow" hidden></button>
+<button class="silver use" id="mpJoin" data-t="mpJoin"></button>
+</aside>
+</div>
+<p class="note" data-t="mpNote"></p>
+</section>
+</main>
+
+<main id="view-settings" hidden>
+<section class="glass panel wide">
+<h1 class="title" data-t="navSettings"></h1>
+<div class="set"><div><div class="k" data-t="gameFolder"></div><div class="v" id="gamePath"></div></div><button class="ghost" id="pickGame" data-t="choose"></button></div>
+<div class="set"><div><div class="k" data-t="engineFolder"></div><div class="v" id="enginePath"></div></div><button class="ghost" id="pickEngine" data-t="choose"></button></div>
+<div class="set" id="engineRow"><div><div class="k" data-t="ownTitle"></div><div class="v wrap" data-t="ownText"></div></div><button class="ghost" id="engineToggle"></button></div>
+<div class="set"><div><div class="k" data-t="mirTitle"></div><div class="v wrap" id="mirText"></div></div><button class="ghost" id="mirCheck" data-t="updCheck"></button></div>
+<div class="set"><div><div class="k" data-t="updTitle"></div><div class="v wrap" id="updText"></div></div><button class="ghost" id="updCheck" data-t="updCheck"></button></div>
+<div class="set"><div><div class="k" data-t="logsTitle"></div><div class="v wrap" data-t="logsText"></div></div><button class="ghost" id="logsToggle"></button></div>
+<p class="error" id="setError" role="alert"></p>
+<div class="grow"></div>
+<p class="note" data-t="disclaimer"></p>
+<p class="note" data-t="credits"></p>
+</section>
+</main>
+
+<div id="intro" aria-hidden="true">
+<div class="halo"></div>
+<svg class="imark" viewBox="0 0 400 400">
+<defs>
+<linearGradient id="mg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#b9a4e6"/></linearGradient>
+<linearGradient id="ms2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<mask id="mm2" maskUnits="userSpaceOnUse" x="-50" y="-50" width="500" height="520"><rect x="-50" y="-50" width="500" height="520" fill="#fff"/><path d="M-50 282.750L450 135.250" stroke="#000" stroke-width="16"/></mask>
+<clipPath id="mc2"><polygon points="40,340 40,60 118,60 200,190 282,60 360,60 360,340 284,340 284,196 200,326 116,196 116,340"/></clipPath>
+<clipPath id="mt2"><polygon points="-400,-200 800,-200 800,32 -400,386"/></clipPath>
+<clipPath id="mb2"><polygon points="-400,386 800,32 800,700 -400,700"/></clipPath>
+<filter id="mf2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="34"/></filter>
+<g id="mk2"><g mask="url(#mm2)"><polygon points="40,352 40,72 118,72 200,202 282,72 360,72 360,352 284,352 284,208 200,338 116,208 116,352" fill="#5b3fb0"/><polygon points="40,340 40,60 118,60 200,190 282,60 360,60 360,340 284,340 284,196 200,326 116,196 116,340" fill="url(#mg2)"/><g clip-path="url(#mc2)"><rect class="msheen" x="-160" y="0" width="110" height="400" fill="url(#ms2)" transform="skewX(-18)"/></g></g></g>
+</defs>
+<polygon class="mglow" points="40,340 40,60 118,60 200,190 282,60 360,60 360,340 284,340 284,196 200,326 116,196 116,340" fill="#8b5cff" opacity=".55" filter="url(#mf2)"/>
+<g clip-path="url(#mt2)"><g class="mtop"><use href="#mk2"/></g></g>
+<g clip-path="url(#mb2)"><g class="mbot"><use href="#mk2"/></g></g>
+</svg>
+<div class="word"><span style="--i:0">M</span><span style="--i:1">i</span><span style="--i:2">r</span><span style="--i:3">a</span><span style="--i:4">g</span><span style="--i:5">e</span></div>
+</div>
+</div>
+<script src="options.js"></script>
+<script src="controls.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

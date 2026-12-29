@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Réglages graphiques de Mirage Launcher</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&display=swap">
+<style>
+body{margin:0}
+a{color:#cfc6e4;text-decoration:none}a:hover{color:#faf8ff}
+button{font:inherit;letter-spacing:inherit;cursor:pointer;border:0;background:none;color:inherit;padding:0}
+.glass{background:linear-gradient(145deg,#e6daff15,transparent 74%,#d6caff19),rgb(20 11 38/.66);border:1.25px solid #e6dcff4a;box-shadow:inset 0 1px 4px #e9dcff38,inset 0 -2px 8px #b79bff30,0 8px 34px #0004;-webkit-backdrop-filter:blur(40px) saturate(145%);backdrop-filter:blur(40px) saturate(145%)}
+.hit:hover{background:#e7ddff1a;color:#faf8ff}
+.silver{background:linear-gradient(175deg,#fff,#f1ecfb 50%,#cdc3e6);color:#140a26;box-shadow:inset 0 1px 2px #fff,inset 0 -3px 8px #fff,0 4px 22px #0006,0 6px 40px #c9a8ff33}
+.silver:hover{box-shadow:inset 0 0 15px #ffffff50,0 0 32px #8b5cff80}
+.title{background:linear-gradient(172deg,#fff 37%,#d9c8ff 82%,#a88be0);-webkit-background-clip:text;background-clip:text;color:transparent}
+@keyframes orbSpin{to{transform:rotate(360deg)}}
+@keyframes orbSurf{from{transform:translateX(0)}to{transform:translateX(-1190px)}}
+.orb-cor{animation:orbSpin 70s linear infinite;transform-origin:50% 50%}
+.orb-surf{animation:orbSurf 40s ease-in-out infinite alternate;will-change:transform}
+.orb-light,.orb-orbit{animation:orbSpin 16s linear infinite;transform-origin:50% 50%}
+@media (prefers-reduced-motion: reduce){.orb-cor,.orb-surf,.orb-light,.orb-orbit{animation:none}}
+@keyframes msheen{0%,55%{transform:translateX(-120px)}100%{transform:translateX(760px)}}
+.msheen{animation:msheen 7s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.msheen{animation:none}}
+@keyframes float{from{transform:translateY(0)}50%{transform:translateY(-7px)}to{transform:translateY(0)}}
+@keyframes panelIn{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+.mark{overflow:visible;animation:float 8s cubic-bezier(.333,0,.667,1) infinite}
+.panel{animation:panelIn 380ms cubic-bezier(.333,0,.667,1)}
+@media (prefers-reduced-motion: reduce){.mark,.panel{animation:none}}
+.cat:hover{background:#e7ddff14;color:#faf8ff}
+.chip:hover{color:#faf8ff}
+input[type=range]{accent-color:#c9a8ff}
+</style>
+</helmet>
+<div style="position: relative; width: 1280px; height: 800px; overflow: hidden; color: #faf8ff; font-family: Inter, 'Segoe UI', sans-serif; letter-spacing: -.02em; background: radial-gradient(1.5px 1.5px at 12% 22%, #fff9, transparent), radial-gradient(1px 1px at 26% 78%, #fff7, transparent), radial-gradient(1.5px 1.5px at 44% 12%, #fff8, transparent), radial-gradient(1px 1px at 58% 66%, #fff6, transparent), radial-gradient(1px 1px at 71% 30%, #fff7, transparent), radial-gradient(1.5px 1.5px at 88% 84%, #fff6, transparent), radial-gradient(1px 1px at 36% 44%, #fff5, transparent), radial-gradient(1px 1px at 93% 14%, #fff7, transparent), radial-gradient(ellipse 50% 1px at 50% 51%, #efe4ffcc, transparent 90%), radial-gradient(ellipse 43% 4% at 50% 51%, #8b5cff66, transparent 90%), radial-gradient(ellipse 46% 42% at 50% 50%, #2b1558, transparent 75%), #05030a">
+<svg class="mark" aria-hidden="true" viewBox="0 0 400 400" style="position: absolute; display: none">
+<defs>
+<linearGradient id="mg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#b9a4e6"/></linearGradient>
+<linearGradient id="ms1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<mask id="mm1" maskUnits="userSpaceOnUse" x="-50" y="-50" width="500" height="520"><rect x="-50" y="-50" width="500" height="520" fill="#fff"/><path d="M-50 282.750L450 135.250" stroke="#000" stroke-width="16"/></mask>
+<clipPath id="mc1"><polygon points="40,340 40,60 118,60 200,190 282,60 360,60 360,340 284,340 284,196 200,326 116,196 116,340"/></clipPath>
+<clipPath id="mt1"><polygon points="-400,-200 800,-200 800,32 -400,386"/></clipPath>
+<clipPath id="mb1"><polygon points="-400,386 800,32 800,700 -400,700"/></clipPath>
+<filter id="mf1" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="34"/></filter>
+<g id="mk1"><g mask="url(#mm1)"><polygon points="40,352 40,72 118,72 200,202 282,72 360,72 360,352 284,352 284,208 200,338 116,208 116,352" fill="#5b3fb0"/><polygon points="40,340 40,60 118,60 200,190 282,60 360,60 360,340 284,340 284,196 200,326 116,196 116,340" fill="url(#mg1)"/><g clip-path="url(#mc1)"><rect class="msheen" x="-160" y="0" width="110" height="400" fill="url(#ms1)" transform="skewX(-18)"/></g></g></g>
+</defs>
+<polygon class="mglow" points="40,340 40,60 118,60 200,190 282,60 360,60 360,340 284,340 284,196 200,326 116,196 116,340" fill="#8b5cff" opacity=".55" filter="url(#mf1)"/>
+<g clip-path="url(#mt1)"><g class="mtop"><use href="#mk1"/></g></g>
+<g clip-path="url(#mb1)"><g class="mbot"><use href="#mk1"/></g></g>
+</svg>
+<div style="position: absolute; left: 36px; top: 14px; height: 40px; display: flex; align-items: center; gap: 9px"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 400 400"><polygon points="40,340 40,60 118,60 200,190 282,60 360,60 360,340 284,340 284,196 200,326 116,196 116,340" fill="#faf8ff"/><path d="M0 268L400 150" stroke="#05030a" stroke-width="22"/></svg><span style="font-size: 26px; font-weight: 730; letter-spacing: -.045em">Mirage</span><span style="font-size: 16px; font-weight: 550; color: #a79cc0; margin-top: 5px">0.1.0</span></div>
+<div style="position: absolute; right: 12px; top: 8px; display: flex; align-items: center; gap: 10px">
+<div role="group" aria-label="Langue" style="display: flex; gap: 2px; padding: 3px; margin-right: 10px; border-radius: 12px; background: #e7ddff14; box-shadow: inset 0 0 0 1px #e6dcff30">
+<button aria-pressed="{{ isFr }}" onClick="{{ setFr }}" style="width: 48px; height: 38px; border-radius: 9px; font-size: 14.5px; font-weight: 650; background: {{ frBg }}; color: {{ frFg }}">FR</button>
+<button aria-pressed="{{ isEn }}" onClick="{{ setEn }}" style="width: 48px; height: 38px; border-radius: 9px; font-size: 14.5px; font-weight: 650; background: {{ enBg }}; color: {{ enFg }}">EN</button>
+</div>
+<button class="hit" aria-label="Réduire" style="width: 46px; height: 44px; border-radius: 10px; display: grid; place-items: center"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
+<button class="hit" aria-label="Agrandir" style="width: 46px; height: 44px; border-radius: 10px; display: grid; place-items: center"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="1.5"/></svg></button>
+<button class="hit" aria-label="Fermer" style="width: 46px; height: 44px; border-radius: 10px; display: grid; place-items: center"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+<nav aria-label="Pages" style="position: absolute; left: 236px; top: 8px; height: 46px; display: flex; align-items: center; gap: 4px">
+<a class="hit" href="Main.dc.html" style="height: 44px; padding: 0 16px; border-radius: 11px; display: flex; align-items: center; font-size: 16px; font-weight: 500; color: #cfc6e4">{{ n1 }}</a>
+<a class="hit" href="Graphismes.dc.html" style="height: 44px; padding: 0 16px; border-radius: 11px; display: flex; align-items: center; font-size: 16px; font-weight: 650; color: #faf8ff; background: linear-gradient(140deg,#ece4ff40,#ffffff12 65%,#c9a8ff33); box-shadow: inset 0 0 0 1px #faf8ff55, 0 0 20px #c9a8ff2a">{{ n2 }}</a>
+<a class="hit" href="Touches.dc.html" style="height: 44px; padding: 0 16px; border-radius: 11px; display: flex; align-items: center; font-size: 16px; font-weight: 500; color: #cfc6e4">{{ n3 }}</a>
+<span aria-disabled="true" title="{{ n4off }}" style="height: 44px; padding: 0 16px; border-radius: 11px; display: flex; align-items: center; font-size: 16px; font-weight: 500; color: #cfc6e4; color: #8f86a6; cursor: not-allowed">{{ n4 }}</span>
+<button class="hit" style="height: 44px; padding: 0 16px; border-radius: 11px; display: flex; align-items: center; font-size: 16px; font-weight: 500; color: #cfc6e4">{{ n5 }}</button>
+</nav>
+<section class="glass panel" style="position: absolute; left: 30px; top: 72px; width: 1220px; height: 700px; border-radius: 26px; box-sizing: border-box; padding: 28px 30px 24px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; align-items: center; gap: 16px">
+<h1 class="title" style="margin: 0; flex: 1; font-size: 40px; line-height: 1.1; font-weight: 700; letter-spacing: -.05em">{{ t.title }}</h1>
+<div role="group" aria-label="Profil" style="display: flex; gap: 3px; padding: 4px; border-radius: 13px; background: #e7ddff12; box-shadow: inset 0 0 0 1px #e6dcff30">
+<sc-for list="{{ presets }}" as="p" hint-placeholder-count="4">
+<button class="chip" aria-pressed="{{ p.sel }}" onClick="{{ p.pick }}" style="height: 44px; padding: 0 16px; border-radius: 10px; font-size: 15.5px; font-weight: {{ p.weight }}; background: {{ p.bg }}; color: {{ p.fg }}">{{ p.label }}</button>
+</sc-for>
+</div>
+<label style="display: flex; align-items: center; gap: 9px; width: 230px; height: 52px; padding: 0 14px; box-sizing: border-box; border-radius: 13px; background: #e7ddff12; box-shadow: inset 0 0 0 1px #e6dcff30; color: #cfc6e4"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input aria-label="{{ t.search }}" placeholder="{{ t.search }}" style="flex: 1; min-width: 0; background: none; border: 0; outline: 0; color: #faf8ff; font: inherit; font-size: 15.5px"></label>
+</div>
+<div style="flex: 1; min-height: 0; display: flex; gap: 20px">
+<div role="tablist" aria-label="Catégories" style="width: 206px; flex: none; display: flex; flex-direction: column; gap: 4px">
+<sc-for list="{{ cats }}" as="c" hint-placeholder-count="6">
+<button class="cat" role="tab" aria-selected="{{ c.sel }}" onClick="{{ c.pick }}" style="height: 48px; padding: 0 14px; border-radius: 12px; display: flex; align-items: center; justify-content: space-between; font-size: 16.5px; font-weight: {{ c.weight }}; text-align: left; background: {{ c.bg }}; color: {{ c.fg }}; box-shadow: {{ c.shadow }}"><span>{{ c.label }}</span><span style="font-size: 13.5px; font-weight: 500; color: #b9aed2">{{ c.count }}</span></button>
+</sc-for>
+</div>
+<div style="flex: 1; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 104px; gap: 12px; align-content: start">
+<sc-for list="{{ cards }}" as="k" hint-placeholder-count="8">
+<div style="border-radius: 16px; background: #0e0720a6; border: 1px solid #e0d4ff2e; padding: 12px 14px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between">
+<div style="display: flex; align-items: baseline; gap: 10px"><span style="font-size: 16.5px; font-weight: 600; white-space: nowrap">{{ k.label }}</span><span style="flex: 1; min-width: 0; text-align: right; font-size: 13.5px; color: #cfc6e4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ k.help }}</span></div>
+<sc-if value="{{ k.isChips }}" hint-placeholder-val="{{ true }}">
+<div role="group" aria-label="{{ k.label }}" style="display: flex; gap: 6px">
+<sc-for list="{{ k.opts }}" as="o" hint-placeholder-count="3">
+<button class="chip" aria-pressed="{{ o.sel }}" onClick="{{ o.pick }}" style="flex: 1; height: 44px; border-radius: 10px; font-size: 15px; font-weight: {{ o.weight }}; background: {{ o.bg }}; color: {{ o.fg }}; box-shadow: {{ o.shadow }}">{{ o.label }}</button>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{ k.isToggle }}" hint-placeholder-val="{{ false }}">
+<button role="switch" aria-checked="{{ k.on }}" aria-label="{{ k.label }}" onClick="{{ k.flip }}" style="height: 44px; display: flex; align-items: center; gap: 12px; font-size: 15.5px; text-align: left"><span style="flex: none; width: 54px; height: 30px; border-radius: 999px; background: {{ k.track }}; position: relative; box-shadow: {{ k.glow }}"><span style="position: absolute; top: 3px; left: {{ k.knob }}; width: 24px; height: 24px; border-radius: 50%; background: #faf8ff; box-shadow: 0 1px 3px #0a032099"></span></span>{{ k.state }}</button>
+</sc-if>
+<sc-if value="{{ k.isRange }}" hint-placeholder-val="{{ false }}">
+<div style="height: 44px; display: flex; align-items: center; gap: 14px"><input type="range" min="50" max="200" defaultValue="100" aria-label="{{ k.label }}" style="flex: 1; height: 44px; margin: 0"><span style="width: 56px; text-align: right; font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums">100 %</span></div>
+</sc-if>
+</div>
+</sc-for>
+</div>
+</div>
+<div style="display: flex; align-items: center; gap: 16px; padding-top: 14px; border-top: 1px solid #e0d4ff45">
+<button style="height: 44px; font-size: 16px; font-weight: 550; color: #dccfff; text-decoration: underline; text-decoration-color: #b9a4e688; text-underline-offset: 4px">{{ t.reset }}</button>
+<span style="flex: 1; font-size: 14.5px; color: #cfc6e4; text-align: right">{{ t.note }}</span>
+<button class="silver" style="height: 50px; padding: 0 30px; border-radius: 14px; border: 1px solid #fffffff5; font-size: 18px; font-weight: 650">{{ t.apply }}</button>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+renderVals() {
+const lang = (this.state || {}).lang ?? 'fr', L = lang === 'en' ? 1 : 0, tr = (a) => a[L];
+const lg = { n1: tr(['Jouer','Play']), n2: tr(['Graphismes','Graphics']), n3: tr(['Touches','Controls']), n4: tr(['Multijoueur','Multiplayer']), n5: tr(['Réglages','Settings']), n4off: tr(['Aucun serveur connecté pour l’instant','No server connected yet']), isFr: !L, isEn: !!L, frBg: L ? 'none' : 'linear-gradient(176deg,#fff,#cfc4e8)', frFg: L ? '#faf8ff' : '#140a26', enBg: L ? 'linear-gradient(176deg,#fff,#cfc4e8)' : 'none', enFg: L ? '#140a26' : '#faf8ff', setFr: () => this.setState({ lang: 'fr' }), setEn: () => this.setState({ lang: 'en' }) };
+const s = this.state || {}, preset = s.preset ?? 1, cat = s.cat ?? 1, picks = s.picks || {}, on = '0 0 0 1px #fffd inset, 0 3px 12px #0005', pill = 'linear-gradient(176deg,#fff,#cfc4e8)';
+const t = { title: tr(['Graphismes','Graphics']), search: tr(['Chercher un réglage','Search a setting']), reset: tr(['Réinitialiser cette page','Reset this page']), note: tr(['Mêmes réglages que Suspect Native, enregistrés dans son fichier.','Same settings as Suspect Native, saved in its own file.']), apply: tr(['Appliquer','Apply']) };
+const presets = [['Performance','Performance'],['Équilibré','Balanced'],['Qualité','Quality'],['Personnalisé','Custom']].map((n, i) => { const sel = i === preset; return { label: tr(n), sel, weight: sel ? 650 : 500, bg: sel ? pill : 'none', fg: sel ? '#140a26' : '#faf8ff', pick: () => this.setState({ preset: i }) }; });
+const cats = [[['Affichage','Display'],6],[['Qualité','Quality'],8],[['Ray tracing','Ray tracing'],5],[['DLSS et FSR','DLSS and FSR'],7],[['Performance','Performance'],9],[['Avancé','Advanced'],12]].map(([n, count], i) => { const sel = i === cat; return { label: tr(n), count, sel, weight: sel ? 650 : 500, bg: sel ? 'linear-gradient(140deg,#ece4ff40,#ffffff12 65%,#c9a8ff33)' : 'none', fg: sel ? '#faf8ff' : '#cfc6e4', shadow: sel ? 'inset 0 0 0 1px #faf8ff55' : 'none', pick: () => this.setState({ cat: i }) }; });
+const defs = [
+['tex', ['Détail des textures','Texture detail'], ['Plus haut : plus de mémoire vidéo','Higher uses more video memory'], [['Bas','Low'],['Moyen','Medium'],['Élevé','High'],['Complet','Full']], 3],
+['rtp', ['Ray tracing','Ray tracing'], ['Reflets et ombres réalistes','Realistic reflections and shadows'], [['Désactivé','Off'],['Léger','Lite'],['Complet','Full']], 2],
+['rtq', ['Qualité du ray tracing','Ray tracing quality'], ['Précision des reflets','Reflection accuracy'], [['Celle du jeu','Game default'],['Élevée','High'],['Ultra','Ultra']], 0],
+['dist', ['Distance d’affichage','View distance'], ['Jusqu’où le monde est dessiné','How far the world is drawn'], 'range', 0],
+['up', ['Upscaling','Upscaling'], ['Image agrandie pour gagner des FPS','Upscaled picture for more FPS'], [['DLSS','DLSS'],['FSR','FSR'],['Natif','Native']], 0],
+['fg', ['Génération d’images','Frame generation'], ['Images ajoutées entre deux images','Frames added in between'], 'toggle', 1],
+['cap', ['Limite d’images','Frame limit'], ['Images par seconde au maximum','Maximum frames per second'], [['30','30'],['60','60'],['120','120'],['Sans','None']], 1],
+['hdr', ['HDR','HDR'], ['Demande un écran compatible','Needs a compatible display'], 'toggle', 0]
+];
+const cards = defs.map(([id, label, help, kind, def]) => {
+const v = picks[id] ?? def, set = (x) => this.setState({ picks: { ...picks, [id]: x }, preset: 3 });
+const c = { label: tr(label), help: tr(help), isChips: Array.isArray(kind), isToggle: kind === 'toggle', isRange: kind === 'range' };
+if (c.isChips) c.opts = kind.map((n, i) => { const sel = i === v; return { label: tr(n), sel, weight: sel ? 650 : 500, bg: sel ? pill : '#e7ddff12', fg: sel ? '#140a26' : '#e9e2f7', shadow: sel ? on : 'inset 0 0 0 1px #e6dcff26', pick: () => set(i) }; });
+if (c.isToggle) Object.assign(c, { on: !!v, track: v ? 'linear-gradient(180deg,#e2d2ff,#c9a8ff 55%,#a884f0)' : '#d9d0ec55', glow: v ? '0 0 16px #c9a8ff66' : 'none', knob: v ? '27px' : '3px', state: v ? tr(['Activé','On']) : tr(['Désactivé','Off']), flip: () => set(v ? 0 : 1) });
+return c;
+});
+return { ...lg, t, presets, cats, cards };
+}
+}
+</script>
+</body>
+</html>

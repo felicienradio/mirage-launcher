@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Multijoueur de Mirage Launcher</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&display=swap">
+<style>
+body{margin:0}
+a{color:#cfc6e4;text-decoration:none}a:hover{color:#faf8ff}
+button{font:inherit;letter-spacing:inherit;cursor:pointer;border:0;background:none;color:inherit;padding:0}
+.glass{background:linear-gradient(145deg,#e6daff15,transparent 74%,#d6caff19),rgb(20 11 38/.66);border:1.25px solid #e6dcff4a;box-shadow:inset 0 1px 4px #e9dcff38,inset 0 -2px 8px #b79bff30,0 8px 34px #0004;-webkit-backdrop-filter:blur(40px) saturate(145%);backdrop-filter:blur(40px) saturate(145%)}
+.hit:hover{background:#e7ddff1a;color:#faf8ff}
+.silver{background:linear-gradient(175deg,#fff,#f1ecfb 50%,#cdc3e6);color:#140a26;box-shadow:inset 0 1px 2px #fff,inset 0 -3px 8px #fff,0 4px 22px #0006,0 6px 40px #c9a8ff33}
+.silver:hover{box-shadow:inset 0 0 15px #ffffff50,0 0 32px #8b5cff80}
+.title{background:linear-gradient(172deg,#fff 37%,#d9c8ff 82%,#a88be0);-webkit-background-clip:text;background-clip:text;color:transparent}
+@keyframes orbSpin{to{transform:rotate(360deg)}}
+@keyframes orbSurf{from{transform:translateX(0)}to{transform:translateX(-1190px)}}
+.orb-cor{animation:orbSpin 70s linear infinite;transform-origin:50% 50%}
+.orb-surf{animation:orbSurf 40s ease-in-out infinite alternate;will-change:transform}
+.orb-light,.orb-orbit{animation:orbSpin 16s linear infinite;transform-origin:50% 50%}
+@media (prefers-reduced-motion: reduce){.orb-cor,.orb-surf,.orb-light,.orb-orbit{animation:none}}
+@keyframes msheen{0%,55%{transform:translateX(-120px)}100%{transform:translateX(760px)}}
+.msheen{animation:msheen 7s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.msheen{animation:none}}
+@keyframes float{from{transform:translateY(0)}50%{transform:translateY(-7px)}to{transform:translateY(0)}}
+@keyframes panelIn{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+.mark{overflow:visible;animation:float 8s cubic-bezier(.333,0,.667,1) infinite}
+.panel{animation:panelIn 380ms cubic-bezier(.333,0,.667,1)}
+@media (prefers-reduced-motion: reduce){.mark,.panel{animation:none}}
+.srv:hover{background:#e7ddff14}
+</style>
+</helmet>
+<div style="position: relative; width: 1280px; height: 800px; overflow: hidden; color: #faf8ff; font-family: Inter, 'Segoe UI', sans-serif; letter-spacing: -.02em; background: radial-gradient(1.5px 1.5px at 12% 22%, #fff9, transparent), radial-gradient(1px 1px at 26% 78%, #fff7, transparent), radial-gradient(1.5px 1.5px at 44% 12%, #fff8, transparent), radial-gradient(1px 1px at 58% 66%, #fff6, transparent), radial-gradient(1px 1px at 71% 30%, #fff7, transparent), radial-gradient(1.5px 1.5px at 88% 84%, #fff6, transparent), radial-gradient(1px 1px at 36% 44%, #fff5, transparent), radial-gradient(1px 1px at 93% 14%, #fff7, transparent), radial-gradient(ellipse 50% 1px at 50% 51%, #efe4ffcc, transparent 90%), radial-gradient(ellipse 43% 4% at 50% 51%, #8b5cff66, transparent 90%), radial-gradient(ellipse 46% 42% at 50% 50%, #2b1558, transparent 75%), #05030a">
+<svg class="mark" aria-hidden="true" viewBox="0 0 400 400" style="position: absolute; display: none">
+<defs>
+<linearGradient id="mg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#b9a4e6"/></linearGradient>
+<linearGradient id="ms1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<mask id="mm1" maskUnits="userSpaceOnUse" x="-50" y="-50" width="500" height="520"><rect x="-50" y="-50" width="500" height="520" fill="#fff"/><path d="M-50 282.750L450 135.250" stroke="#000" stroke-width="16"/></mask>
+<clipPath id="mc1"><polygon points="40,340 40,60 118,60 200,190 282,60 360,60 360,340 284,340 284,196 200,326 116,196 116,340"/></clipPath>
+<clipPath id="mt1"><polygon points="-400,-200 800,-200 800,32 -400,386"/></clipPath>
+<clipPath id="mb1"><polygon points="-400,386 800,32 800,700 -400,700"/></clipPath>
+<filter id="mf1" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="34"/></filter>
+<g id="mk1"><g mask="url(#mm1)"><polygon points="40,352 40,72 118,72 200,202 282,72 360,72 360,352 284,352 284,208 200,338 116,208 116,352" fill="#5b3fb0"/><polygon points="40,340 40,60 118,60 200,190 282,60 360,60 360,340 284,340 284,196 200,326 116,196 116,340" fill="url(#mg1)"/><g clip-path="url(#mc1)"><rect class="msheen" x="-160" y="0" width="110" height="400" fill="url(#ms1)" transform="skewX(-18)"/></g></g></g>
+</defs>
+<polygon class="mglow" points="40,340 40,60 118,60 200,190 282,60 360,60 360,340 284,340 284,196 200,326 116,196 116,340" fill="#8b5cff" opacity=".55" filter="url(#mf1)"/>
+<g clip-path="url(#mt1)"><g class="mtop"><use href="#mk1"/></g></g>
+<g clip-path="url(#mb1)"><g class="mbot"><use href="#mk1"/></g></g>
+</svg>
+<div style="position: absolute; left: 36px; top: 14px; height: 40px; display: flex; align-items: center; gap: 9px"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 400 400"><polygon points="40,340 40,60 118,60 200,190 282,60 360,60 360,340 284,340 284,196 200,326 116,196 116,340" fill="#faf8ff"/><path d="M0 268L400 150" stroke="#05030a" stroke-width="22"/></svg><span style="font-size: 26px; font-weight: 730; letter-spacing: -.045em">Mirage</span><span style="font-size: 16px; font-weight: 550; color: #a79cc0; margin-top: 5px">0.1.0</span></div>
+<div style="position: absolute; right: 12px; top: 8px; display: flex; align-items: center; gap: 10px">
+<div role="group" aria-label="Langue" style="display: flex; gap: 2px; padding: 3px; margin-right: 10px; border-radius: 12px; background: #e7ddff14; box-shadow: inset 0 0 0 1px #e6dcff30">
+<button aria-pressed="{{ isFr }}" onClick="{{ setFr }}" style="width: 48px; height: 38px; border-radius: 9px; font-size: 14.5px; font-weight: 650; background: {{ frBg }}; color: {{ frFg }}">FR</button>
+<button aria-pressed="{{ isEn }}" onClick="{{ setEn }}" style="width: 48px; height: 38px; border-radius: 9px; font-size: 14.5px; font-weight: 650; background: {{ enBg }}; color: {{ enFg }}">EN</button>
+</div>
+<button class="hit" aria-label="Réduire" style="width: 46px; height: 44px; border-radius: 10px; display: grid; place-items: center"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
+<button class="hit" aria-label="Agrandir" style="width: 46px; height: 44px; border-radius: 10px; display: grid; place-items: center"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="1.5"/></svg></button>
+<button class="hit" aria-label="Fermer" style="width: 46px; height: 44px; border-radius: 10px; display: grid; place-items: center"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+<nav aria-label="Pages" style="position: absolute; left: 236px; top: 8px; height: 46px; display: flex; align-items: center; gap: 4px">
+<a class="hit" href="Main.dc.html" style="height: 44px; padding: 0 16px; border-radius: 11px; display: flex; align-items: center; font-size: 16px; font-weight: 500; color: #cfc6e4">{{ n1 }}</a>
+<a class="hit" href="Graphismes.dc.html" style="height: 44px; padding: 0 16px; border-radius: 11px; display: flex; align-items: center; font-size: 16px; font-weight: 500; color: #cfc6e4">{{ n2 }}</a>
+<a class="hit" href="Touches.dc.html" style="height: 44px; padding: 0 16px; border-radius: 11px; display: flex; align-items: center; font-size: 16px; font-weight: 500; color: #cfc6e4">{{ n3 }}</a>
+<span aria-disabled="true" title="{{ n4off }}" style="height: 44px; padding: 0 16px; border-radius: 11px; display: flex; align-items: center; font-size: 16px; font-weight: 500; color: #faf8ff;  ; color: #8f86a6; cursor: not-allowed">{{ n4 }}</span>
+<button class="hit" style="height: 44px; padding: 0 16px; border-radius: 11px; display: flex; align-items: center; font-size: 16px; font-weight: 500; color: #cfc6e4">{{ n5 }}</button>
+</nav>
+<section class="glass panel" style="position: absolute; left: 30px; top: 72px; width: 1220px; height: 700px; border-radius: 26px; box-sizing: border-box; padding: 28px 30px 24px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; align-items: center; gap: 16px">
+<h1 class="title" style="margin: 0; font-size: 40px; line-height: 1.1; font-weight: 700; letter-spacing: -.05em">{{ t.title }}</h1>
+<span style="height: 30px; padding: 0 12px; border-radius: 8px; display: flex; align-items: center; font-size: 13.5px; font-weight: 600; color: #ffcf7a; box-shadow: inset 0 0 0 1px #ffcf7a88">{{ t.beta }}</span>
+<span style="flex: 1"></span>
+<label style="display: flex; align-items: center; gap: 9px; width: 260px; height: 52px; padding: 0 14px; box-sizing: border-box; border-radius: 13px; background: #e7ddff12; box-shadow: inset 0 0 0 1px #e6dcff30; color: #cfc6e4"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input aria-label="{{ t.search }}" placeholder="{{ t.search }}" style="flex: 1; min-width: 0; background: none; border: 0; outline: 0; color: #faf8ff; font: inherit; font-size: 15.5px"></label>
+<button class="hit" style="height: 52px; padding: 0 18px; border-radius: 13px; font-size: 15.5px; font-weight: 600; box-shadow: inset 0 0 0 1px #e6dcff50">{{ t.direct }}</button>
+</div>
+<div style="flex: 1; min-height: 0; display: flex; gap: 20px">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; gap: 12px; padding: 0 16px; font-size: 12.5px; font-weight: 600; letter-spacing: .12em; color: #cfc6e4"><span style="flex: 1">{{ t.colName }}</span><span style="width: 90px; text-align: right">{{ t.colPlayers }}</span><span style="width: 70px; text-align: right">PING</span></div>
+<sc-for list="{{ servers }}" as="v" hint-placeholder-count="6">
+<button class="srv" aria-pressed="{{ v.sel }}" onClick="{{ v.pick }}" style="height: 66px; padding: 0 16px; border-radius: 14px; display: flex; align-items: center; gap: 12px; text-align: left; background: {{ v.bg }}; box-shadow: {{ v.shadow }}">
+<span style="flex: 1; min-width: 0"><span style="display: block; font-size: 17px; font-weight: 620">{{ v.name }}</span><span style="display: block; font-size: 13.5px; color: #cfc6e4; margin-top: 3px">{{ v.tags }}</span></span>
+<span style="width: 90px; text-align: right; font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums">{{ v.players }}</span>
+<span style="width: 70px; text-align: right; font-size: 15px; color: #cfc6e4; font-variant-numeric: tabular-nums">{{ v.ping }} ms</span>
+</button>
+</sc-for>
+</div>
+<div style="width: 400px; flex: none; border-radius: 16px; background: #0e0720a6; border: 1px solid #e0d4ff2e; padding: 22px; box-sizing: border-box; display: flex; flex-direction: column">
+<div style="height: 120px; border-radius: 12px; background: radial-gradient(ellipse 70% 3px at 50% 62%, #efe4ffcc, transparent 90%), radial-gradient(ellipse 60% 60% at 50% 62%, #5a34bd, transparent 75%), #0a0420; box-shadow: inset 0 0 0 1px #e0d4ff2e"></div>
+<h2 style="margin: 16px 0 6px; font-size: 26px; font-weight: 700; letter-spacing: -.04em">{{ cur.name }}</h2>
+<p style="margin: 0 0 14px; font-size: 15px; line-height: 1.45; color: #cfc6e4">{{ cur.desc }}</p>
+<div style="display: flex; height: 40px; align-items: center; font-size: 15.5px; border-top: 1px solid #e0d4ff2e"><span style="flex: 1; color: #cfc6e4">{{ t.colPlayers }}</span><b style="font-weight: 600">{{ cur.players }}</b></div>
+<div style="display: flex; height: 40px; align-items: center; font-size: 15.5px; border-top: 1px solid #e0d4ff2e"><span style="flex: 1; color: #cfc6e4">{{ t.lang }}</span><b style="font-weight: 600">{{ cur.lang }}</b></div>
+<div style="display: flex; height: 40px; align-items: center; font-size: 15.5px; border-top: 1px solid #e0d4ff2e"><span style="flex: 1; color: #cfc6e4">{{ t.res }}</span><b style="font-weight: 600">{{ cur.res }}</b></div>
+<div style="flex: 1"></div>
+<button class="silver" style="height: 62px; border-radius: 16px; border: 1px solid #fffffff5; font-size: 22px; font-weight: 650; display: flex; align-items: center; justify-content: center; gap: 12px"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M6 3.5l15 8.5-15 8.5z"/></svg>{{ t.join }}</button>
+</div>
+</div>
+<div style="display: flex; align-items: center; gap: 20px; padding-top: 14px; border-top: 1px solid #e0d4ff45">
+<button style="height: 44px; font-size: 16px; font-weight: 550; color: #dccfff; text-decoration: underline; text-decoration-color: #b9a4e688; text-underline-offset: 4px">{{ t.host }}</button>
+<span style="flex: 1; font-size: 14.5px; color: #cfc6e4; text-align: right">{{ t.note }}</span>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+renderVals() {
+const lang = (this.state || {}).lang ?? 'fr', L = lang === 'en' ? 1 : 0, tr = (a) => a[L];
+const lg = { n1: tr(['Jouer','Play']), n2: tr(['Graphismes','Graphics']), n3: tr(['Touches','Controls']), n4: tr(['Multijoueur','Multiplayer']), n5: tr(['Réglages','Settings']), n4off: tr(['Aucun serveur connecté pour l’instant','No server connected yet']), isFr: !L, isEn: !!L, frBg: L ? 'none' : 'linear-gradient(176deg,#fff,#cfc4e8)', frFg: L ? '#faf8ff' : '#140a26', enBg: L ? 'linear-gradient(176deg,#fff,#cfc4e8)' : 'none', enFg: L ? '#140a26' : '#faf8ff', setFr: () => this.setState({ lang: 'fr' }), setEn: () => this.setState({ lang: 'en' }) };
+const sel = (this.state || {}).sel ?? 0;
+const t = { title: tr(['Multijoueur','Multiplayer']), beta: tr(['VI:MP, à tester avec Suspect Native','VI:MP, to be tested with Suspect Native']), search: tr(['Chercher un serveur','Search a server']), direct: tr(['Connexion directe','Direct connect']), colName: tr(['SERVEUR','SERVER']), colPlayers: tr(['Joueurs','Players']), lang: tr(['Langue','Language']), res: tr(['Ressources à télécharger','Resources to download']), join: tr(['Rejoindre','Join']), host: tr(['Héberger mon serveur','Host my own server']), note: tr(['Serveurs d’exemple. Mirage lance ton jeu, il ne le fournit pas.','Sample servers. Mirage launches your game, it does not provide it.']) };
+const fr = tr(['Français','French']), en = tr(['Anglais','English']);
+const list = [
+['Soleil Levant RP', ['Jeu de rôle sérieux, liste blanche','Serious roleplay, whitelist'], '86 / 128', 18, fr, '412 Mo', ['Ville vivante, métiers, entreprises et police jouée par des joueurs.','Living city, jobs, businesses and player-run police.']],
+['Baie des Anges RP', ['Jeu de rôle, débutants bienvenus','Roleplay, beginners welcome'], '41 / 64', 24, fr, '268 Mo', ['Serveur calme pour découvrir le jeu de rôle sans pression.','A calm server to discover roleplay without pressure.']],
+['Leonida Libre', ['Monde libre, courses','Freeroam, races'], '112 / 200', 31, fr + ', ' + en, '95 Mo', ['Monde libre avec courses, cascades et événements chaque soir.','Freeroam with races, stunts and events every evening.']],
+['Vice Nights', ['Jeu de rôle, économie','Roleplay, economy'], '73 / 128', 58, en, '530 Mo', ['Économie poussée, immobilier et vie nocturne.','Deep economy, real estate and nightlife.']],
+['Drift Keys', ['Drift, voitures','Drift, cars'], '19 / 48', 44, en, '140 Mo', ['Circuits de drift et réglages de voitures.','Drift tracks and car tuning.']],
+['Tropiques Freeroam', ['Monde libre, détente','Freeroam, chill'], '8 / 32', 27, fr, '60 Mo', ['Petit serveur entre amis, sans règles compliquées.','Small server among friends, no complicated rules.']]];
+const servers = list.map(([name, tags, players, ping], i) => ({ name, tags: tr(tags), players, ping, sel: i === sel, bg: i === sel ? 'linear-gradient(140deg,#ece4ff40,#ffffff12 65%,#c9a8ff33)' : '#0e072066', shadow: i === sel ? 'inset 0 0 0 1px #faf8ff55' : 'inset 0 0 0 1px #e0d4ff1f', pick: () => this.setState({ sel: i }) }));
+const c = list[sel];
+return { ...lg, t, servers, cur: { name: c[0], players: c[2], lang: c[4], res: c[5], desc: tr(c[6]) } };
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Sauvegardes de Mirage Launcher</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&display=swap">
+<style>
+body{margin:0}
+a{color:#cfc6e4;text-decoration:none}a:hover{color:#faf8ff}
+button{font:inherit;letter-spacing:inherit;cursor:pointer;border:0;background:none;color:inherit;padding:0}
+.glass{background:linear-gradient(145deg,#e6daff15,transparent 74%,#d6caff19),rgb(20 11 38/.66);border:1.25px solid #e6dcff4a;box-shadow:inset 0 1px 4px #e9dcff38,inset 0 -2px 8px #b79bff30,0 8px 34px #0004;-webkit-backdrop-filter:blur(40px) saturate(145%);backdrop-filter:blur(40px) saturate(145%)}
+.hit:hover{background:#e7ddff1a;color:#faf8ff}
+.silver{background:linear-gradient(175deg,#fff,#f1ecfb 50%,#cdc3e6);color:#140a26;box-shadow:inset 0 1px 2px #fff,inset 0 -3px 8px #fff,0 4px 22px #0006,0 6px 40px #c9a8ff33}
+.silver:hover{box-shadow:inset 0 0 15px #ffffff50,0 0 32px #8b5cff80}
+.title{background:linear-gradient(172deg,#fff 37%,#d9c8ff 82%,#a88be0);-webkit-background-clip:text;background-clip:text;color:transparent}
+@keyframes orbSpin{to{transform:rotate(360deg)}}
+@keyframes orbSurf{from{transform:translateX(0)}to{transform:translateX(-1190px)}}
+.orb-cor{animation:orbSpin 70s linear infinite;transform-origin:50% 50%}
+.orb-surf{animation:orbSurf 40s ease-in-out infinite alternate;will-change:transform}
+.orb-light,.orb-orbit{animation:orbSpin 16s linear infinite;transform-origin:50% 50%}
+@media (prefers-reduced-motion: reduce){.orb-cor,.orb-surf,.orb-light,.orb-orbit{animation:none}}
+@keyframes msheen{0%,55%{transform:translateX(-120px)}100%{transform:translateX(760px)}}
+.msheen{animation:msheen 7s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.msheen{animation:none}}
+@keyframes float{from{transform:translateY(0)}50%{transform:translateY(-7px)}to{transform:translateY(0)}}
+@keyframes panelIn{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+.mark{overflow:visible;animation:float 8s cubic-bezier(.333,0,.667,1) infinite}
+.panel{animation:panelIn 380ms cubic-bezier(.333,0,.667,1)}
+@media (prefers-reduced-motion: reduce){.mark,.panel{animation:none}}
+.card:hover{box-shadow:inset 0 0 0 1px #faf8ff66}
+</style>
+</helmet>
+<div style="position: relative; width: 1280px; height: 800px; overflow: hidden; color: #faf8ff; font-family: Inter, 'Segoe UI', sans-serif; letter-spacing: -.02em; background: radial-gradient(1.5px 1.5px at 12% 22%, #fff9, transparent), radial-gradient(1px 1px at 26% 78%, #fff7, transparent), radial-gradient(1.5px 1.5px at 44% 12%, #fff8, transparent), radial-gradient(1px 1px at 58% 66%, #fff6, transparent), radial-gradient(1px 1px at 71% 30%, #fff7, transparent), radial-gradient(1.5px 1.5px at 88% 84%, #fff6, transparent), radial-gradient(1px 1px at 36% 44%, #fff5, transparent), radial-gradient(1px 1px at 93% 14%, #fff7, transparent), radial-gradient(ellipse 50% 1px at 50% 51%, #efe4ffcc, transparent 90%), radial-gradient(ellipse 43% 4% at 50% 51%, #8b5cff66, transparent 90%), radial-gradient(ellipse 46% 42% at 50% 50%, #2b1558, transparent 75%), #05030a">
+<svg class="mark" aria-hidden="true" viewBox="0 0 400 400" style="position: absolute; display: none">
+<defs>
+<linearGradient id="mg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#b9a4e6"/></linearGradient>
+<linearGradient id="ms1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<mask id="mm1" maskUnits="userSpaceOnUse" x="-50" y="-50" width="500" height="520"><rect x="-50" y="-50" width="500" height="520" fill="#fff"/><path d="M-50 282.750L450 135.250" stroke="#000" stroke-width="16"/></mask>
+<clipPath id="mc1"><polygon points="40,340 40,60 118,60 200,190 282,60 360,60 360,340 284,340 284,196 200,326 116,196 116,340"/></clipPath>
+<clipPath id="mt1"><polygon points="-400,-200 800,-200 800,32 -400,386"/></clipPath>
+<clipPath id="mb1"><polygon points="-400,386 800,32 800,700 -400,700"/></clipPath>
+<filter id="mf1" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="34"/></filter>
+<g id="mk1"><g mask="url(#mm1)"><polygon points="40,352 40,72 118,72 200,202 282,72 360,72 360,352 284,352 284,208 200,338 116,208 116,352" fill="#5b3fb0"/><polygon points="40,340 40,60 118,60 200,190 282,60 360,60 360,340 284,340 284,196 200,326 116,196 116,340" fill="url(#mg1)"/><g clip-path="url(#mc1)"><rect class="msheen" x="-160" y="0" width="110" height="400" fill="url(#ms1)" transform="skewX(-18)"/></g></g></g>
+</defs>
+<polygon class="mglow" points="40,340 40,60 118,60 200,190 282,60 360,60 360,340 284,340 284,196 200,326 116,196 116,340" fill="#8b5cff" opacity=".55" filter="url(#mf1)"/>
+<g clip-path="url(#mt1)"><g class="mtop"><use href="#mk1"/></g></g>
+<g clip-path="url(#mb1)"><g class="mbot"><use href="#mk1"/></g></g>
+</svg>
+<div style="position: absolute; left: 36px; top: 14px; height: 40px; display: flex; align-items: center; gap: 9px"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 400 400"><polygon points="40,340 40,60 118,60 200,190 282,60 360,60 360,340 284,340 284,196 200,326 116,196 116,340" fill="#faf8ff"/><path d="M0 268L400 150" stroke="#05030a" stroke-width="22"/></svg><span style="font-size: 26px; font-weight: 730; letter-spacing: -.045em">Mirage</span><span style="font-size: 16px; font-weight: 550; color: #a79cc0; margin-top: 5px">0.1.0</span></div>
+<div style="position: absolute; right: 12px; top: 8px; display: flex; align-items: center; gap: 10px">
+<div role="group" aria-label="Langue" style="display: flex; gap: 2px; padding: 3px; margin-right: 10px; border-radius: 12px; background: #e7ddff14; box-shadow: inset 0 0 0 1px #e6dcff30">
+<button aria-pressed="{{ isFr }}" onClick="{{ setFr }}" style="width: 48px; height: 38px; border-radius: 9px; font-size: 14.5px; font-weight: 650; background: {{ frBg }}; color: {{ frFg }}">FR</button>
+<button aria-pressed="{{ isEn }}" onClick="{{ setEn }}" style="width: 48px; height: 38px; border-radius: 9px; font-size: 14.5px; font-weight: 650; background: {{ enBg }}; color: {{ enFg }}">EN</button>
+</div>
+<button class="hit" aria-label="Réduire" style="width: 46px; height: 44px; border-radius: 10px; display: grid; place-items: center"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
+<button class="hit" aria-label="Agrandir" style="width: 46px; height: 44px; border-radius: 10px; display: grid; place-items: center"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="1.5"/></svg></button>
+<button class="hit" aria-label="Fermer" style="width: 46px; height: 44px; border-radius: 10px; display: grid; place-items: center"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+<nav aria-label="Pages" style="position: absolute; left: 236px; top: 8px; height: 46px; display: flex; align-items: center; gap: 4px">
+<a class="hit" href="Main.dc.html" style="height: 44px; padding: 0 16px; border-radius: 11px; display: flex; align-items: center; font-size: 16px; font-weight: 500; color: #cfc6e4">{{ n1 }}</a>
+<span style="height: 44px; padding: 0 16px; border-radius: 11px; display: flex; align-items: center; font-size: 16px; font-weight: 650; color: #faf8ff; background: linear-gradient(140deg,#ece4ff40,#ffffff12 65%,#c9a8ff33); box-shadow: inset 0 0 0 1px #faf8ff55, 0 0 20px #c9a8ff2a">{{ ns }}</span>
+<a class="hit" href="Graphismes.dc.html" style="height: 44px; padding: 0 16px; border-radius: 11px; display: flex; align-items: center; font-size: 16px; font-weight: 500; color: #cfc6e4">{{ n2 }}</a>
+<a class="hit" href="Touches.dc.html" style="height: 44px; padding: 0 16px; border-radius: 11px; display: flex; align-items: center; font-size: 16px; font-weight: 500; color: #cfc6e4">{{ n3 }}</a>
+<span aria-disabled="true" title="{{ n4off }}" style="height: 44px; padding: 0 16px; border-radius: 11px; display: flex; align-items: center; font-size: 16px; font-weight: 500; color: #cfc6e4; color: #8f86a6; cursor: not-allowed">{{ n4 }}</span>
+<button class="hit" style="height: 44px; padding: 0 16px; border-radius: 11px; display: flex; align-items: center; font-size: 16px; font-weight: 500; color: #cfc6e4">{{ n5 }}</button>
+</nav>
+<section class="glass panel" style="position: absolute; left: 30px; top: 72px; width: 1220px; height: 700px; border-radius: 26px; box-sizing: border-box; padding: 28px 30px 22px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; align-items: center; gap: 12px">
+<h1 class="title" style="margin: 0; flex: 1; font-size: 40px; line-height: 1.1; font-weight: 700; letter-spacing: -.05em">{{ t.title }}</h1>
+<button class="hit" style="height: 48px; padding: 0 18px; border-radius: 12px; font-size: 15.5px; font-weight: 600; box-shadow: inset 0 0 0 1px #e6dcff50">{{ t.imp }}</button>
+<button class="hit" style="height: 48px; padding: 0 18px; border-radius: 12px; font-size: 15.5px; font-weight: 600; box-shadow: inset 0 0 0 1px #e6dcff50">{{ t.neu }}</button>
+</div>
+<div style="flex: 1; min-height: 0; display: flex; gap: 20px">
+<div style="flex: 1; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 250px; gap: 14px; align-content: start">
+<sc-for list="{{ saves }}" as="s" hint-placeholder-count="4">
+<button class="card" aria-pressed="{{ s.sel }}" onClick="{{ s.pick }}" style="text-align: left; border-radius: 16px; overflow: hidden; background: #0e0720a6; box-shadow: {{ s.ring }}; display: flex; flex-direction: column">
+<span style="position: relative; display: block; height: 138px; background: {{ s.img }}"><span style="position: absolute; left: 10px; top: 10px; height: 26px; padding: 0 10px; border-radius: 7px; display: {{ s.badge }}; align-items: center; font-size: 12.5px; font-weight: 700; letter-spacing: .08em; background: #faf8ff; color: #140a26">{{ t.active }}</span></span>
+<span style="display: block; padding: 12px 14px 0"><span style="display: flex; align-items: baseline; gap: 10px"><span style="flex: 1; font-size: 18px; font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ s.name }}</span><span style="font-size: 16px; font-weight: 650; font-variant-numeric: tabular-nums">{{ s.pct }} %</span></span>
+<span role="img" aria-label="{{ s.pctLabel }}" style="display: block; margin-top: 9px; height: 6px; border-radius: 3px; background: #e7ddff1f"><span style="display: block; width: {{ s.pct }}%; height: 100%; border-radius: 3px; background: linear-gradient(90deg,#8b5cff,#efe4ff)"></span></span>
+<span style="display: block; margin-top: 10px; font-size: 14px; color: #cfc6e4">{{ s.sub }}</span></span>
+</button>
+</sc-for>
+</div>
+<div style="width: 400px; flex: none; border-radius: 16px; background: #0e0720a6; border: 1px solid #e0d4ff2e; padding: 20px; box-sizing: border-box; display: flex; flex-direction: column">
+<div style="height: 132px; border-radius: 12px; background: {{ cur.img }}; box-shadow: inset 0 0 0 1px #e0d4ff2e"></div>
+<h2 style="margin: 14px 0 2px; font-size: 25px; font-weight: 700; letter-spacing: -.04em">{{ cur.name }}</h2>
+<div style="font-size: 14.5px; color: #cfc6e4">{{ cur.mission }}</div>
+<div style="display: flex; height: 38px; align-items: center; font-size: 15.5px; border-top: 1px solid #e0d4ff2e; margin-top: 12px"><span style="flex: 1; color: #cfc6e4">{{ t.prog }}</span><b style="font-weight: 600">{{ cur.pct }} %</b></div>
+<div style="display: flex; height: 38px; align-items: center; font-size: 15.5px; border-top: 1px solid #e0d4ff2e"><span style="flex: 1; color: #cfc6e4">{{ t.time }}</span><b style="font-weight: 600">{{ cur.time }}</b></div>
+<div style="display: flex; height: 38px; align-items: center; font-size: 15.5px; border-top: 1px solid #e0d4ff2e"><span style="flex: 1; color: #cfc6e4">{{ t.lastp }}</span><b style="font-weight: 600">{{ cur.last }}</b></div>
+<div style="display: flex; height: 38px; align-items: center; font-size: 15.5px; border-top: 1px solid #e0d4ff2e"><span style="flex: 1; color: #cfc6e4">{{ t.slots }}</span><b style="font-weight: 600">{{ cur.slots }}</b></div>
+<div style="flex: 1"></div>
+<button class="silver" onClick="{{ use }}" style="height: 56px; border-radius: 14px; border: 1px solid #fffffff5; font-size: 19px; font-weight: 650">{{ useLabel }}</button>
+<div style="display: flex; gap: 8px; margin-top: 10px">
+<button class="hit" style="flex: 1; height: 44px; border-radius: 11px; font-size: 14.5px; font-weight: 600; box-shadow: inset 0 0 0 1px #e6dcff40">{{ t.dup }}</button>
+<button class="hit" style="flex: 1; height: 44px; border-radius: 11px; font-size: 14.5px; font-weight: 600; box-shadow: inset 0 0 0 1px #e6dcff40">{{ t.ren }}</button>
+<button class="hit" style="flex: 1; height: 44px; border-radius: 11px; font-size: 14.5px; font-weight: 600; box-shadow: inset 0 0 0 1px #e6dcff40">{{ t.exp }}</button>
+</div>
+</div>
+</div>
+<div style="padding-top: 12px; border-top: 1px solid #e0d4ff45; font-size: 14.5px; color: #cfc6e4">{{ t.note }}</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+renderVals() {
+const lang = (this.state || {}).lang ?? 'fr', L = lang === 'en' ? 1 : 0, tr = (a) => a[L];
+const lg = { n1: tr(['Jouer','Play']), n2: tr(['Graphismes','Graphics']), n3: tr(['Touches','Controls']), n4: tr(['Multijoueur','Multiplayer']), n5: tr(['Réglages','Settings']), n4off: tr(['Aucun serveur connecté pour l’instant','No server connected yet']), isFr: !L, isEn: !!L, frBg: L ? 'none' : 'linear-gradient(176deg,#fff,#cfc4e8)', frFg: L ? '#faf8ff' : '#140a26', enBg: L ? 'linear-gradient(176deg,#fff,#cfc4e8)' : 'none', enFg: L ? '#140a26' : '#faf8ff', setFr: () => this.setState({ lang: 'fr' }), setEn: () => this.setState({ lang: 'en' }) };
+const s = this.state || {}, sel = s.sel ?? 0, active = s.active ?? 0;
+const t = { title: tr(['Sauvegardes','Saved games']), imp: tr(['Importer','Import']), neu: tr(['Nouvelle partie','New game']), active: tr(['ACTIVE','ACTIVE']), prog: tr(['Progression','Progress']), time: tr(['Temps de jeu','Play time']), lastp: tr(['Dernière session','Last session']), slots: tr(['Emplacements dans le jeu','Slots in the game']), dup: tr(['Dupliquer','Duplicate']), ren: tr(['Renommer','Rename']), exp: tr(['Exporter','Export']), note: tr(['Changer de sauvegarde ne supprime rien : Mirage garde une copie de chacune. Exemples inventés pour la maquette.','Switching saves deletes nothing: Mirage keeps a copy of each. Made-up examples for the mockup.']) };
+const data = [
+['Histoire principale', 42, ['38 h de jeu, jouée hier','38 h played, played yesterday'], '38 h', tr(['Hier, 21:14','Yesterday, 21:14']), 6, ['Dernière mission : en cours de chapitre 3','Last mission: chapter 3 in progress'], 'linear-gradient(160deg,#ff9a6b,#c2477d 55%,#2b1558)'],
+['Partie à 100 %', 100, ['112 h de jeu, jouée le 20 décembre','112 h played, played on 20 December'], '112 h', tr(['20 décembre','20 December']), 9, ['Histoire terminée','Story completed'], 'linear-gradient(160deg,#5fd6ff,#3a6fd8 55%,#150b38)'],
+['Essai mods', 8, ['3 h de jeu, jouée le 24 décembre','3 h played, played on 24 December'], '3 h', tr(['24 décembre','24 December']), 2, ['Dernière mission : prologue','Last mission: prologue'], 'linear-gradient(160deg,#ffd27a,#e0703c 55%,#2b1558)'],
+['Deuxième partie', 17, ['11 h de jeu, jouée le 12 décembre','11 h played, played on 12 December'], '11 h', tr(['12 décembre','12 December']), 3, ['Dernière mission : chapitre 1','Last mission: chapter 1'], 'linear-gradient(160deg,#9ff0c8,#2f9a8a 55%,#150b38)']];
+const saves = data.map(([name, pct, sub, , , , , img], i) => ({ name, pct, img, sub: tr(sub), pctLabel: tr(['Progression ','Progress ']) + pct + ' %', sel: i === sel, badge: i === active ? 'flex' : 'none', ring: i === sel ? 'inset 0 0 0 2px #faf8ff' : 'inset 0 0 0 1px #e0d4ff2e', pick: () => this.setState({ sel: i }) }));
+const c = data[sel];
+return { ...lg, ns: tr(['Sauvegardes','Saves']), t, saves, cur: { name: c[0], pct: c[1], time: c[3], last: c[4], slots: c[5], mission: tr(c[6]), img: c[7] }, use: () => this.setState({ active: sel }), useLabel: sel === active ? tr(['Sauvegarde active','Active save']) : tr(['Jouer avec cette sauvegarde','Play with this save']) };
+}
+}
+</script>
+</body>
+</html>

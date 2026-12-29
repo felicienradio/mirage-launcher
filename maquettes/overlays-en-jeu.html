@@ -1,0 +1,29 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Overlays en jeu de Mirage</title><style>
+*{box-sizing:border-box}body{margin:0;background:#05030a;color:#faf8ff;font-family:Inter,"Segoe UI Variable Display","Segoe UI",sans-serif;letter-spacing:-.01em}
+h2{margin:26px 40px 12px;font-size:20px;font-weight:650}h2 span{font-weight:450;color:#cfc6e4}
+.game{position:relative;width:1280px;height:720px;margin:0 auto;overflow:hidden;background:linear-gradient(180deg,#3b2a6b 0%,#8a4f8f 38%,#e08a6a 56%,#2a1b3d 57%,#141021 100%)}
+.game:before{content:"";position:absolute;left:820px;top:300px;width:120px;height:120px;border-radius:50%;background:radial-gradient(#ffe9c4,#ffb37a 60%,transparent 72%)}
+.game:after{content:"Image du jeu (exemple)";position:absolute;right:20px;bottom:14px;font-size:13px;color:#ffffff66}
+.ov{position:absolute;left:28px;top:24px;text-shadow:0 1px 2px #000c,0 0 14px #0009}
+.fps{display:flex;align-items:baseline;gap:10px}.fps b{font-size:64px;line-height:.9;font-weight:300;letter-spacing:-.04em;font-variant-numeric:tabular-nums}.fps span{font-size:15px;font-weight:650;letter-spacing:.16em;color:#c9a8ff}
+.ms{margin-top:6px;font-size:15px;color:#efe4ff;font-variant-numeric:tabular-nums}.ms i{font-style:normal;color:#cfc6e4}
+svg{display:block;margin-top:12px;overflow:visible;filter:drop-shadow(0 1px 2px #000b)}
+.g{margin-top:12px;width:260px}.gl{display:flex;align-items:baseline;gap:8px;font-size:14.5px}.gl span{width:52px;font-weight:650;letter-spacing:.12em;font-size:12.5px;color:#c9a8ff}.gl b{font-weight:600;font-variant-numeric:tabular-nums}.gl i{margin-left:auto;font-style:normal;color:#efe4ff;font-variant-numeric:tabular-nums}
+.bar{margin-top:5px;height:3px;border-radius:2px;background:#ffffff38;box-shadow:0 1px 2px #0008}.bar div{height:100%;border-radius:2px;background:linear-gradient(90deg,#8b5cff,#efe4ff)}
+.info{margin-top:16px;font-size:14.5px;line-height:1.75;color:#efe4ff}.info b{font-weight:600;color:#faf8ff}
+.key{position:absolute;left:28px;bottom:22px;font-size:13.5px;color:#efe4ff;text-shadow:0 1px 2px #000c}.key kbd{font:inherit;font-weight:650;padding:2px 7px;border-radius:5px;box-shadow:inset 0 0 0 1px #ffffff99;margin-right:6px}
+.alert{position:absolute;right:28px;top:26px;display:flex;gap:12px;align-items:flex-start;max-width:340px;text-shadow:0 1px 2px #000c,0 0 14px #0009}.alert .dot{flex:none;margin-top:6px;width:9px;height:9px;border-radius:50%;background:#ffcf7a;box-shadow:0 0 12px #f59a3c}.alert b{display:block;font-size:16px;font-weight:650}.alert span{display:block;margin-top:3px;font-size:14px;color:#efe4ff}
+.ov,.alert,.key{zoom:.56}.ov{left:32px;top:28px}.alert{right:32px;top:30px}.key{left:32px;bottom:26px}
+.regl{width:1280px;margin:0 auto;padding:22px 40px 8px;display:flex;align-items:center;gap:18px;font-size:16px}.regl span{flex:1}.regl small{display:block;margin-top:3px;font-size:13.5px;color:#cfc6e4}
+.seg{display:flex;gap:4px;padding:4px;border-radius:12px;background:#e7ddff12;box-shadow:inset 0 0 0 1px #e6dcff30}.seg b{padding:9px 18px;border-radius:9px;font-size:14.5px;font-weight:550;color:#cfc6e4}.seg b.on{background:linear-gradient(176deg,#fff,#cfc4e8);color:#140a26;font-weight:650}
+</style></head><body>
+<h2>F9, vue compacte <span>· sans cadre, posée sur l’image</span></h2>
+<div class="game"><div class="ov"><div class="fps"><b>118</b><span>FPS</span></div><div class="ms">8,4 ms <i>· 1 % bas 84</i></div></div><div class="key"><kbd>F9</kbd>changer de vue</div></div>
+<h2>F9, vue avancée <span>· avec une alerte en haut à droite</span></h2>
+<div class="game"><div class="ov"><div class="fps"><b>118</b><span>FPS</span></div><div class="ms">8,4 ms <i>· 1 % bas 84</i></div>
+<svg width="260" height="44" viewBox="0 0 260 44" role="img" aria-label="Temps de chaque image"><path d="M0.0 33.0L9.0 31.3L17.9 32.5L26.9 29.7L35.9 31.9L44.8 30.8L53.8 24.2L62.8 31.3L71.7 32.5L80.7 31.9L89.7 28.0L98.6 30.8L107.6 31.9L116.6 32.5L125.5 30.3L134.5 12.1L143.4 29.7L152.4 31.9L161.4 31.3L170.3 32.5L179.3 30.8L188.3 31.9L197.2 29.2L206.2 31.3L215.2 31.9L224.1 30.8L233.1 32.5L242.1 31.3L251.0 27.0L260.0 30.8" fill="none" stroke="#efe4ff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>
+<div class="g"><div class="gl"><span>GPU</span><b>92 %</b><i>67 °C</i></div><div class="bar"><div style="width:92%"></div></div></div><div class="g"><div class="gl"><span>CPU</span><b>41 %</b><i>58 °C</i></div><div class="bar"><div style="width:41%"></div></div></div><div class="g"><div class="gl"><span>VRAM</span><b>9,8 Go</b><i>sur 16 Go</i></div><div class="bar"><div style="width:61%"></div></div></div><div class="g"><div class="gl"><span>RAM</span><b>14,2 Go</b><i>sur 32 Go</i></div><div class="bar"><div style="width:44%"></div></div></div>
+<div class="info"><b>3840 × 2160</b> · DLSS Qualité<br>Génération d’images <b>×2</b><br>Ray tracing <b>Complet</b></div></div>
+<div class="alert"><span class="dot"></span><div><b>Mémoire vidéo presque pleine</b><span>Baisse la qualité des textures pour éviter les saccades.</span></div></div>
+<div class="key"><kbd>F9</kbd>changer de vue</div></div>
+<h2>Dans les réglages du launcher <span>· la taille se choisit</span></h2><div class="regl"><span>Taille des overlays<small>Les maquettes ci-dessus sont en « Petite ».</small></span><div class="seg"><b class="on">Petite</b><b>Normale</b><b>Grande</b></div></div><div style="height:30px"></div></body></html>

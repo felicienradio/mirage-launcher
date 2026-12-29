@@ -1,0 +1,96 @@
+<!doctype html><meta charset="utf-8"><body>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&display=swap">
+<style>
+body{margin:0}
+a{color:#cfc6e4;text-decoration:none}a:hover{color:#faf8ff}
+button{font:inherit;letter-spacing:inherit;cursor:pointer;border:0;background:none;color:inherit;padding:0}
+.glass{background:linear-gradient(145deg,#e6daff15,transparent 74%,#d6caff19),rgb(20 11 38/.66);border:1.25px solid #e6dcff4a;box-shadow:inset 0 1px 4px #e9dcff38,inset 0 -2px 8px #b79bff30,0 8px 34px #0004;-webkit-backdrop-filter:blur(40px) saturate(145%);backdrop-filter:blur(40px) saturate(145%)}
+.hit:hover{background:#e7ddff1a;color:#faf8ff}
+.silver{background:linear-gradient(175deg,#fff,#f1ecfb 50%,#cdc3e6);color:#140a26;box-shadow:inset 0 1px 2px #fff,inset 0 -3px 8px #fff,0 4px 22px #0006,0 6px 40px #c9a8ff33}
+.silver:hover{box-shadow:inset 0 0 15px #ffffff50,0 0 32px #8b5cff80}
+.title{background:linear-gradient(172deg,#fff 37%,#d9c8ff 82%,#a88be0);-webkit-background-clip:text;background-clip:text;color:transparent}
+@keyframes orbSpin{to{transform:rotate(360deg)}}
+@keyframes orbSurf{from{transform:translateX(0)}to{transform:translateX(-1190px)}}
+.orb-cor{animation:orbSpin 70s linear infinite;transform-origin:50% 50%}
+.orb-surf{animation:orbSurf 40s ease-in-out infinite alternate;will-change:transform}
+.orb-light,.orb-orbit{animation:orbSpin 16s linear infinite;transform-origin:50% 50%}
+@media (prefers-reduced-motion: reduce){.orb-cor,.orb-surf,.orb-light,.orb-orbit{animation:none}}
+@keyframes msheen{0%,55%{transform:translateX(-120px)}100%{transform:translateX(760px)}}
+.msheen{animation:msheen 7s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.msheen{animation:none}}
+.mtop,.mbot,.mglow{transition:transform 900ms cubic-bezier(.6,0,.2,1),opacity 900ms ease-in}
+.go .mtop{transform:translate(-560px,165px);opacity:0}.go .mbot{transform:translate(560px,-165px);opacity:0}.go .mglow{opacity:0}
+.after{animation:panelIn 420ms cubic-bezier(.333,0,.667,1) 650ms both}
+@media (prefers-reduced-motion: reduce){.mtop,.mbot,.mglow{transition:none}.after{animation:none}}
+@keyframes float{from{transform:translateY(0)}50%{transform:translateY(-7px)}to{transform:translateY(0)}}
+@keyframes panelIn{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+.mark{overflow:visible;animation:float 8s cubic-bezier(.333,0,.667,1) infinite}
+.panel{animation:panelIn 380ms cubic-bezier(.333,0,.667,1)}
+@media (prefers-reduced-motion: reduce){.mark,.panel{animation:none}}
+.seg button:hover{color:#faf8ff}
+</style>
+
+<div style="position: relative; width: 1280px; height: 800px; overflow: hidden; color: #faf8ff; font-family: Inter, 'Segoe UI', sans-serif; letter-spacing: -.02em; background: radial-gradient(1.5px 1.5px at 12% 22%, #fff9, transparent), radial-gradient(1px 1px at 26% 78%, #fff7, transparent), radial-gradient(1.5px 1.5px at 44% 12%, #fff8, transparent), radial-gradient(1px 1px at 58% 66%, #fff6, transparent), radial-gradient(1px 1px at 71% 30%, #fff7, transparent), radial-gradient(1.5px 1.5px at 88% 84%, #fff6, transparent), radial-gradient(1px 1px at 36% 44%, #fff5, transparent), radial-gradient(1px 1px at 93% 14%, #fff7, transparent), radial-gradient(ellipse 50% 1px at 31% 51%, #efe4ffcc, transparent 90%), radial-gradient(ellipse 43% 4% at 31% 51%, #8b5cff66, transparent 90%), radial-gradient(ellipse 46% 42% at 31% 50%, #2b1558, transparent 75%), #05030a">
+<svg class="mark go" aria-hidden="true" viewBox="0 0 400 400" style="position: absolute; left: 130px; top: 150px; width: 500px; height: 500px">
+<defs>
+<linearGradient id="mg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#b9a4e6"/></linearGradient>
+<linearGradient id="ms1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<mask id="mm1" maskUnits="userSpaceOnUse" x="-50" y="-50" width="500" height="520"><rect x="-50" y="-50" width="500" height="520" fill="#fff"/><path d="M-50 282.750L450 135.250" stroke="#000" stroke-width="16"/></mask>
+<clipPath id="mc1"><polygon points="40,340 40,60 118,60 200,190 282,60 360,60 360,340 284,340 284,196 200,326 116,196 116,340"/></clipPath>
+<clipPath id="mt1"><polygon points="-400,-200 800,-200 800,32 -400,386"/></clipPath>
+<clipPath id="mb1"><polygon points="-400,386 800,32 800,700 -400,700"/></clipPath>
+<filter id="mf1" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="34"/></filter>
+<g id="mk1"><g mask="url(#mm1)"><polygon points="40,352 40,72 118,72 200,202 282,72 360,72 360,352 284,352 284,208 200,338 116,208 116,352" fill="#5b3fb0"/><polygon points="40,340 40,60 118,60 200,190 282,60 360,60 360,340 284,340 284,196 200,326 116,196 116,340" fill="url(#mg1)"/><g clip-path="url(#mc1)"><rect class="msheen" x="-160" y="0" width="110" height="400" fill="url(#ms1)" transform="skewX(-18)"/></g></g></g>
+</defs>
+<polygon class="mglow" points="40,340 40,60 118,60 200,190 282,60 360,60 360,340 284,340 284,196 200,326 116,196 116,340" fill="#8b5cff" opacity=".55" filter="url(#mf1)"/>
+<g clip-path="url(#mt1)"><g class="mtop"><use href="#mk1"/></g></g>
+<g clip-path="url(#mb1)"><g class="mbot"><use href="#mk1"/></g></g>
+</svg>
+<div style="position: absolute; left: 36px; top: 14px; height: 40px; display: flex; align-items: center; gap: 9px"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 400 400"><polygon points="40,340 40,60 118,60 200,190 282,60 360,60 360,340 284,340 284,196 200,326 116,196 116,340" fill="#faf8ff"/><path d="M0 268L400 150" stroke="#05030a" stroke-width="22"/></svg><span style="font-size: 26px; font-weight: 730; letter-spacing: -.045em">Mirage</span><span style="font-size: 16px; font-weight: 550; color: #a79cc0; margin-top: 5px">0.1.0</span></div>
+<div style="position: absolute; right: 12px; top: 8px; display: flex; align-items: center; gap: 10px">
+<div role="group" aria-label="Langue" style="display: flex; gap: 2px; padding: 3px; margin-right: 10px; border-radius: 12px; background: #e7ddff14; box-shadow: inset 0 0 0 1px #e6dcff30">
+<button aria-pressed="true" onClick="" style="width: 48px; height: 38px; border-radius: 9px; font-size: 14.5px; font-weight: 650; background: linear-gradient(176deg,#fff,#cfc4e8); color: #140a26">FR</button>
+<button aria-pressed="false" onClick="" style="width: 48px; height: 38px; border-radius: 9px; font-size: 14.5px; font-weight: 650; background: none; color: #faf8ff">EN</button>
+</div>
+<button class="hit" aria-label="Réduire" style="width: 46px; height: 44px; border-radius: 10px; display: grid; place-items: center"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
+<button class="hit" aria-label="Agrandir" style="width: 46px; height: 44px; border-radius: 10px; display: grid; place-items: center"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="1.5"/></svg></button>
+<button class="hit" aria-label="Fermer" style="width: 46px; height: 44px; border-radius: 10px; display: grid; place-items: center"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+<nav aria-label="Pages" style="position: absolute; left: 236px; top: 8px; height: 46px; display: flex; align-items: center; gap: 4px">
+<a class="hit" href="Main.dc.html" style="height: 44px; padding: 0 16px; border-radius: 11px; display: flex; align-items: center; font-size: 16px; font-weight: 650; color: #faf8ff; background: linear-gradient(140deg,#ece4ff40,#ffffff12 65%,#c9a8ff33); box-shadow: inset 0 0 0 1px #faf8ff55, 0 0 20px #c9a8ff2a">Jouer</a>
+<a class="hit" href="Graphismes.dc.html" style="height: 44px; padding: 0 16px; border-radius: 11px; display: flex; align-items: center; font-size: 16px; font-weight: 500; color: #cfc6e4">Graphismes</a>
+<a class="hit" href="Touches.dc.html" style="height: 44px; padding: 0 16px; border-radius: 11px; display: flex; align-items: center; font-size: 16px; font-weight: 500; color: #cfc6e4">Touches</a>
+<span aria-disabled="true" title="Aucun serveur connecté pour l’instant" style="height: 44px; padding: 0 16px; border-radius: 11px; display: flex; align-items: center; font-size: 16px; font-weight: 500; color: #cfc6e4; color: #8f86a6; cursor: not-allowed">Multijoueur</span>
+<button class="hit" style="height: 44px; padding: 0 16px; border-radius: 11px; display: flex; align-items: center; font-size: 16px; font-weight: 500; color: #cfc6e4">Réglages</button>
+</nav>
+<section class="glass panel" style="position: absolute; left: 770px; top: 100px; width: 480px; height: 624px; border-radius: 26px; box-sizing: border-box; padding: 36px 36px 28px; display: flex; flex-direction: column">
+<div style="display: flex; align-items: center; gap: 13px; font-size: 20px; font-weight: 500; margin-bottom: 14px"><span style="width: 12px; height: 12px; border-radius: 50%; background: #c9a8ff; box-shadow: 0 0 12px #8b5cff, inset 0 0 3px #fff"></span>Jeu en cours</div>
+<h1 class="title" style="margin: 0 0 18px; font-size: 56px; line-height: .98; font-weight: 740; letter-spacing: -.055em">Grand Theft Auto VI</h1>
+<div style="border-top: 1px solid #ece4ff7a; margin-bottom: 14px"></div>
+<div style="font-size: 13px; font-weight: 550; letter-spacing: .14em; color: #cfc6e4; margin-bottom: 8px">MODE</div>
+<div class="seg" role="group" aria-label="Mode" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; padding: 5px; border-radius: 14px; background: #e7ddff12; box-shadow: inset 0 0 0 1px #e6dcff30">
+
+<button aria-pressed="true" aria-disabled="false" onClick="" style="cursor: pointer; height: 50px; border-radius: 10px; font-size: 20px; font-weight: 650; background: linear-gradient(176deg,#fff,#cfc4e8); color: #140a26">Solo</button>
+
+<button aria-pressed="false" aria-disabled="true" onClick="" style="cursor: not-allowed; height: 50px; border-radius: 10px; font-size: 20px; font-weight: 500; background: none; color: #8f86a6">Multijoueur</button>
+
+</div>
+<div style="margin-top: 8px; font-size: 13.5px; color: #cfc6e4">Multijoueur indisponible : aucun serveur connecté pour l’instant.</div>
+<div style="margin-top: 12px; display: flex; align-items: center; gap: 12px; height: 44px; font-size: 18px; border-bottom: 1px solid #e0d4ff2e"><span style="flex: 1; color: #cfc6e4">Moteur</span><span style="font-weight: 600">Suspect Native 3.0.1</span><span style="color: #c9a8ff; font-weight: 600">À jour</span></div>
+<div style="display: flex; align-items: center; gap: 12px; height: 44px; font-size: 18px; border-bottom: 1px solid #e0d4ff2e"><span style="flex: 1; color: #cfc6e4">Carte graphique</span><span style="font-weight: 600">GeForce RTX 3070</span></div>
+<div style="display: flex; align-items: center; gap: 12px; height: 44px; font-size: 18px"><span style="flex: 1; color: #cfc6e4">Clavier</span><span style="font-weight: 600">AZERTY, détecté</span></div>
+<div style="flex: 1"></div>
+<button class="silver" onClick="" style="height: 74px; border-radius: 18px; border: 1px solid #fffffff5; font-size: 28px; font-weight: 650; letter-spacing: -.025em; display: flex; align-items: center; justify-content: center; gap: 16px"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="currentColor"><path d="M6 3.5l15 8.5-15 8.5z"/></svg>Jeu en cours</button>
+<div style="display: flex; justify-content: space-between; align-items: center; margin-top: 12px; padding: 0 6px; font-size: 15px; color: #cfc6e4"><a href="Graphismes.dc.html">Options de lancement</a><span>Dernière session <b style="color: #faf8ff; font-weight: 640">58 FPS</b></span></div>
+</section>
+
+<div class="glass after" style="position: absolute; left: 110px; top: 196px; width: 540px; border-radius: 26px; box-sizing: border-box; padding: 30px">
+<h2 class="title" style="margin: 0 0 18px; font-size: 34px; font-weight: 700; letter-spacing: -.045em">Le jeu est lancé</h2>
+<div style="display: flex; gap: 14px; padding: 14px 0; border-top: 1px solid #e0d4ff2e"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#c9a8ff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 2px"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M3 13h18M15 20l3-3 3 3"/></svg><div><div style="font-size: 17px; font-weight: 620">Mirage reste en arrière-plan</div><div style="margin-top: 4px; font-size: 14.5px; line-height: 1.45; color: #cfc6e4">La fenêtre se ferme et Mirage se range dans la zone de notification, près de l’horloge. Rien dans la barre des tâches.</div></div></div>
+<div style="padding: 14px 0 0; border-top: 1px solid #e0d4ff2e"><div style="font-size: 13px; font-weight: 600; letter-spacing: .14em; color: #cfc6e4">STATUT DISCORD</div>
+<div style="margin-top: 10px; display: flex; align-items: center; gap: 14px; padding: 14px; border-radius: 14px; background: #0e0720a6; border: 1px solid #e0d4ff2e"><svg aria-hidden="true" width="54" height="54" viewBox="-100 -100 600 600" style="flex: none; border-radius: 12px; background: #1c0f3c"><polygon points="40,340 40,60 118,60 200,190 282,60 360,60 360,340 284,340 284,196 200,326 116,196 116,340" fill="#faf8ff"/><path d="M0 268L400 150" stroke="#1c0f3c" stroke-width="20"/></svg><div><div style="font-size: 17px; font-weight: 650">Joue à GTA VI</div><div style="margin-top: 2px; font-size: 14.5px; color: #cfc6e4">depuis Mirage</div><div style="margin-top: 2px; font-size: 14.5px; color: #cfc6e4; font-variant-numeric: tabular-nums">00:12 écoulées</div></div></div></div>
+<button class="hit" onClick="" style="margin-top: 20px; height: 46px; padding: 0 18px; border-radius: 12px; font-size: 15.5px; font-weight: 600; box-shadow: inset 0 0 0 1px #e6dcff50">Rejouer l’animation</button>
+</div>
+
+</div>

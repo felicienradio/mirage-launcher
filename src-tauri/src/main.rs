@@ -1,0 +1,1082 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+//! Mirage Launcher : lance la copie du jeu du joueur avec Suspect Native.
+//! Mirage ne contient, ne télécharge et ne partage aucun fichier du jeu.
+//!
+//! La façon de démarrer Suspect Native (arguments, variables, dossiers) suit le launcher de Suspect
+//! (github.com/DKSus17/Suspect, GPL-3.0, `launcher/src-tauri/src/native.rs`).
+#![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
+
+mod adopt;
+mod engine;
+mod journal;
+mod mp;
+mod update;
+mod options;
+mod saves;
+
+use discord_rich_presence::{activity, DiscordIpc, DiscordIpcClient};
+use serde::{Deserialize, Serialize};
+use std::fs;
+use std::path::{Path, PathBuf};
+use std::process::{Command, Stdio};
+use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::Mutex;
+use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
+use tauri::menu::{Menu, MenuItem};
+use tauri::tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent};
+use tauri::{AppHandle, Emitter, Manager};
+use tauri_plugin_dialog::DialogExt;
+
+/// Le programme du jeu dans la copie du joueur.
+const GAME_EXE: &str = "game_scarlett_master.exe";
+/// Le programme de Suspect Native, et le nom du programme du jeu qu'il fabrique dans `native\`.
+const STARTER: &str = engine::STARTER;
+/// Identifiant de l'application Discord de Mirage. Vide : pas de statut Discord.
+const DISCORD_APP_ID: &str = "";
+const CREATE_NO_WINDOW: u32 = 0x0800_0000;
+
+static RUNNING: AtomicBool = AtomicBool::new(false);
+/// Le moteur a été vérifié depuis l'ouverture de Mirage.
+static CHECKED: AtomicBool = AtomicBool::new(false);
+static ENGINE: Mutex<()> = Mutex::new(());
+
+#[derive(Serialize, Deserialize, Clone, Default)]
+struct Config {
+    #[serde(default)]
+    game_dir: String,
+    /// Le dossier `native` de Suspect, celui qui contient `suspect-native.exe`.
+    #[serde(default)]
+    native_dir: String,
+    #[serde(default)]
+    lang: String,
+    /// Le profil de console du jeu : `series-x`, `series-s` ; vide : celui du menu du jeu.
+    #[serde(default)]
+    console: String,
+    /// Avec quoi on joue : `keys` (clavier et souris, par défaut), `pad` (manette) ou `auto` (le moteur choisit).
+    #[serde(default)]
+    input: String,
+    /// Le moteur qui lance le jeu : celui de Mirage (par défaut) ou `suspect`, celui de Suspect tel quel.
+    #[serde(default)]
+    engine: String,
+    /// Les overlays du moteur en jeu (`show`, `size`, `corner`, `color`, `opacity`) ; ce qui manque est le choix de Mirage.
+    #[serde(default)]
+    overlay: std::collections::BTreeMap<String, String>,
+    #[serde(default)]
+    last_session_secs: u64,
+    /// La partie dont les sauvegardes sont en place dans le jeu.
+    #[serde(default)]
+    active_party: String,
+    /// Le numéro de série de la dernière liste de versions vue.
+    #[serde(default)]
+    manifest_serial: u64,
+    /// Un identifiant au hasard de cette installation, pour ses journaux. Ce n'est pas le joueur.
+    #[serde(default)]
+    install_id: String,
+    /// Faux : les journaux restent sur ce PC.
+    #[serde(default)]
+    keep_logs_here: bool,
+    /// Le nom du joueur en multijoueur.
+    #[serde(default)]
+    mp_name: String,
+}
+
+fn config_path() -> PathBuf {
+    dirs::data_local_dir().unwrap_or_else(|| PathBuf::from(".")).join("Mirage").join("config.json")
+}
+
+fn load_config() -> Config {
+    fs::read_to_string(config_path()).ok().and_then(|s| serde_json::from_str(&s).ok()).unwrap_or_default()
+}
+
+fn save_config(cfg: &Config) -> Result<(), String> {
+    let path = config_path();
+    if let Some(dir) = path.parent() {
+        fs::create_dir_all(dir).map_err(|e| e.to_string())?;
+    }
+    fs::write(path, serde_json::to_string_pretty(cfg).map_err(|e| e.to_string())?).map_err(|e| e.to_string())
+}
+
+fn suspect_dir() -> PathBuf {
+    dirs::data_local_dir().unwrap_or_default().join("Suspect").join("native")
+}
+
+/// Le dossier de Native : celui choisi ; sinon celui d'une installation de Suspect sur ce PC, pour reprendre
+/// ce qu'elle a déjà préparé (jeu préparé, pipelines, sauvegardes, réglages) ; sinon celui de Mirage.
+fn native_dir(cfg: &Config) -> PathBuf {
+    if !cfg.native_dir.is_empty() {
+        return PathBuf::from(&cfg.native_dir);
+    }
+    let suspect = suspect_dir();
+    if suspect.join(STARTER).is_file() || suspect.join("home").is_dir() {
+        return suspect;
+    }
+    config_path().with_file_name("native")
+}
+
+/// Le dossier de Suspect, s'il y en a un et que le joueur n'a pas choisi le sien, passe chez Mirage (`adopt.rs`).
+fn adopt_suspect() {
+    let cfg = load_config();
+    let (from, to) = (suspect_dir(), config_path().with_file_name("native"));
+    if !cfg.native_dir.is_empty() || !from.is_dir() {
+        return;
+    }
+    if engine_busy(&from) || engine_busy(&to) {
+        journal::log("info", "reprise de Suspect: le jeu tourne, ce sera pour la prochaine ouverture");
+        return;
+    }
+    match adopt::adopt(&from, &to) {
+        Ok(true) => journal::log("info", "reprise de Suspect: dossier déplacé chez Mirage"),
+        Ok(false) => {}
+        Err(e) if e == "both" => journal::log("warn", "reprise de Suspect: Mirage a déjà son propre dossier, rien n'est déplacé"),
+        Err(e) => journal::log("error", &format!("reprise de Suspect: déplacement impossible ({e}), le dossier de Suspect sert sur place")),
+    }
+}
+
+fn places(cfg: &Config) -> saves::Places {
+    saves::Places { live: native_dir(cfg).join("home").join("data").join(saves::TITLE).join("saves"), library: config_path().with_file_name("parties") }
+}
+
+fn game_ok(cfg: &Config) -> bool {
+    let dir = Path::new(&cfg.game_dir);
+    dir.is_absolute() && dir.join(GAME_EXE).is_file()
+}
+
+#[derive(Serialize)]
+struct Status {
+    version: &'static str,
+    game_dir: String,
+    game_ok: bool,
+    native_dir: String,
+    engine_ok: bool,
+    /// La version de Native en place (`v3.0.1`), si elle est notée.
+    engine_version: String,
+    /// Native est celui d'une installation de Suspect, repris tel quel.
+    from_suspect: bool,
+    lang: String,
+    last_session_secs: u64,
+    running: bool,
+    /// Le moteur Mirage est livré avec ce launcher ; il est celui qui lance le jeu.
+    own_engine_there: bool,
+    own_engine: bool,
+    discord: bool,
+    send_logs: bool,
+}
+
+#[tauri::command]
+fn status() -> Status {
+    let cfg = load_config();
+    let native = native_dir(&cfg);
+    Status {
+        version: env!("CARGO_PKG_VERSION"),
+        game_ok: game_ok(&cfg),
+        game_dir: cfg.game_dir.clone(),
+        engine_ok: native.join(STARTER).is_file(),
+        engine_version: engine::installed(&native).map(|n| n.version).unwrap_or_default(),
+        from_suspect: native == suspect_dir(),
+        native_dir: native.display().to_string(),
+        lang: cfg.lang.clone(),
+        last_session_secs: cfg.last_session_secs,
+        running: RUNNING.load(Ordering::SeqCst),
+        discord: !DISCORD_APP_ID.is_empty(),
+        send_logs: !cfg.keep_logs_here,
+        own_engine_there: bundled_engine().is_some(),
+        own_engine: bundled_engine().is_some() && cfg.engine != "suspect",
+    }
+}
+
+#[tauri::command]
+fn set_lang(lang: String) -> Result<(), String> {
+    let mut cfg = load_config();
+    cfg.lang = if lang == "en" { "en".into() } else { "fr".into() };
+    save_config(&cfg)
+}
+
+fn settings_file(cfg: &Config) -> PathBuf {
+    places(cfg).live.with_file_name("settings.ini")
+}
+
+/// Les réglages du moteur que le fichier du joueur fixe ; une option absente est celle du moteur.
+#[tauri::command]
+fn options_get() -> std::collections::BTreeMap<String, String> {
+    options::read(&settings_file(&load_config()))
+}
+
+/// Change un réglage du moteur, jeu fermé (le moteur écrit lui-même ce fichier pendant qu'il tourne).
+#[tauri::command]
+fn options_set(key: String, value: String) -> Result<(), String> {
+    if RUNNING.load(Ordering::SeqCst) {
+        return Err("running".into());
+    }
+    journal::log("info", &format!("réglage: {key} = {value}"));
+    options::set(&settings_file(&load_config()), &key, &value)
+}
+
+#[derive(Serialize)]
+struct LaunchChoices {
+    console: String,
+    input: String,
+}
+
+fn input_of(cfg: &Config) -> &str {
+    match cfg.input.as_str() {
+        "pad" => "pad",
+        "auto" => "auto",
+        _ => "keys",
+    }
+}
+
+#[tauri::command]
+fn launch_get() -> LaunchChoices {
+    let cfg = load_config();
+    LaunchChoices { input: input_of(&cfg).to_string(), console: cfg.console }
+}
+
+#[tauri::command]
+fn launch_set(key: String, value: String) -> Result<(), String> {
+    let mut cfg = load_config();
+    match (key.as_str(), value.as_str()) {
+        ("console", "" | "series-x" | "series-s") => cfg.console = value,
+        ("input", "keys" | "pad" | "auto") => cfg.input = value,
+        _ => return Err("bad_value".into()),
+    }
+    save_config(&cfg)
+}
+
+/// Les overlays en jeu : le nom du choix, la variable du moteur, ses valeurs, et celle de Mirage si rien n'est choisi.
+const OVERLAY: [(&str, &str, &[&str], &str); 5] = [
+    ("show", "SUSPECT_NATIVE_PERF_OVERLAY", &["off", "small", "medium"], "small"),
+    ("size", "SUSPECT_NATIVE_PANEL_SCALE", &["50", "60", "75", "90", "100", "125", "150"], "75"),
+    ("corner", "SUSPECT_NATIVE_PANEL_CORNER", &["top-left", "top-right", "bottom-left", "bottom-right"], "top-left"),
+    ("color", "SUSPECT_NATIVE_PANEL_COLOR", &["violet", "midnight", "plum", "black", "graphite", "navy", "petrol", "forest", "wine", "brown"], "violet"),
+    ("opacity", "SUSPECT_NATIVE_PANEL_OPACITY", &["0", "25", "50", "75", "100"], "50"),
+];
+
+fn overlay_of(cfg: &Config) -> std::collections::BTreeMap<String, String> {
+    OVERLAY.iter().map(|(key, _, values, usual)| (key.to_string(), cfg.overlay.get(*key).filter(|v| values.contains(&v.as_str())).cloned().unwrap_or_else(|| usual.to_string()))).collect()
+}
+
+#[tauri::command]
+fn overlay_get() -> std::collections::BTreeMap<String, String> {
+    overlay_of(&load_config())
+}
+
+#[tauri::command]
+fn overlay_set(key: String, value: String) -> Result<(), String> {
+    if !OVERLAY.iter().any(|(k, _, values, _)| *k == key && values.contains(&value.as_str())) {
+        return Err("bad_value".into());
+    }
+    let mut cfg = load_config();
+    cfg.overlay.insert(key, value);
+    save_config(&cfg)
+}
+
+/// Le fichier des touches du moteur, donné tel quel au lancement (`SUSPECT_NATIVE_CONTROLS_INI`).
+fn controls_file(cfg: &Config) -> PathBuf {
+    native_dir(cfg).join("home").join("controls.ini")
+}
+
+#[tauri::command]
+fn keys_get() -> std::collections::BTreeMap<String, String> {
+    options::read(&controls_file(&load_config()))
+}
+
+/// Écrit les touches, jeu fermé.
+#[tauri::command]
+fn keys_set(values: std::collections::BTreeMap<String, String>) -> Result<(), String> {
+    if RUNNING.load(Ordering::SeqCst) {
+        return Err("running".into());
+    }
+    journal::log("info", &format!("touches: {} lignes écrites", values.len()));
+    let values: Vec<(String, String)> = values.into_iter().collect();
+    options::set_all(&controls_file(&load_config()), &values, "")
+}
+
+/// Le moteur Mirage : Suspect Native avec les changements de Mirage (`moteur/mirage.py`), livré avec le launcher.
+const MIRAGE_STARTER: &str = "mirage-native.exe";
+
+fn bundled_engine() -> Option<PathBuf> {
+    let file = std::env::current_exe().ok()?.parent()?.join("moteur").join(MIRAGE_STARTER);
+    file.is_file().then_some(file)
+}
+
+fn sha256_of(path: &Path) -> Option<String> {
+    use sha2::{Digest, Sha256};
+    let mut file = fs::File::open(path).ok()?;
+    let mut hash = Sha256::new();
+    std::io::copy(&mut file, &mut hash).ok()?;
+    Some(hex::encode(hash.finalize()))
+}
+
+/// Le moteur Mirage, mis à côté de celui de Suspect dans son dossier : il y retrouve le jeu déjà préparé. Celui de Suspect n'est pas touché.
+fn mirage_engine(cfg: &Config, root: &Path) -> Option<PathBuf> {
+    if cfg.engine == "suspect" {
+        return None;
+    }
+    let from = bundled_engine()?;
+    let to = root.join(MIRAGE_STARTER);
+    if sha256_of(&from).is_none() || sha256_of(&from) != sha256_of(&to) {
+        let part = to.with_extension("exe.part");
+        if let Err(e) = fs::copy(&from, &part).and_then(|_| fs::rename(&part, &to)) {
+            let _ = fs::remove_file(&part);
+            journal::log("error", &format!("moteur Mirage: copie impossible ({e}), celui de Suspect sert"));
+            return None;
+        }
+        journal::log("info", "moteur Mirage: mis en place");
+    }
+    Some(to)
+}
+
+#[tauri::command]
+fn set_engine(own: bool) -> Result<(), String> {
+    let mut cfg = load_config();
+    cfg.engine = if own { String::new() } else { "suspect".into() };
+    save_config(&cfg)
+}
+
+#[tauri::command]
+fn set_send_logs(on: bool) -> Result<(), String> {
+    let mut cfg = load_config();
+    cfg.keep_logs_here = !on;
+    save_config(&cfg)
+}
+
+/// Les images d'accueil du panel de Mirage, pour illustrer les parties.
+#[tauri::command(async)]
+fn home_images() -> Vec<String> {
+    std::thread::spawn(journal::home_images).join().unwrap_or_default()
+}
+
+/// Fait choisir un dossier : celui du jeu ("game") ou le dossier `native` de Suspect ("native").
+#[tauri::command]
+async fn pick_folder(app: AppHandle, kind: String) -> Result<bool, String> {
+    let Some(picked) = app.dialog().file().blocking_pick_folder() else { return Ok(false) };
+    let picked = picked.into_path().map_err(|e| e.to_string())?;
+    let mut cfg = load_config();
+    if kind == "game" {
+        // Le dossier choisi, ou un dossier juste dedans, doit contenir le programme du jeu.
+        let found = if picked.join(GAME_EXE).is_file() {
+            Some(picked.clone())
+        } else {
+            fs::read_dir(&picked).ok().and_then(|entries| entries.flatten().map(|e| e.path()).find(|p| p.join(GAME_EXE).is_file()))
+        };
+        cfg.game_dir = found.ok_or("no_game")?.display().to_string();
+    } else {
+        let found = [picked.clone(), picked.join("native")].into_iter().find(|p| p.join(STARTER).is_file());
+        cfg.native_dir = found.ok_or("no_engine")?.display().to_string();
+    }
+    save_config(&cfg)?;
+    Ok(true)
+}
+
+fn show_window(app: &AppHandle) {
+    if let Some(w) = app.get_webview_window("main") {
+        let _ = w.show();
+        let _ = w.unminimize();
+        // Windows ne laisse pas toujours une fenêtre passer devant : un instant au-dessus de tout, puis normale.
+        let _ = w.set_always_on_top(true);
+        let _ = w.set_focus();
+        let _ = w.set_always_on_top(false);
+    }
+}
+
+#[tauri::command]
+fn window_action(app: AppHandle, action: String) {
+    let Some(w) = app.get_webview_window("main") else { return };
+    match action.as_str() {
+        "minimize" => {
+            let _ = w.minimize();
+        }
+        // Pendant le jeu, fermer la fenêtre la range dans la zone de notification.
+        "close" if RUNNING.load(Ordering::SeqCst) => {
+            let _ = w.hide();
+        }
+        "close" => app.exit(0),
+        _ => {}
+    }
+}
+
+/// Les programmes du jeu en cours : ceux qui tournent depuis `native\native\suspect-native.exe`,
+/// sans les aides de Native (préparation avant le jeu, compilation après).
+fn game_running(program: &Path) -> bool {
+    let wanted = program.display().to_string().to_lowercase();
+    processes().iter().any(|(path, cmd)| *path == wanted && !cmd.contains("native-later") && !cmd.contains("native-prepare"))
+}
+
+/// Un programme de Native tourne depuis ce dossier (le jeu, ou une aide qui compile après le jeu).
+fn engine_busy(dir: &Path) -> bool {
+    let root = dir.display().to_string().to_lowercase();
+    processes().iter().any(|(path, _)| path.starts_with(&root))
+}
+
+/// Les programmes de Native en cours : leur chemin en minuscules et leur ligne de commande.
+fn processes() -> Vec<(String, String)> {
+    use std::os::windows::process::CommandExt;
+    let script = format!(
+        "Get-CimInstance Win32_Process -Filter \"Name='{STARTER}'\" | ForEach-Object {{ $_.ExecutablePath + '|' + $_.CommandLine }}"
+    );
+    let Ok(out) = Command::new("powershell")
+        .args(["-NoProfile", "-NonInteractive", "-Command", &script])
+        .stdin(Stdio::null())
+        .stderr(Stdio::null())
+        .creation_flags(CREATE_NO_WINDOW)
+        .output()
+    else {
+        return Vec::new();
+    };
+    String::from_utf8_lossy(&out.stdout)
+        .lines()
+        .map(|line| {
+            let (path, cmd) = line.split_once('|').unwrap_or((line, ""));
+            (path.trim().to_lowercase(), cmd.to_string())
+        })
+        .filter(|(path, _)| !path.is_empty())
+        .collect()
+}
+
+#[derive(Serialize, Clone, Default)]
+struct EngineEvent {
+    /// `check`, `download`, `ready`, ou `failed`.
+    phase: &'static str,
+    done: u64,
+    total: u64,
+    error: String,
+}
+
+/// Met Native à jour depuis les versions de Suspect, une fois par ouverture de Mirage.
+/// Sans réseau, le programme déjà en place sert tel quel.
+fn ensure_engine(app: &AppHandle) -> Result<(), String> {
+    let _one = ENGINE.lock().unwrap_or_else(|e| e.into_inner());
+    if CHECKED.load(Ordering::SeqCst) || std::env::var_os("MIRAGE_NO_UPDATE").is_some() {
+        return Ok(());
+    }
+    let cfg = load_config();
+    let dir = native_dir(&cfg);
+    // Un programme en cours n'est pas remplacé : ce sera pour la prochaine fois.
+    if RUNNING.load(Ordering::SeqCst) || engine_busy(&dir) {
+        return Ok(());
+    }
+    let _ = app.emit("engine", EngineEvent { phase: "check", ..Default::default() });
+    let last = std::cell::Cell::new(u64::MAX);
+    let progress = |done: u64, total: u64| {
+        let percent = done * 100 / total.max(1);
+        if last.replace(percent) != percent {
+            let _ = app.emit("engine", EngineEvent { phase: "download", done, total, ..Default::default() });
+        }
+    };
+    match engine::ensure(&dir, cfg.manifest_serial, &progress) {
+        Ok((note, serial)) => {
+            journal::log("info", &format!("moteur: Suspect Native {} en place", note.version));
+            let mut cfg = load_config();
+            cfg.manifest_serial = serial;
+            let _ = save_config(&cfg);
+            CHECKED.store(true, Ordering::SeqCst);
+            let _ = app.emit("engine", EngineEvent { phase: "ready", ..Default::default() });
+            Ok(())
+        }
+        Err(error) => {
+            journal::log("error", &format!("moteur: {error}"));
+            let _ = app.emit("engine", EngineEvent { phase: "failed", error: error.clone(), ..Default::default() });
+            Err(error)
+        }
+    }
+}
+
+/// Vérifie le moteur en arrière-plan ; l'interface suit par l'événement `engine`.
+#[tauri::command]
+fn engine_update(app: AppHandle, force: Option<bool>) {
+    // (Demandé par le joueur : on regarde de nouveau, même si c'est déjà fait depuis l'ouverture.)
+    if force == Some(true) {
+        CHECKED.store(false, Ordering::SeqCst);
+        journal::log("info", "moteur: recherche de mise à jour demandée");
+    }
+    std::thread::spawn(move || {
+        let _ = ensure_engine(&app);
+    });
+}
+
+#[derive(Serialize)]
+struct SavesView {
+    parties: Vec<saves::Party>,
+    running: bool,
+}
+
+/// La partie en place, faite au besoin et notée.
+fn active_party(cfg: &mut Config, p: &saves::Places) -> Result<String, String> {
+    let id = saves::active(p, &cfg.active_party, engine::now())?;
+    if id != cfg.active_party {
+        cfg.active_party = id.clone();
+        save_config(cfg)?;
+    }
+    Ok(id)
+}
+
+#[tauri::command]
+fn saves_list() -> Result<SavesView, String> {
+    let mut cfg = load_config();
+    let p = places(&cfg);
+    let active = active_party(&mut cfg, &p)?;
+    Ok(SavesView { parties: saves::list(&p, &active), running: RUNNING.load(Ordering::SeqCst) })
+}
+
+/// Un changement des parties, jeu fermé : `use`, `new`, `rename` ou `duplicate`.
+#[tauri::command]
+fn saves_change(what: String, id: String, name: String) -> Result<(), String> {
+    let mut cfg = load_config();
+    let p = places(&cfg);
+    if RUNNING.load(Ordering::SeqCst) || game_running(&native_dir(&cfg).join("native").join(STARTER)) {
+        return Err("running".into());
+    }
+    let active = active_party(&mut cfg, &p)?;
+    let now = engine::now();
+    let next = match what.as_str() {
+        "use" => saves::activate(&p, &active, &id).map(|()| id)?,
+        "new" => saves::create(&p, &active, &name, now)?,
+        "rename" => return saves::rename(&p, &id, &name),
+        "duplicate" => return saves::duplicate(&p, &active, &id, now).map(drop),
+        "delete" => {
+            journal::log("info", "sauvegardes: delete");
+            return saves::delete(&p, &active, &id);
+        }
+        _ => return Err("unknown".into()),
+    };
+    journal::log("info", &format!("sauvegardes: {what}"));
+    cfg.active_party = next;
+    save_config(&cfg)
+}
+
+fn discord_start() -> Option<DiscordIpcClient> {
+    if DISCORD_APP_ID.is_empty() {
+        return None;
+    }
+    let mut client = DiscordIpcClient::new(DISCORD_APP_ID).ok()?;
+    client.connect().ok()?;
+    let since = SystemTime::now().duration_since(UNIX_EPOCH).ok()?.as_secs() as i64;
+    let playing = activity::Activity::new().details("Joue à GTA VI").state("depuis Mirage").timestamps(activity::Timestamps::new().start(since));
+    client.set_activity(playing).ok()?;
+    Some(client)
+}
+
+#[derive(Serialize, Clone, PartialEq, Default)]
+struct Launch {
+    /// `programs` : Native prépare le jeu ; `pipelines` : il compile ; `playing` : le jeu est ouvert.
+    stage: &'static str,
+    part: u64,
+    parts: u64,
+    percent: f64,
+}
+
+/// Où en est Native, d'après sa dernière ligne `step <partie> <parties> <étape> <fait> <total>`.
+fn step_of(log: &str) -> Option<Launch> {
+    let line = log.lines().rev().find(|l| l.trim().starts_with("step "))?;
+    let words: Vec<&str> = line.trim().strip_prefix("step ")?.split(' ').collect();
+    let number = |at: usize| words.get(at)?.parse::<u64>().ok();
+    let (part, parts, done, total) = (number(0)?, number(1)?, number(3)?, number(4)?);
+    let stage = match *words.get(2)? {
+        "native.step.programs" => "programs",
+        "preload.step.build" => "pipelines",
+        _ => return None,
+    };
+    Some(Launch { stage, part, parts, percent: if total > 0 { done.min(total) as f64 * 100.0 / total as f64 } else { 0.0 } })
+}
+
+#[derive(Serialize, Clone)]
+struct Ended {
+    secs: u64,
+    /// Faux si le jeu ne s'est jamais ouvert.
+    played: bool,
+}
+
+/// Lance le jeu du joueur avec Suspect Native, range Mirage dans la zone de notification et le rouvre à la fin.
+#[tauri::command(async)]
+fn play(app: AppHandle) -> Result<(), String> {
+    use std::os::windows::process::CommandExt;
+    let cfg = load_config();
+    if !game_ok(&cfg) {
+        return Err("no_game".into());
+    }
+    let root = native_dir(&cfg);
+    let starter = root.join(STARTER);
+    if RUNNING.swap(true, Ordering::SeqCst) {
+        return Err("running".into());
+    }
+    // Le moteur d'abord : téléchargé s'il manque, mis à jour s'il a changé. Sans réseau, celui en place sert.
+    RUNNING.store(false, Ordering::SeqCst);
+    let checked = {
+        let app = app.clone();
+        std::thread::spawn(move || ensure_engine(&app)).join().unwrap_or_else(|_| Err("engine_check".into()))
+    };
+    if !starter.is_file() {
+        return Err(format!("no_engine: {}", checked.err().unwrap_or_default()));
+    }
+    if RUNNING.swap(true, Ordering::SeqCst) {
+        return Err("running".into());
+    }
+    let starter = match mirage_engine(&cfg, &root) {
+        Some(own) => {
+            journal::log("info", "jeu: moteur Mirage");
+            own
+        }
+        None => {
+            journal::log("info", "jeu: moteur Suspect d'origine");
+            starter
+        }
+    };
+    let home = root.join("home");
+    let mods = root.parent().map(|p| p.join("mods")).unwrap_or_else(|| root.join("mods"));
+    // Ce que Native dit va dans un fichier, pas dans des tuyaux : le jeu ne doit pas en hériter.
+    let said = config_path().with_file_name("lancement.log");
+    let out = fs::File::create(&said).map_err(|e| format!("start_failed: {e}"));
+    let out = match out {
+        Ok(file) => file,
+        Err(e) => {
+            RUNNING.store(false, Ordering::SeqCst);
+            return Err(e);
+        }
+    };
+    let err = out.try_clone().ok();
+    let mut cmd = Command::new(&starter);
+    // Rien n'est pris des variables du PC : seulement ce que Mirage donne.
+    for (key, _) in std::env::vars_os() {
+        let name = key.to_string_lossy().to_ascii_uppercase();
+        if ["SUSPECT_NATIVE_", "HUSTLER_", "POLKA_"].iter().any(|p| name.starts_with(p)) {
+            cmd.env_remove(&key);
+        }
+    }
+    cmd.arg("run")
+        .arg(Path::new(&cfg.game_dir).join(GAME_EXE))
+        .current_dir(&root)
+        .env("SUSPECT_NATIVE_HOME", &home)
+        .env("SUSPECT_NATIVE_GAME_DIR", &cfg.game_dir)
+        .env("SUSPECT_NATIVE_CACHE_DIR", home.join("cache-next"))
+        .env("SUSPECT_NATIVE_UPDATE_CHECK", "0")
+        // Mirage montre lui-même la préparation.
+        .env("SUSPECT_NATIVE_PRELOAD_WINDOW", "0")
+        .env("SUSPECT_NATIVE_MODS_DIR", &mods)
+        .stdin(Stdio::null())
+        .stdout(Stdio::from(out))
+        .stderr(err.map_or_else(Stdio::null, Stdio::from))
+        .creation_flags(CREATE_NO_WINDOW);
+    if !cfg.console.is_empty() {
+        cmd.arg("--console").arg(&cfg.console);
+    }
+    // Comme le launcher de Suspect : clavier et manette sont dits tous les deux, ou pas du tout.
+    match input_of(&cfg) {
+        "keys" => {
+            cmd.env("SUSPECT_NATIVE_MNK", "1").env("SUSPECT_NATIVE_NO_PADS", "1");
+        }
+        "pad" => {
+            cmd.env("SUSPECT_NATIVE_MNK", "0").env("SUSPECT_NATIVE_NO_PADS", "0");
+        }
+        _ => {}
+    }
+    // Les touches sont celles de l'onglet Touches (commandes propres au moteur, pas TrueKeys).
+    cmd.env("SUSPECT_NATIVE_PC_CONTROLS", "suspect").env("SUSPECT_NATIVE_CONTROLS_INI", controls_file(&cfg));
+    let overlay = overlay_of(&cfg);
+    for (key, name, _, _) in OVERLAY {
+        cmd.env(name, &overlay[key]);
+    }
+    journal::log("info", &format!("jeu: console {:?}, commandes {}", cfg.console, input_of(&cfg)));
+    let mut child = match cmd.spawn() {
+        Ok(child) => child,
+        Err(e) => {
+            RUNNING.store(false, Ordering::SeqCst);
+            journal::log("error", &format!("jeu: Native n'a pas démarré: {e}"));
+            return Err(format!("start_failed: {e}"));
+        }
+    };
+    journal::log("info", "jeu: lancement");
+    let program = root.join("native").join(STARTER);
+    std::thread::spawn(move || {
+        let mut discord = discord_start();
+        let mut began: Option<Instant> = None;
+        let mut quiet = 0;
+        // Native prépare le jeu, l'ouvre, puis s'arrête : la partie dure tant que le programme du jeu tourne.
+        let mut shown = Launch::default();
+        let mut tick = 0u32;
+        loop {
+            std::thread::sleep(Duration::from_secs(1));
+            tick += 1;
+            // Pendant la préparation, la fenêtre reste et suit les étapes de Native.
+            if began.is_none() {
+                if let Some(step) = fs::read(&said).ok().and_then(|b| step_of(&String::from_utf8_lossy(&b))) {
+                    if step != shown {
+                        shown = step.clone();
+                        let _ = app.emit("launch", step);
+                    }
+                }
+            }
+            if tick % 3 != 0 {
+                continue;
+            }
+            let starting = matches!(child.try_wait(), Ok(None));
+            let game = game_running(&program);
+            if game && began.is_none() {
+                // Le jeu est ouvert : Mirage se range dans la zone de notification.
+                let _ = app.emit("launch", Launch { stage: "playing", ..Launch::default() });
+                if let Some(w) = app.get_webview_window("main") {
+                    let _ = w.hide();
+                }
+                journal::log("info", "jeu: ouvert");
+                began = Some(Instant::now());
+            }
+            quiet = if starting || game { 0 } else { quiet + 1 };
+            if quiet >= 2 {
+                break;
+            }
+        }
+        if let Some(client) = discord.as_mut() {
+            let _ = client.close();
+        }
+        let secs = began.map_or(0, |t| t.elapsed().as_secs());
+        match began {
+            Some(_) => journal::log("info", &format!("jeu: fermé après {secs} s")),
+            None => journal::log("error", "jeu: ne s'est jamais ouvert"),
+        }
+        if began.is_some() {
+            let mut cfg = load_config();
+            cfg.last_session_secs = secs;
+            let _ = save_config(&cfg);
+            let p = places(&cfg);
+            if let Ok(id) = active_party(&mut cfg, &p) {
+                saves::after_session(&p, &id, secs, engine::now());
+            }
+        }
+        RUNNING.store(false, Ordering::SeqCst);
+        show_window(&app);
+        let _ = app.emit("game-ended", Ended { secs, played: began.is_some() });
+    });
+    Ok(())
+}
+
+// ---------------------------------------------------------------- mise à jour de Mirage
+static UPDATING: AtomicBool = AtomicBool::new(false);
+
+#[derive(Serialize, Clone)]
+struct SelfUpdate {
+    /// `check`, `none`, `get`, `wait` (le jeu tourne), `install` ou `failed`.
+    phase: &'static str,
+    version: String,
+    percent: f64,
+}
+
+/// Cherche une version plus récente de Mirage ; s'il y en a une, la télécharge, la contrôle, lance son
+/// installateur sans fenêtre et ferme Mirage, que l'installateur rouvre. Le moteur Mirage est dedans.
+#[tauri::command]
+fn self_update(app: AppHandle) {
+    if UPDATING.swap(true, Ordering::SeqCst) {
+        return;
+    }
+    std::thread::spawn(move || {
+        let say = |phase: &'static str, version: &str, percent: f64| {
+            let _ = app.emit("selfupdate", SelfUpdate { phase, version: version.to_owned(), percent });
+        };
+        say("check", "", 0.0);
+        let done = (|| -> Result<Option<String>, String> {
+            let Some(found) = update::check()? else { return Ok(None) };
+            journal::log("info", &format!("mise à jour: Mirage {} trouvé", found.version));
+            say("get", &found.version, 0.0);
+            let file = update::fetch(&found, &config_path().with_file_name("maj"), &|got, all| say("get", &found.version, got as f64 * 100.0 / all.max(1) as f64))?;
+            // Jamais pendant une partie : on attend que le jeu soit fermé.
+            while RUNNING.load(Ordering::SeqCst) {
+                say("wait", &found.version, 100.0);
+                std::thread::sleep(Duration::from_secs(5));
+            }
+            say("install", &found.version, 100.0);
+            Command::new(&file).arg("/S").stdin(Stdio::null()).stdout(Stdio::null()).stderr(Stdio::null()).spawn().map_err(|e| format!("start_failed: {e}"))?;
+            Ok(Some(found.version))
+        })();
+        match done {
+            Ok(Some(version)) => {
+                journal::log("info", &format!("mise à jour: installation de Mirage {version}"));
+                std::thread::sleep(Duration::from_millis(1500));
+                app.exit(0);
+            }
+            Ok(None) => say("none", "", 0.0),
+            Err(e) => {
+                journal::log("error", &format!("mise à jour: {e}"));
+                say("failed", "", 0.0);
+            }
+        }
+        UPDATING.store(false, Ordering::SeqCst);
+    });
+}
+
+// ---------------------------------------------------------------- multijoueur (VI:MP)
+const MP_PARTY: &str = "Multijoueur";
+
+fn mp_dir() -> PathBuf {
+    config_path().with_file_name("vimp")
+}
+
+#[derive(Serialize)]
+struct MpView {
+    name: String,
+    version: String,
+}
+
+#[tauri::command]
+fn mp_get() -> MpView {
+    let cfg = load_config();
+    MpView { name: cfg.mp_name, version: mp::installed(&mp_dir()).unwrap_or_default() }
+}
+
+/// Les serveurs que le panel de Mirage annonce : un nom et une adresse chacun.
+#[tauri::command(async)]
+fn mp_servers() -> Vec<journal::Server> {
+    std::thread::spawn(journal::servers).join().unwrap_or_default()
+}
+
+/// « Jouer maintenant » pendant la compilation des pipelines : le moteur garde ce qui est fait et ouvre le jeu.
+#[tauri::command]
+fn play_now() -> Result<(), String> {
+    let cfg = load_config();
+    fs::write(native_dir(&cfg).join("native").join("preload.play"), "").map_err(|e| e.to_string())
+}
+
+/// Après le multijoueur, la partie du solo revient en place.
+fn mp_back(p: &saves::Places, party: &str, before: &str) {
+    if party != before && saves::activate(p, party, before).is_ok() {
+        let mut cfg = load_config();
+        cfg.active_party = before.to_owned();
+        let _ = save_config(&cfg);
+    }
+}
+
+/// Un réglage de VI:MP, dans le fichier de réglages que Mirage lui garde (pas celui d'un VI:MP installé à part).
+fn vimp_config(program: &Path, key: &str, value: &str) -> Result<(), String> {
+    use std::os::windows::process::CommandExt;
+    let done = Command::new(program)
+        .args(["config", key, value])
+        .env("VIMP_CONFIG", mp_dir().join("config.ini"))
+        .stdin(Stdio::null())
+        .stdout(Stdio::null())
+        .stderr(Stdio::null())
+        .creation_flags(CREATE_NO_WINDOW)
+        .status()
+        .map_err(|e| format!("start_failed: {e}"))?;
+    if done.success() { Ok(()) } else { Err(format!("vimp_config: {key}")) }
+}
+
+/// Rejoint un serveur : VI:MP lance le jeu avec le moteur de Mirage. Les sauvegardes du solo sont mises de côté
+/// le temps de la partie : le multijoueur joue dans sa propre partie, « Multijoueur ».
+#[tauri::command(async)]
+fn mp_join(app: AppHandle, address: String, password: String, name: String) -> Result<(), String> {
+    use std::os::windows::process::CommandExt;
+    let (address, name) = (address.trim().to_owned(), name.trim().to_owned());
+    if !mp::address_ok(&address) {
+        return Err("mp_address".into());
+    }
+    if !mp::name_ok(&name) {
+        return Err("mp_name".into());
+    }
+    if password.len() > 64 || password.chars().any(|c| c.is_control() || c == '"') {
+        return Err("mp_password".into());
+    }
+    let mut cfg = load_config();
+    if !game_ok(&cfg) {
+        return Err("no_game".into());
+    }
+    let root = native_dir(&cfg);
+    if RUNNING.load(Ordering::SeqCst) || game_running(&root.join("native").join(STARTER)) {
+        return Err("running".into());
+    }
+    cfg.mp_name = name.clone();
+    save_config(&cfg)?;
+    let checked = {
+        let app = app.clone();
+        std::thread::spawn(move || ensure_engine(&app)).join().unwrap_or_else(|_| Err("engine_check".into()))
+    };
+    let starter = root.join(STARTER);
+    if !starter.is_file() {
+        return Err(format!("no_engine: {}", checked.err().unwrap_or_default()));
+    }
+    if RUNNING.swap(true, Ordering::SeqCst) {
+        return Err("running".into());
+    }
+    let free = |e: String| {
+        RUNNING.store(false, Ordering::SeqCst);
+        e
+    };
+    // VI:MP : téléchargé s'il manque, mis à jour s'il a changé.
+    let _ = app.emit("launch", Launch { stage: "vimp", ..Launch::default() });
+    let version = {
+        let app = app.clone();
+        mp::ensure(&mp_dir(), &move |got, all| {
+            let _ = app.emit("launch", Launch { stage: "vimp", part: 1, parts: 1, percent: got as f64 * 100.0 / all.max(1) as f64 });
+        })
+        .map_err(free)?
+    };
+    journal::log("info", &format!("multijoueur: VI:MP {version}"));
+    let program = mp::program(&mp_dir());
+    let starter = mirage_engine(&cfg, &root).unwrap_or(starter);
+    let mods = root.parent().map(|p| p.join("mods")).unwrap_or_else(|| root.join("mods"));
+    fs::create_dir_all(&mods).map_err(|e| free(e.to_string()))?;
+    let game = Path::new(&cfg.game_dir).join(GAME_EXE);
+    let mut command = format!("\"{}\" run {{game}}", starter.display());
+    if !cfg.console.is_empty() {
+        command += &format!(" --console {}", cfg.console);
+    }
+    for (key, value) in [
+        ("runtime", "custom".to_owned()),
+        ("runtime_command", command),
+        ("runtime_mods", mods.display().to_string()),
+        ("larp", root.display().to_string()),
+        ("game", game.display().to_string()),
+        ("name", name.clone()),
+        ("auto_update", "off".to_owned()),
+    ] {
+        vimp_config(&program, key, &value).map_err(free)?;
+    }
+    // La partie du multijoueur prend la place de celle du solo, qui est gardée et remise après.
+    let p = places(&cfg);
+    let before = active_party(&mut cfg, &p).map_err(free)?;
+    let now = engine::now();
+    let party = match saves::list(&p, &before).into_iter().find(|party| party.name == MP_PARTY) {
+        Some(party) if party.id == before => Ok(before.clone()),
+        Some(party) => saves::activate(&p, &before, &party.id).map(|()| party.id),
+        None => saves::create(&p, &before, MP_PARTY, now),
+    }
+    .map_err(free)?;
+    cfg.active_party = party.clone();
+    save_config(&cfg).map_err(free)?;
+    let home = root.join("home");
+    let said = config_path().with_file_name("multijoueur.log");
+    let out = fs::File::create(&said).map_err(|e| free(format!("start_failed: {e}")))?;
+    let err = out.try_clone().ok();
+    let mut cmd = Command::new(&program);
+    for (key, _) in std::env::vars_os() {
+        let upper = key.to_string_lossy().to_ascii_uppercase();
+        if ["SUSPECT_NATIVE_", "HUSTLER_", "POLKA_", "VIMP_"].iter().any(|p| upper.starts_with(p)) {
+            cmd.env_remove(&key);
+        }
+    }
+    // Ce que le moteur dit de sa préparation va dans un fichier que Mirage lit, comme en solo.
+    let steps = config_path().with_file_name("multijoueur-moteur.log");
+    let _ = fs::remove_file(&steps);
+    let _ = fs::remove_file(root.join("native").join("preload.play"));
+    cmd.arg("play").arg(&address).arg("--name").arg(&name).arg("--wait").arg("--log").arg(&steps);
+    if !password.is_empty() {
+        cmd.arg("--password").arg(&password);
+    }
+    cmd.current_dir(&root)
+        .env("VIMP_CONFIG", mp_dir().join("config.ini"))
+        .env("SUSPECT_NATIVE_HOME", &home)
+        .env("SUSPECT_NATIVE_GAME_DIR", &cfg.game_dir)
+        .env("SUSPECT_NATIVE_CACHE_DIR", home.join("cache-next"))
+        .env("SUSPECT_NATIVE_UPDATE_CHECK", "0")
+        // Mirage montre lui-même la préparation.
+        .env("SUSPECT_NATIVE_PRELOAD_WINDOW", "0")
+        .env("SUSPECT_NATIVE_MODS_DIR", &mods)
+        .env("SUSPECT_NATIVE_PC_CONTROLS", "suspect")
+        .env("SUSPECT_NATIVE_CONTROLS_INI", controls_file(&cfg))
+        .stdin(Stdio::null())
+        .stdout(Stdio::from(out))
+        .stderr(err.map_or_else(Stdio::null, Stdio::from))
+        .creation_flags(CREATE_NO_WINDOW);
+    match input_of(&cfg) {
+        "keys" => {
+            cmd.env("SUSPECT_NATIVE_MNK", "1").env("SUSPECT_NATIVE_NO_PADS", "1");
+        }
+        "pad" => {
+            cmd.env("SUSPECT_NATIVE_MNK", "0").env("SUSPECT_NATIVE_NO_PADS", "0");
+        }
+        _ => {}
+    }
+    let overlay = overlay_of(&cfg);
+    for (key, variable, _, _) in OVERLAY {
+        cmd.env(variable, &overlay[key]);
+    }
+    let mut child = match cmd.spawn() {
+        Ok(child) => child,
+        Err(e) => {
+            mp_back(&p, &party, &before);
+            journal::log("error", &format!("multijoueur: VI:MP n'a pas démarré: {e}"));
+            return Err(free(format!("start_failed: {e}")));
+        }
+    };
+    journal::log("info", &format!("multijoueur: lancement vers {address}"));
+    let playing = root.join("native").join(STARTER);
+    std::thread::spawn(move || {
+        let mut began: Option<Instant> = None;
+        let mut quiet = 0;
+        let mut shown = Launch::default();
+        let mut tick = 0u32;
+        loop {
+            std::thread::sleep(Duration::from_secs(1));
+            tick += 1;
+            if began.is_none() {
+                if let Some(step) = fs::read(&steps).ok().and_then(|b| step_of(&String::from_utf8_lossy(&b))) {
+                    if step != shown {
+                        shown = step.clone();
+                        let _ = app.emit("launch", step);
+                    }
+                }
+            }
+            if tick % 3 != 0 {
+                continue;
+            }
+            let starting = matches!(child.try_wait(), Ok(None));
+            let game = game_running(&playing);
+            if game && began.is_none() {
+                let _ = app.emit("launch", Launch { stage: "playing", ..Launch::default() });
+                if let Some(w) = app.get_webview_window("main") {
+                    let _ = w.hide();
+                }
+                journal::log("info", "multijoueur: jeu ouvert");
+                began = Some(Instant::now());
+            }
+            quiet = if starting || game { 0 } else { quiet + 1 };
+            if quiet >= 2 {
+                break;
+            }
+        }
+        let secs = began.map_or(0, |t| t.elapsed().as_secs());
+        match began {
+            Some(_) => journal::log("info", &format!("multijoueur: jeu fermé après {secs} s")),
+            None => {
+                // Ce que VI:MP a dit, pour comprendre : ses dernières lignes vont au journal.
+                let last: Vec<String> = fs::read_to_string(&said).unwrap_or_default().lines().rev().take(6).map(|l| l.chars().take(200).collect()).collect();
+                journal::log("error", &format!("multijoueur: le jeu ne s'est jamais ouvert | {}", last.into_iter().rev().collect::<Vec<_>>().join(" | ")));
+            }
+        }
+        if began.is_some() {
+            saves::after_session(&p, &party, secs, engine::now());
+        }
+        mp_back(&p, &party, &before);
+        RUNNING.store(false, Ordering::SeqCst);
+        show_window(&app);
+        let _ = app.emit("game-ended", Ended { secs, played: began.is_some() });
+    });
+    Ok(())
+}
+
+fn main() {
+    tauri::Builder::default()
+        .plugin(tauri_plugin_dialog::init())
+        .setup(|app| {
+            journal::start();
+            adopt_suspect();
+            let open = MenuItem::with_id(app, "open", "Ouvrir Mirage", true, None::<&str>)?;
+            let quit = MenuItem::with_id(app, "quit", "Quitter Mirage", true, None::<&str>)?;
+            let menu = Menu::with_items(app, &[&open, &quit])?;
+            let mut tray = TrayIconBuilder::new().tooltip("Mirage Launcher").menu(&menu).show_menu_on_left_click(false);
+            if let Some(icon) = app.default_window_icon() {
+                tray = tray.icon(icon.clone());
+            }
+            tray.on_menu_event(|app, event| match event.id.as_ref() {
+                "open" => show_window(app),
+                "quit" => app.exit(0),
+                _ => {}
+            })
+            .on_tray_icon_event(|tray, event| {
+                if let TrayIconEvent::Click { button: MouseButton::Left, button_state: MouseButtonState::Up, .. } = event {
+                    show_window(tray.app_handle());
+                }
+            })
+            .build(app)?;
+            Ok(())
+        })
+        .invoke_handler(tauri::generate_handler![self_update, play_now, mp_get, mp_servers, mp_join, status, set_lang, pick_folder, window_action, play, engine_update, saves_list, saves_change, set_send_logs, home_images, options_get, options_set, launch_get, launch_set, keys_get, keys_set, overlay_get, overlay_set, set_engine])
+        .run(tauri::generate_context!())
+        .expect("Mirage n'a pas pu démarrer");
+}

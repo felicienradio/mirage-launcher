@@ -1,0 +1,223 @@
+<!doctype html><meta charset="utf-8"><body>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&display=swap">
+<style>
+body{margin:0}
+a{color:#cfc6e4;text-decoration:none}a:hover{color:#faf8ff}
+button{font:inherit;letter-spacing:inherit;cursor:pointer;border:0;background:none;color:inherit;padding:0}
+.glass{background:linear-gradient(145deg,#e6daff15,transparent 74%,#d6caff19),rgb(20 11 38/.66);border:1.25px solid #e6dcff4a;box-shadow:inset 0 1px 4px #e9dcff38,inset 0 -2px 8px #b79bff30,0 8px 34px #0004;-webkit-backdrop-filter:blur(40px) saturate(145%);backdrop-filter:blur(40px) saturate(145%)}
+.hit:hover{background:#e7ddff1a;color:#faf8ff}
+.silver{background:linear-gradient(175deg,#fff,#f1ecfb 50%,#cdc3e6);color:#140a26;box-shadow:inset 0 1px 2px #fff,inset 0 -3px 8px #fff,0 4px 22px #0006,0 6px 40px #c9a8ff33}
+.silver:hover{box-shadow:inset 0 0 15px #ffffff50,0 0 32px #8b5cff80}
+.title{background:linear-gradient(172deg,#fff 37%,#d9c8ff 82%,#a88be0);-webkit-background-clip:text;background-clip:text;color:transparent}
+@keyframes orbSpin{to{transform:rotate(360deg)}}
+@keyframes orbSurf{from{transform:translateX(0)}to{transform:translateX(-1190px)}}
+.orb-cor{animation:orbSpin 70s linear infinite;transform-origin:50% 50%}
+.orb-surf{animation:orbSurf 40s ease-in-out infinite alternate;will-change:transform}
+.orb-light,.orb-orbit{animation:orbSpin 16s linear infinite;transform-origin:50% 50%}
+@media (prefers-reduced-motion: reduce){.orb-cor,.orb-surf,.orb-light,.orb-orbit{animation:none}}
+@keyframes msheen{0%,55%{transform:translateX(-120px)}100%{transform:translateX(760px)}}
+.msheen{animation:msheen 7s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.msheen{animation:none}}
+@keyframes float{from{transform:translateY(0)}50%{transform:translateY(-7px)}to{transform:translateY(0)}}
+@keyframes panelIn{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+.mark{overflow:visible;animation:float 8s cubic-bezier(.333,0,.667,1) infinite}
+.panel{animation:panelIn 380ms cubic-bezier(.333,0,.667,1)}
+@media (prefers-reduced-motion: reduce){.mark,.panel{animation:none}}
+.cat:hover{background:#e7ddff14;color:#faf8ff}
+.chip:hover{color:#faf8ff}
+input[type=range]{accent-color:#c9a8ff}
+</style>
+
+<div style="position: relative; width: 1280px; height: 800px; overflow: hidden; color: #faf8ff; font-family: Inter, 'Segoe UI', sans-serif; letter-spacing: -.02em; background: radial-gradient(1.5px 1.5px at 12% 22%, #fff9, transparent), radial-gradient(1px 1px at 26% 78%, #fff7, transparent), radial-gradient(1.5px 1.5px at 44% 12%, #fff8, transparent), radial-gradient(1px 1px at 58% 66%, #fff6, transparent), radial-gradient(1px 1px at 71% 30%, #fff7, transparent), radial-gradient(1.5px 1.5px at 88% 84%, #fff6, transparent), radial-gradient(1px 1px at 36% 44%, #fff5, transparent), radial-gradient(1px 1px at 93% 14%, #fff7, transparent), radial-gradient(ellipse 50% 1px at 50% 51%, #efe4ffcc, transparent 90%), radial-gradient(ellipse 43% 4% at 50% 51%, #8b5cff66, transparent 90%), radial-gradient(ellipse 46% 42% at 50% 50%, #2b1558, transparent 75%), #05030a">
+<svg class="mark" aria-hidden="true" viewBox="0 0 400 400" style="position: absolute; display: none">
+<defs>
+<linearGradient id="mg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#b9a4e6"/></linearGradient>
+<linearGradient id="ms1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<mask id="mm1" maskUnits="userSpaceOnUse" x="-50" y="-50" width="500" height="520"><rect x="-50" y="-50" width="500" height="520" fill="#fff"/><path d="M-50 282.750L450 135.250" stroke="#000" stroke-width="16"/></mask>
+<clipPath id="mc1"><polygon points="40,340 40,60 118,60 200,190 282,60 360,60 360,340 284,340 284,196 200,326 116,196 116,340"/></clipPath>
+<clipPath id="mt1"><polygon points="-400,-200 800,-200 800,32 -400,386"/></clipPath>
+<clipPath id="mb1"><polygon points="-400,386 800,32 800,700 -400,700"/></clipPath>
+<filter id="mf1" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="34"/></filter>
+<g id="mk1"><g mask="url(#mm1)"><polygon points="40,352 40,72 118,72 200,202 282,72 360,72 360,352 284,352 284,208 200,338 116,208 116,352" fill="#5b3fb0"/><polygon points="40,340 40,60 118,60 200,190 282,60 360,60 360,340 284,340 284,196 200,326 116,196 116,340" fill="url(#mg1)"/><g clip-path="url(#mc1)"><rect class="msheen" x="-160" y="0" width="110" height="400" fill="url(#ms1)" transform="skewX(-18)"/></g></g></g>
+</defs>
+<polygon class="mglow" points="40,340 40,60 118,60 200,190 282,60 360,60 360,340 284,340 284,196 200,326 116,196 116,340" fill="#8b5cff" opacity=".55" filter="url(#mf1)"/>
+<g clip-path="url(#mt1)"><g class="mtop"><use href="#mk1"/></g></g>
+<g clip-path="url(#mb1)"><g class="mbot"><use href="#mk1"/></g></g>
+</svg>
+<div style="position: absolute; left: 36px; top: 14px; height: 40px; display: flex; align-items: center; gap: 9px"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 400 400"><polygon points="40,340 40,60 118,60 200,190 282,60 360,60 360,340 284,340 284,196 200,326 116,196 116,340" fill="#faf8ff"/><path d="M0 268L400 150" stroke="#05030a" stroke-width="22"/></svg><span style="font-size: 26px; font-weight: 730; letter-spacing: -.045em">Mirage</span><span style="font-size: 16px; font-weight: 550; color: #a79cc0; margin-top: 5px">0.1.0</span></div>
+<div style="position: absolute; right: 12px; top: 8px; display: flex; align-items: center; gap: 10px">
+<div role="group" aria-label="Langue" style="display: flex; gap: 2px; padding: 3px; margin-right: 10px; border-radius: 12px; background: #e7ddff14; box-shadow: inset 0 0 0 1px #e6dcff30">
+<button aria-pressed="true" onClick="" style="width: 48px; height: 38px; border-radius: 9px; font-size: 14.5px; font-weight: 650; background: linear-gradient(176deg,#fff,#cfc4e8); color: #140a26">FR</button>
+<button aria-pressed="false" onClick="" style="width: 48px; height: 38px; border-radius: 9px; font-size: 14.5px; font-weight: 650; background: none; color: #faf8ff">EN</button>
+</div>
+<button class="hit" aria-label="Réduire" style="width: 46px; height: 44px; border-radius: 10px; display: grid; place-items: center"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
+<button class="hit" aria-label="Agrandir" style="width: 46px; height: 44px; border-radius: 10px; display: grid; place-items: center"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="1.5"/></svg></button>
+<button class="hit" aria-label="Fermer" style="width: 46px; height: 44px; border-radius: 10px; display: grid; place-items: center"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+<nav aria-label="Pages" style="position: absolute; left: 236px; top: 8px; height: 46px; display: flex; align-items: center; gap: 4px">
+<a class="hit" href="Main.dc.html" style="height: 44px; padding: 0 16px; border-radius: 11px; display: flex; align-items: center; font-size: 16px; font-weight: 500; color: #cfc6e4">Jouer</a>
+<a class="hit" href="Graphismes.dc.html" style="height: 44px; padding: 0 16px; border-radius: 11px; display: flex; align-items: center; font-size: 16px; font-weight: 650; color: #faf8ff; background: linear-gradient(140deg,#ece4ff40,#ffffff12 65%,#c9a8ff33); box-shadow: inset 0 0 0 1px #faf8ff55, 0 0 20px #c9a8ff2a">Graphismes</a>
+<a class="hit" href="Touches.dc.html" style="height: 44px; padding: 0 16px; border-radius: 11px; display: flex; align-items: center; font-size: 16px; font-weight: 500; color: #cfc6e4">Touches</a>
+<span aria-disabled="true" title="Aucun serveur connecté pour l’instant" style="height: 44px; padding: 0 16px; border-radius: 11px; display: flex; align-items: center; font-size: 16px; font-weight: 500; color: #cfc6e4; color: #8f86a6; cursor: not-allowed">Multijoueur</span>
+<button class="hit" style="height: 44px; padding: 0 16px; border-radius: 11px; display: flex; align-items: center; font-size: 16px; font-weight: 500; color: #cfc6e4">Réglages</button>
+</nav>
+<section class="glass panel" style="position: absolute; left: 30px; top: 72px; width: 1220px; height: 700px; border-radius: 26px; box-sizing: border-box; padding: 28px 30px 24px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; align-items: center; gap: 16px">
+<h1 class="title" style="margin: 0; flex: 1; font-size: 40px; line-height: 1.1; font-weight: 700; letter-spacing: -.05em">Graphismes</h1>
+<div role="group" aria-label="Profil" style="display: flex; gap: 3px; padding: 4px; border-radius: 13px; background: #e7ddff12; box-shadow: inset 0 0 0 1px #e6dcff30">
+
+<button class="chip" aria-pressed="false" onClick="" style="height: 44px; padding: 0 16px; border-radius: 10px; font-size: 15.5px; font-weight: 500; background: none; color: #faf8ff">Performance</button>
+
+<button class="chip" aria-pressed="true" onClick="" style="height: 44px; padding: 0 16px; border-radius: 10px; font-size: 15.5px; font-weight: 650; background: linear-gradient(176deg,#fff,#cfc4e8); color: #140a26">Équilibré</button>
+
+<button class="chip" aria-pressed="false" onClick="" style="height: 44px; padding: 0 16px; border-radius: 10px; font-size: 15.5px; font-weight: 500; background: none; color: #faf8ff">Qualité</button>
+
+<button class="chip" aria-pressed="false" onClick="" style="height: 44px; padding: 0 16px; border-radius: 10px; font-size: 15.5px; font-weight: 500; background: none; color: #faf8ff">Personnalisé</button>
+
+</div>
+<label style="display: flex; align-items: center; gap: 9px; width: 230px; height: 52px; padding: 0 14px; box-sizing: border-box; border-radius: 13px; background: #e7ddff12; box-shadow: inset 0 0 0 1px #e6dcff30; color: #cfc6e4"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input aria-label="Chercher un réglage" placeholder="Chercher un réglage" style="flex: 1; min-width: 0; background: none; border: 0; outline: 0; color: #faf8ff; font: inherit; font-size: 15.5px"></label>
+</div>
+<div style="flex: 1; min-height: 0; display: flex; gap: 20px">
+<div role="tablist" aria-label="Catégories" style="width: 206px; flex: none; display: flex; flex-direction: column; gap: 4px">
+
+<button class="cat" role="tab" aria-selected="false" onClick="" style="height: 48px; padding: 0 14px; border-radius: 12px; display: flex; align-items: center; justify-content: space-between; font-size: 16.5px; font-weight: 500; text-align: left; background: none; color: #cfc6e4; box-shadow: none"><span>Affichage</span><span style="font-size: 13.5px; font-weight: 500; color: #b9aed2">6</span></button>
+
+<button class="cat" role="tab" aria-selected="true" onClick="" style="height: 48px; padding: 0 14px; border-radius: 12px; display: flex; align-items: center; justify-content: space-between; font-size: 16.5px; font-weight: 650; text-align: left; background: linear-gradient(140deg,#ece4ff40,#ffffff12 65%,#c9a8ff33); color: #faf8ff; box-shadow: inset 0 0 0 1px #faf8ff55"><span>Qualité</span><span style="font-size: 13.5px; font-weight: 500; color: #b9aed2">8</span></button>
+
+<button class="cat" role="tab" aria-selected="false" onClick="" style="height: 48px; padding: 0 14px; border-radius: 12px; display: flex; align-items: center; justify-content: space-between; font-size: 16.5px; font-weight: 500; text-align: left; background: none; color: #cfc6e4; box-shadow: none"><span>Ray tracing</span><span style="font-size: 13.5px; font-weight: 500; color: #b9aed2">5</span></button>
+
+<button class="cat" role="tab" aria-selected="false" onClick="" style="height: 48px; padding: 0 14px; border-radius: 12px; display: flex; align-items: center; justify-content: space-between; font-size: 16.5px; font-weight: 500; text-align: left; background: none; color: #cfc6e4; box-shadow: none"><span>DLSS et FSR</span><span style="font-size: 13.5px; font-weight: 500; color: #b9aed2">7</span></button>
+
+<button class="cat" role="tab" aria-selected="false" onClick="" style="height: 48px; padding: 0 14px; border-radius: 12px; display: flex; align-items: center; justify-content: space-between; font-size: 16.5px; font-weight: 500; text-align: left; background: none; color: #cfc6e4; box-shadow: none"><span>Performance</span><span style="font-size: 13.5px; font-weight: 500; color: #b9aed2">9</span></button>
+
+<button class="cat" role="tab" aria-selected="false" onClick="" style="height: 48px; padding: 0 14px; border-radius: 12px; display: flex; align-items: center; justify-content: space-between; font-size: 16.5px; font-weight: 500; text-align: left; background: none; color: #cfc6e4; box-shadow: none"><span>Avancé</span><span style="font-size: 13.5px; font-weight: 500; color: #b9aed2">12</span></button>
+
+</div>
+<div style="flex: 1; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 104px; gap: 12px; align-content: start">
+
+<div style="border-radius: 16px; background: #0e0720a6; border: 1px solid #e0d4ff2e; padding: 12px 14px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between">
+<div style="display: flex; align-items: baseline; gap: 10px"><span style="font-size: 16.5px; font-weight: 600; white-space: nowrap">Détail des textures</span><span style="flex: 1; min-width: 0; text-align: right; font-size: 13.5px; color: #cfc6e4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Plus haut : plus de mémoire vidéo</span></div>
+
+<div role="group" aria-label="Détail des textures" style="display: flex; gap: 6px">
+
+<button class="chip" aria-pressed="false" onClick="" style="flex: 1; height: 44px; border-radius: 10px; font-size: 15px; font-weight: 500; background: #e7ddff12; color: #e9e2f7; box-shadow: inset 0 0 0 1px #e6dcff26">Bas</button>
+
+<button class="chip" aria-pressed="false" onClick="" style="flex: 1; height: 44px; border-radius: 10px; font-size: 15px; font-weight: 500; background: #e7ddff12; color: #e9e2f7; box-shadow: inset 0 0 0 1px #e6dcff26">Moyen</button>
+
+<button class="chip" aria-pressed="false" onClick="" style="flex: 1; height: 44px; border-radius: 10px; font-size: 15px; font-weight: 500; background: #e7ddff12; color: #e9e2f7; box-shadow: inset 0 0 0 1px #e6dcff26">Élevé</button>
+
+<button class="chip" aria-pressed="true" onClick="" style="flex: 1; height: 44px; border-radius: 10px; font-size: 15px; font-weight: 650; background: linear-gradient(176deg,#fff,#cfc4e8); color: #140a26; box-shadow: 0 0 0 1px #fffd inset, 0 3px 12px #0005">Complet</button>
+
+</div>
+
+
+
+</div>
+
+<div style="border-radius: 16px; background: #0e0720a6; border: 1px solid #e0d4ff2e; padding: 12px 14px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between">
+<div style="display: flex; align-items: baseline; gap: 10px"><span style="font-size: 16.5px; font-weight: 600; white-space: nowrap">Ray tracing</span><span style="flex: 1; min-width: 0; text-align: right; font-size: 13.5px; color: #cfc6e4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Reflets et ombres réalistes</span></div>
+
+<div role="group" aria-label="Ray tracing" style="display: flex; gap: 6px">
+
+<button class="chip" aria-pressed="false" onClick="" style="flex: 1; height: 44px; border-radius: 10px; font-size: 15px; font-weight: 500; background: #e7ddff12; color: #e9e2f7; box-shadow: inset 0 0 0 1px #e6dcff26">Désactivé</button>
+
+<button class="chip" aria-pressed="false" onClick="" style="flex: 1; height: 44px; border-radius: 10px; font-size: 15px; font-weight: 500; background: #e7ddff12; color: #e9e2f7; box-shadow: inset 0 0 0 1px #e6dcff26">Léger</button>
+
+<button class="chip" aria-pressed="true" onClick="" style="flex: 1; height: 44px; border-radius: 10px; font-size: 15px; font-weight: 650; background: linear-gradient(176deg,#fff,#cfc4e8); color: #140a26; box-shadow: 0 0 0 1px #fffd inset, 0 3px 12px #0005">Complet</button>
+
+</div>
+
+
+
+</div>
+
+<div style="border-radius: 16px; background: #0e0720a6; border: 1px solid #e0d4ff2e; padding: 12px 14px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between">
+<div style="display: flex; align-items: baseline; gap: 10px"><span style="font-size: 16.5px; font-weight: 600; white-space: nowrap">Qualité du ray tracing</span><span style="flex: 1; min-width: 0; text-align: right; font-size: 13.5px; color: #cfc6e4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Précision des reflets</span></div>
+
+<div role="group" aria-label="Qualité du ray tracing" style="display: flex; gap: 6px">
+
+<button class="chip" aria-pressed="true" onClick="" style="flex: 1; height: 44px; border-radius: 10px; font-size: 15px; font-weight: 650; background: linear-gradient(176deg,#fff,#cfc4e8); color: #140a26; box-shadow: 0 0 0 1px #fffd inset, 0 3px 12px #0005">Celle du jeu</button>
+
+<button class="chip" aria-pressed="false" onClick="" style="flex: 1; height: 44px; border-radius: 10px; font-size: 15px; font-weight: 500; background: #e7ddff12; color: #e9e2f7; box-shadow: inset 0 0 0 1px #e6dcff26">Élevée</button>
+
+<button class="chip" aria-pressed="false" onClick="" style="flex: 1; height: 44px; border-radius: 10px; font-size: 15px; font-weight: 500; background: #e7ddff12; color: #e9e2f7; box-shadow: inset 0 0 0 1px #e6dcff26">Ultra</button>
+
+</div>
+
+
+
+</div>
+
+<div style="border-radius: 16px; background: #0e0720a6; border: 1px solid #e0d4ff2e; padding: 12px 14px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between">
+<div style="display: flex; align-items: baseline; gap: 10px"><span style="font-size: 16.5px; font-weight: 600; white-space: nowrap">Distance d’affichage</span><span style="flex: 1; min-width: 0; text-align: right; font-size: 13.5px; color: #cfc6e4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Jusqu’où le monde est dessiné</span></div>
+
+
+
+<div style="height: 44px; display: flex; align-items: center; gap: 14px"><input type="range" min="50" max="200" defaultValue="100" aria-label="Distance d’affichage" style="flex: 1; height: 44px; margin: 0"><span style="width: 56px; text-align: right; font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums">100 %</span></div>
+
+</div>
+
+<div style="border-radius: 16px; background: #0e0720a6; border: 1px solid #e0d4ff2e; padding: 12px 14px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between">
+<div style="display: flex; align-items: baseline; gap: 10px"><span style="font-size: 16.5px; font-weight: 600; white-space: nowrap">Upscaling</span><span style="flex: 1; min-width: 0; text-align: right; font-size: 13.5px; color: #cfc6e4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Image agrandie pour gagner des FPS</span></div>
+
+<div role="group" aria-label="Upscaling" style="display: flex; gap: 6px">
+
+<button class="chip" aria-pressed="true" onClick="" style="flex: 1; height: 44px; border-radius: 10px; font-size: 15px; font-weight: 650; background: linear-gradient(176deg,#fff,#cfc4e8); color: #140a26; box-shadow: 0 0 0 1px #fffd inset, 0 3px 12px #0005">DLSS</button>
+
+<button class="chip" aria-pressed="false" onClick="" style="flex: 1; height: 44px; border-radius: 10px; font-size: 15px; font-weight: 500; background: #e7ddff12; color: #e9e2f7; box-shadow: inset 0 0 0 1px #e6dcff26">FSR</button>
+
+<button class="chip" aria-pressed="false" onClick="" style="flex: 1; height: 44px; border-radius: 10px; font-size: 15px; font-weight: 500; background: #e7ddff12; color: #e9e2f7; box-shadow: inset 0 0 0 1px #e6dcff26">Natif</button>
+
+</div>
+
+
+
+</div>
+
+<div style="border-radius: 16px; background: #0e0720a6; border: 1px solid #e0d4ff2e; padding: 12px 14px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between">
+<div style="display: flex; align-items: baseline; gap: 10px"><span style="font-size: 16.5px; font-weight: 600; white-space: nowrap">Génération d’images</span><span style="flex: 1; min-width: 0; text-align: right; font-size: 13.5px; color: #cfc6e4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Images ajoutées entre deux images</span></div>
+
+
+<button role="switch" aria-checked="true" aria-label="Génération d’images" onClick="" style="height: 44px; display: flex; align-items: center; gap: 12px; font-size: 15.5px; text-align: left"><span style="flex: none; width: 54px; height: 30px; border-radius: 999px; background: linear-gradient(180deg,#e2d2ff,#c9a8ff 55%,#a884f0); position: relative; box-shadow: 0 0 16px #c9a8ff66"><span style="position: absolute; top: 3px; left: 27px; width: 24px; height: 24px; border-radius: 50%; background: #faf8ff; box-shadow: 0 1px 3px #0a032099"></span></span>Activé</button>
+
+
+</div>
+
+<div style="border-radius: 16px; background: #0e0720a6; border: 1px solid #e0d4ff2e; padding: 12px 14px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between">
+<div style="display: flex; align-items: baseline; gap: 10px"><span style="font-size: 16.5px; font-weight: 600; white-space: nowrap">Limite d’images</span><span style="flex: 1; min-width: 0; text-align: right; font-size: 13.5px; color: #cfc6e4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Images par seconde au maximum</span></div>
+
+<div role="group" aria-label="Limite d’images" style="display: flex; gap: 6px">
+
+<button class="chip" aria-pressed="false" onClick="" style="flex: 1; height: 44px; border-radius: 10px; font-size: 15px; font-weight: 500; background: #e7ddff12; color: #e9e2f7; box-shadow: inset 0 0 0 1px #e6dcff26">30</button>
+
+<button class="chip" aria-pressed="true" onClick="" style="flex: 1; height: 44px; border-radius: 10px; font-size: 15px; font-weight: 650; background: linear-gradient(176deg,#fff,#cfc4e8); color: #140a26; box-shadow: 0 0 0 1px #fffd inset, 0 3px 12px #0005">60</button>
+
+<button class="chip" aria-pressed="false" onClick="" style="flex: 1; height: 44px; border-radius: 10px; font-size: 15px; font-weight: 500; background: #e7ddff12; color: #e9e2f7; box-shadow: inset 0 0 0 1px #e6dcff26">120</button>
+
+<button class="chip" aria-pressed="false" onClick="" style="flex: 1; height: 44px; border-radius: 10px; font-size: 15px; font-weight: 500; background: #e7ddff12; color: #e9e2f7; box-shadow: inset 0 0 0 1px #e6dcff26">Sans</button>
+
+</div>
+
+
+
+</div>
+
+<div style="border-radius: 16px; background: #0e0720a6; border: 1px solid #e0d4ff2e; padding: 12px 14px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between">
+<div style="display: flex; align-items: baseline; gap: 10px"><span style="font-size: 16.5px; font-weight: 600; white-space: nowrap">HDR</span><span style="flex: 1; min-width: 0; text-align: right; font-size: 13.5px; color: #cfc6e4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Demande un écran compatible</span></div>
+
+
+<button role="switch" aria-checked="false" aria-label="HDR" onClick="" style="height: 44px; display: flex; align-items: center; gap: 12px; font-size: 15.5px; text-align: left"><span style="flex: none; width: 54px; height: 30px; border-radius: 999px; background: #d9d0ec55; position: relative; box-shadow: none"><span style="position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #faf8ff; box-shadow: 0 1px 3px #0a032099"></span></span>Désactivé</button>
+
+
+</div>
+
+</div>
+</div>
+<div style="display: flex; align-items: center; gap: 16px; padding-top: 14px; border-top: 1px solid #e0d4ff45">
+<button style="height: 44px; font-size: 16px; font-weight: 550; color: #dccfff; text-decoration: underline; text-decoration-color: #b9a4e688; text-underline-offset: 4px">Réinitialiser cette page</button>
+<span style="flex: 1; font-size: 14.5px; color: #cfc6e4; text-align: right">Mêmes réglages que Suspect Native, enregistrés dans son fichier.</span>
+<button class="silver" style="height: 50px; padding: 0 30px; border-radius: 14px; border: 1px solid #fffffff5; font-size: 18px; font-weight: 650">Appliquer</button>
+</div>
+</section>
+</div>
