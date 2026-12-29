@@ -24,7 +24,7 @@ const TEXT = {
     k_move: 'Déplacement', k_foot: 'À pied', k_car: 'Véhicule', k_air: 'Avion et hélicoptère', k_other: 'Menus et divers', k_mouse: 'Souris', sens: 'Sensibilité de la souris', invertY: 'Inverser l’axe vertical', yes: 'Oui', no: 'Non',
     keyNone: 'Aucune', keyWait: 'Appuie sur une touche…', keyClear: 'Enlever la touche', keyBad: 'Cette touche n’est pas prise en charge par le moteur.', keyNote: 'Clique sur une touche puis appuie sur la nouvelle (Échap pour annuler). AZERTY et QWERTY remettent toutes les touches du préréglage. Se change jeu fermé.',
     ownTitle: 'Moteur du jeu', ownText: 'Le moteur Mirage est Suspect Native avec les couleurs de Mirage en jeu et sans le menu F10. En cas de souci, repasse sur celui de Suspect.', ownOn: 'Moteur Mirage', ownOff: 'Moteur Suspect', ownName: 'Mirage, base Suspect Native ',
-    mirTitle: 'Mises à jour de Mirage', mirHave: 'Mirage {v} est à jour. Il vérifie à chaque ouverture ; le moteur Mirage arrive avec.', mirBusy: 'Recherche en cours…', mirGet: 'Téléchargement de Mirage {v} · {p} %', mirWait: 'Mirage {v} est prêt : il s’installera à la fermeture du jeu.', mirInstall: 'Installation de Mirage {v} : il va se rouvrir.', mirFail: 'La recherche a échoué. Vérifie ta connexion.',
+    mirTitle: 'Mises à jour', mirHave: 'Mirage {v} est à jour. Il vérifie à chaque ouverture, pour lui et pour son moteur.', mirBusy: 'Recherche en cours…', mirGet: 'Téléchargement de Mirage {v} · {p} %', mirWait: 'Mirage {v} est prêt : il s’installera à la fermeture du jeu.', mirInstall: 'Installation de Mirage {v} : il va se rouvrir.', mirFail: 'La recherche a échoué. Vérifie ta connexion.',
     updTitle: 'Mises à jour du moteur', updCheck: 'Chercher les mises à jour', updHave: 'Suspect Native {v} en place. Mirage vérifie à chaque ouverture.', updNone: 'Moteur absent.', updBusy: 'Recherche en cours…', updFail: 'La recherche a échoué. Vérifie ta connexion.',
     g_picture: 'Image', g_scale: 'Mise à l’échelle', g_frames: 'Fluidité', g_world: 'Monde', g_game: 'Jeu et interface',
     c_picture: 'Image', c_scale: 'DLSS et FSR', c_frames: 'Performance', c_world: 'Monde', c_game: 'Jeu', c_overlay: 'Overlays', c_launch: 'Lancement', optFind: 'Chercher un réglage', optNone: 'Aucun réglage ne porte ce nom.', optResetPage: 'Réinitialiser cette page',
@@ -66,7 +66,7 @@ const TEXT = {
     k_move: 'Movement', k_foot: 'On foot', k_car: 'Vehicle', k_air: 'Plane and helicopter', k_other: 'Menus and misc', k_mouse: 'Mouse', sens: 'Mouse sensitivity', invertY: 'Invert vertical axis', yes: 'Yes', no: 'No',
     keyNone: 'None', keyWait: 'Press a key…', keyClear: 'Remove the key', keyBad: 'The engine does not support this key.', keyNote: 'Click a key, then press the new one (Esc to cancel). AZERTY and QWERTY put back every key of the preset. Change them with the game closed.',
     ownTitle: 'Game engine', ownText: 'The Mirage engine is Suspect Native with Mirage’s colours in game and without the F10 menu. If something goes wrong, switch back to Suspect’s.', ownOn: 'Mirage engine', ownOff: 'Suspect engine', ownName: 'Mirage, based on Suspect Native ',
-    mirTitle: 'Mirage updates', mirHave: 'Mirage {v} is up to date. It checks at every start; the Mirage engine comes with it.', mirBusy: 'Checking…', mirGet: 'Downloading Mirage {v} · {p} %', mirWait: 'Mirage {v} is ready: it will install when the game closes.', mirInstall: 'Installing Mirage {v}: it will reopen.', mirFail: 'The check failed. Check your connection.',
+    mirTitle: 'Updates', mirHave: 'Mirage {v} is up to date. It checks at every start, for itself and its engine.', mirBusy: 'Checking…', mirGet: 'Downloading Mirage {v} · {p} %', mirWait: 'Mirage {v} is ready: it will install when the game closes.', mirInstall: 'Installing Mirage {v}: it will reopen.', mirFail: 'The check failed. Check your connection.',
     updTitle: 'Engine updates', updCheck: 'Check for updates', updHave: 'Suspect Native {v} installed. Mirage checks at every start.', updNone: 'Engine missing.', updBusy: 'Checking…', updFail: 'The check failed. Check your connection.',
     g_picture: 'Picture', g_scale: 'Upscaling', g_frames: 'Smoothness', g_world: 'World', g_game: 'Game and interface',
     c_picture: 'Picture', c_scale: 'DLSS and FSR', c_frames: 'Performance', c_world: 'World', c_game: 'Game', c_overlay: 'Overlays', c_launch: 'Launch', optFind: 'Search a setting', optNone: 'No setting has this name.', optResetPage: 'Reset this page',
@@ -118,7 +118,8 @@ function render() {
   $('en').className = lang === 'en' ? 'on' : '';
   $('fr').setAttribute('aria-pressed', lang === 'fr');
   $('en').setAttribute('aria-pressed', lang === 'en');
-  document.querySelectorAll('button.tab').forEach((el) => el.classList.toggle('on', el.dataset.view === view));
+  $('modeMulti').addEventListener('click', () => { view = 'mp'; render(); loadMp(); });
+document.querySelectorAll('button.tab').forEach((el) => el.classList.toggle('on', el.dataset.view === view));
   $('view-play').hidden = view !== 'play';
   $('view-settings').hidden = view !== 'settings';
   $('view-saves').hidden = view !== 'saves';
@@ -148,8 +149,6 @@ function render() {
   $('gamePath').textContent = st.game_dir || t('notSet');
   $('gamePath').className = st.game_ok ? 'v' : 'v bad';
   $('enginePath').textContent = st.native_dir;
-  $('updText').textContent = engine.phase === 'check' || engine.phase === 'download' ? t('updBusy') : engine.phase === 'failed' ? t('updFail') : st.engine_ok ? t('updHave').replace('{v}', st.engine_version.replace(/^v/, '')) : t('updNone');
-  $('updCheck').disabled = loading || busy || st.running;
   const up = { check: 'mirBusy', get: 'mirGet', wait: 'mirWait', install: 'mirInstall', failed: 'mirFail' }[selfUp.phase] || 'mirHave';
   $('mirText').textContent = t(up).replace('{v}', up === 'mirHave' ? st.version : selfUp.version).replace('{p}', Math.floor(selfUp.percent));
   $('mirCheck').disabled = !['none', 'failed'].includes(selfUp.phase);
@@ -492,7 +491,6 @@ $('close').addEventListener('click', () => invoke('window_action', { action: 'cl
 $('play').addEventListener('click', play);
 $('pickGame').addEventListener('click', () => pick('game'));
 $('pickEngine').addEventListener('click', () => pick('native'));
-$('updCheck').addEventListener('click', () => { engine = { phase: 'check' }; render(); invoke('engine_update', { force: true }); });
 $('presetAzerty').addEventListener('click', () => preset(true));
 $('presetQwerty').addEventListener('click', () => preset(false));
 $('engineToggle').addEventListener('click', async () => { await invoke('set_engine', { own: !st.own_engine }); await refresh(); });

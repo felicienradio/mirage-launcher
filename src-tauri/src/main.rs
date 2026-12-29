@@ -651,6 +651,8 @@ fn play(app: AppHandle) -> Result<(), String> {
         .env("SUSPECT_NATIVE_UPDATE_CHECK", "0")
         // Mirage montre lui-même la préparation.
         .env("SUSPECT_NATIVE_PRELOAD_WINDOW", "0")
+        // Le menu pause du jeu reste celui du jeu : pas d'entrée « Menu Suspect ».
+        .env("SUSPECT_NATIVE_PAUSE_ENTRIES", "0")
         .env("SUSPECT_NATIVE_MODS_DIR", &mods)
         .stdin(Stdio::null())
         .stdout(Stdio::from(out))
@@ -692,6 +694,7 @@ fn play(app: AppHandle) -> Result<(), String> {
         let mut quiet = 0;
         // Native prépare le jeu, l'ouvre, puis s'arrête : la partie dure tant que le programme du jeu tourne.
         let mut shown = Launch::default();
+        let (mut seen, mut still) = (Launch::default(), 0u32);
         let mut tick = 0u32;
         loop {
             std::thread::sleep(Duration::from_secs(1));
@@ -710,7 +713,11 @@ fn play(app: AppHandle) -> Result<(), String> {
             }
             let starting = matches!(child.try_wait(), Ok(None));
             let game = game_running(&program);
-            if game && began.is_none() {
+            // Tant que Native avance encore dans sa préparation (programmes, pipelines), Mirage reste ouvert et la montre :
+            // il ne se range que quand les étapes ne bougent plus depuis six secondes, donc quand le jeu est à l'écran.
+            still = if shown == seen { still + 1 } else { 0 };
+            seen = shown.clone();
+            if game && began.is_none() && still >= 2 {
                 // Le jeu est ouvert : Mirage se range dans la zone de notification.
                 let _ = app.emit("launch", Launch { stage: "playing", ..Launch::default() });
                 if let Some(w) = app.get_webview_window("main") {
@@ -803,6 +810,8 @@ fn self_update(app: AppHandle) {
 
 // ---------------------------------------------------------------- multijoueur (VI:MP)
 const MP_PARTY: &str = "Multijoueur";
+/// Les couleurs de Mirage pour l'interface de VI:MP (docs/RESOURCES.md de VI:MP, « A theme »).
+const MP_THEME: &str = r##"{"colors": {"night0": "#05030A", "night2": "#140B26", "flamingo": "#C9A8FF", "sunset": "#8B5CFF", "aqua": "#C9A8FF", "sun": "#E0D4F8", "sand": "#FAF8FF", "mist": "#CFC6E4", "mist2": "#A79CC0", "ok": "#C9A8FF"}}"##;
 
 fn mp_dir() -> PathBuf {
     config_path().with_file_name("vimp")
@@ -924,8 +933,19 @@ fn mp_join(app: AppHandle, address: String, password: String, name: String) -> R
         ("game", game.display().to_string()),
         ("name", name.clone()),
         ("auto_update", "off".to_owned()),
+        // La liste de serveurs que VI:MP montre en jeu (F2) est celle de Mirage, pas la sienne.
+        ("masterlist", "https://vi.felicien.xyz/v1/masterlist".to_owned()),
+        // L'interface de VI:MP en jeu dans la langue de Mirage.
+        ("language", if cfg.lang == "en" { "en" } else { "fr" }.to_owned()),
     ] {
         vimp_config(&program, key, &value).map_err(free)?;
+    }
+    // L'interface de VI:MP en jeu prend les couleurs de Mirage (son système de thèmes : des couleurs, rien d'autre).
+    let theme = mp_dir().join("personal").join("mirage");
+    fs::create_dir_all(&theme).map_err(|e| free(e.to_string()))?;
+    let wrote = fs::write(theme.join("theme.json"), MP_THEME).and_then(|()| fs::write(theme.join("vimp-resource.json"), r#"{"name": "mirage", "kind": "theme", "title": "Mirage", "version": "1.0.0"}"#));
+    if let Err(e) = wrote {
+        journal::log("error", &format!("multijoueur: thème non posé: {e}"));
     }
     // La partie du multijoueur prend la place de celle du solo, qui est gardée et remise après.
     let p = places(&cfg);
@@ -966,6 +986,8 @@ fn mp_join(app: AppHandle, address: String, password: String, name: String) -> R
         .env("SUSPECT_NATIVE_UPDATE_CHECK", "0")
         // Mirage montre lui-même la préparation.
         .env("SUSPECT_NATIVE_PRELOAD_WINDOW", "0")
+        // Le menu pause du jeu reste celui du jeu : pas d'entrée « Menu Suspect ».
+        .env("SUSPECT_NATIVE_PAUSE_ENTRIES", "0")
         .env("SUSPECT_NATIVE_MODS_DIR", &mods)
         .env("SUSPECT_NATIVE_PC_CONTROLS", "suspect")
         .env("SUSPECT_NATIVE_CONTROLS_INI", controls_file(&cfg))
@@ -1000,6 +1022,7 @@ fn mp_join(app: AppHandle, address: String, password: String, name: String) -> R
         let mut began: Option<Instant> = None;
         let mut quiet = 0;
         let mut shown = Launch::default();
+        let (mut seen, mut still) = (Launch::default(), 0u32);
         let mut tick = 0u32;
         loop {
             std::thread::sleep(Duration::from_secs(1));
@@ -1017,7 +1040,11 @@ fn mp_join(app: AppHandle, address: String, password: String, name: String) -> R
             }
             let starting = matches!(child.try_wait(), Ok(None));
             let game = game_running(&playing);
-            if game && began.is_none() {
+            // Tant que Native avance encore dans sa préparation (programmes, pipelines), Mirage reste ouvert et la montre :
+            // il ne se range que quand les étapes ne bougent plus depuis six secondes, donc quand le jeu est à l'écran.
+            still = if shown == seen { still + 1 } else { 0 };
+            seen = shown.clone();
+            if game && began.is_none() && still >= 2 {
                 let _ = app.emit("launch", Launch { stage: "playing", ..Launch::default() });
                 if let Some(w) = app.get_webview_window("main") {
                     let _ = w.hide();

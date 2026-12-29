@@ -57,11 +57,11 @@ change(panels / "overlay/small.rs", [
 """),
 ])
 
-# F10 n'ouvre plus le menu en jeu : ses réglages sont dans le launcher. (F1 l'ouvre encore.)
+# Le menu en jeu du moteur ne s'ouvre plus (F1, F10, la touche choisie, la manette) : ses réglages sont dans le launcher.
+# Son entrée dans le menu pause du jeu est coupée par le launcher (SUSPECT_NATIVE_PAUSE_ENTRIES=0).
 change(panels / "mod.rs", [
-    ("WM_KEYDOWN | WM_SYSKEYDOWN if open() || matches!(wparam, F1 | F10) => {", "WM_KEYDOWN | WM_SYSKEYDOWN if open() || wparam == F1 => {"),
-    ("WM_KEYUP | WM_SYSKEYUP if open() || matches!(wparam, F1 | F2 | F3 | F9 | F10) => {", "WM_KEYUP | WM_SYSKEYUP if open() || matches!(wparam, F1 | F2 | F3 | F9) => {"),
-    ("        0x70 | 0x79 => f1::TOGGLE,", "        0x70 => f1::TOGGLE,"),
+    ("    matches!(vk, 0x70 | 0x79) || vk != 0 && vk == MENU_KEY.load(Relaxed)\n", "    let _ = (vk, MENU_KEY.load(Relaxed));\n    false\n"),
+    ("wanted_of_pad(&pads) | if by_pad { f1::TOGGLE } else { 0 };", "wanted_of_pad(&pads) | if by_pad && open() { f1::TOGGLE } else { 0 };"),
 ])
 
 # Le nom : Mirage partout où le joueur le lit (grand overlay, menu F1, fenêtre du jeu), et plus de signe « S » dans le grand overlay.
@@ -238,4 +238,49 @@ change(panels / "overlay/stats.rs", [
 change(panels / "overlay/draw.rs", [
     ("                let font = unsafe { CreateFontW(-(face.px as i32), 0, 0, 0, weight, 0, 0, 0, u32::from(set), 0, 0, ANTIALIASED_QUALITY as u32, u32::from(family), name.as_ptr()) };",
      "                let thin = wide(\"Segoe UI Light\\0\");\n                let (name, weight) = if face.px >= 28 && !face.strong && !far { (thin.as_slice(), FW_LIGHT as i32) } else { (name, weight) };\n                let font = unsafe { CreateFontW(-(face.px as i32), 0, 0, 0, weight, 0, 0, 0, u32::from(set), 0, 0, ANTIALIASED_QUALITY as u32, u32::from(family), name.as_ptr()) };"),
+])
+
+# Le panneau « ce qui limite les images » (F2) : sans le S de Suspect, en français, et pas en multijoueur, où F2 est
+# le menu de VI:MP.
+change(panels / "limits.rs", [
+    ("    p.shape([MARGIN, y], [1.26, 1.38], Shape::Signature);\n    p.words([MARGIN + 2.0, y], [INSIDE - 2.0, 1.4], say(\"What limits the frames\")",
+     "    p.words([MARGIN, y], [INSIDE, 1.4], say(\"What limits the frames\")"),
+])
+change(panels / "mod.rs", [
+    ("WM_KEYDOWN | WM_SYSKEYDOWN if ours && wparam == F2 => {", "WM_KEYDOWN | WM_SYSKEYDOWN if ours && wparam == F2 && std::env::var_os(\"VIMP_SERVER\").is_none() => {"),
+])
+FRENCH = [
+    ("What limits the frames", "Ce qui limite les images"),
+    ("Not known yet", "Pas encore connu"),
+    ("Windows has only {} GB of memory left to give", "Windows n’a plus que {} Go de mémoire à donner"),
+    ("Close other programs, or make room for the page file", "Ferme d’autres programmes, ou fais de la place pour le fichier d’échange"),
+    ("Pipelines are being made ({})", "Des pipelines sont en cours de création ({})"),
+    ("It passes by itself", "Ça passe tout seul"),
+    ("The screen's rate: {} real frames a second", "La fréquence de l’écran : {} images réelles par seconde"),
+    ("A lower frame generation, or \\\"Stay under the screen's rate\\\" off", "Moins de génération d’images, ou coupe « Rester sous la fréquence de l’écran »"),
+    ("The limit of {} frames a second", "La limite de {} images par seconde"),
+    ("Set a higher limit", "Mets une limite plus haute"),
+    ("The graphics card, busy {}%", "La carte graphique, occupée à {} %"),
+    ("A lower render size or upscaler mode, or less ray tracing", "Une taille de rendu ou un mode de mise à l’échelle plus bas, ou moins de ray tracing"),
+    ("The graphics card, busy {}%: Reflex holds each frame back {} ms for it", "La carte graphique, occupée à {} % : Reflex retient chaque image {} ms pour elle"),
+    ("The graphics card and the processor: the card is busy {}%", "La carte graphique et le processeur : la carte est occupée à {} %"),
+    ("A lower render size helps a little, frame generation more", "Baisser la taille de rendu aide un peu, la génération d’images davantage"),
+    ("The processor: the card is busy only {}%", "Le processeur : la carte n’est occupée qu’à {} %"),
+    ("Frame generation, or fewer programs beside the game; a lower render size will not help", "La génération d’images, ou moins de programmes à côté du jeu ; baisser la taille de rendu n’aidera pas"),
+    ("The card's memory is nearly full ({} of {} GB)", "La mémoire de la carte est presque pleine ({} sur {} Go)"),
+    ("Lower textures, a higher memory limit, or close what else uses the card", "Baisse les textures, monte la limite de mémoire, ou ferme ce qui utilise aussi la carte"),
+    ("The memory runs at {} MT/s and is made for {}", "La mémoire tourne à {} MT/s et elle est faite pour {}"),
+    ("Turn on XMP or EXPO in the BIOS", "Active XMP ou EXPO dans le BIOS"),
+]
+change(panels / "words.rs", [
+    ("    let Some(&(_, key, spanish)) = WORDS",
+     "    if language == \"fr\" {\n        if let Some(&(_, french)) = FRENCH.iter().find(|word| word.0 == text) {\n            return Cow::Borrowed(french);\n        }\n    }\n    let Some(&(_, key, spanish)) = WORDS"),
+    ("/// What limits the frames (F2).\nconst LIMITS",
+     "/// (Mirage) Les mêmes en français.\nconst FRENCH: &[(&str, &str)] = &[\n" + "".join(f'    ("{en}", "{fr}"),\n' for en, fr in FRENCH) + "];\n\n/// What limits the frames (F2).\nconst LIMITS"),
+])
+
+# La pastille d'une ligne (« FPS : 119 ») : sans le S de Suspect.
+change(panels / "overlay/line.rs", [
+    ("    let begins = pad + signature_width(sign).ceil() as u32 + of(7);", "    let begins = pad + (0.0 * signature_width(sign)) as u32;"),
+    ("    c.signature([pad as f32, (high as f32 - sign) / 2.0], sign);\n", ""),
 ])

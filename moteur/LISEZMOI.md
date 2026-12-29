@@ -6,7 +6,10 @@ Les changements sont dans `mirage.py`, qui les applique au code de Suspect Nativ
 
 - les panneaux en jeu prennent le violet nuit de Mirage au lieu du bleu glace ;
 - le petit overlay dit « Mirage », sans le S de Suspect ;
-- F10 n'ouvre plus le menu en jeu (F1 l'ouvre encore) : ses réglages sont dans le launcher.
+- le menu en jeu du moteur ne s'ouvre plus (F1, F10, manette) : ses réglages sont dans le launcher, et le menu pause du jeu n'a plus l'entrée « Menu Suspect » ;
+- les overlays sont ceux des maquettes de Mirage.
+
+Version de départ actuelle : Suspect Native 3.1.0.
 
 ## Le compiler (Linux, comme le launcher)
 
