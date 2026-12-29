@@ -35,6 +35,7 @@ const TEXT = {
     never: 'Aucune', minutes: ' min', play: 'Jouer', setup: 'Ouvrir les réglages', launching: 'Lancement',
     noGame: 'Mirage lance ta copie du jeu. Il ne fournit pas le jeu.',
     goTitleMp: 'Connexion au serveur', pipesDone: '{a} pipelines sur {b}', pipesLeft: 'il en reste {n}', left: 'encore environ {t}', leftSoon: 'moins d’une minute', presetAzerty: 'Tout régler · AZERTY', presetQwerty: 'Tout régler · QWERTY', lmb: 'Clic gauche sans arme', lmbOff: 'Gâchette (d’origine)', lmbX: 'Coup de poing', lmbB: 'S’accroupir', lmbBoth: 'Coup de poing + gâchette',
+    mpHint: 'Tu rejoindras le serveur de Mirage.', mpDown: 'Le serveur de Mirage ne répond pas pour l’instant. Réessaie dans un moment.',
     language: 'Langue',
     cleanTitle: 'Nettoyage', cleanIdle: 'Cherche les anciens moteurs (VODKA, LARP, VIctory, Suspect…), leurs pipelines et leurs shaders pour libérer de la place. Mirage et son moteur ne sont jamais touchés.', cleanScan: 'Chercher', cleanBusy: 'Recherche en cours…', cleanNone: 'Rien à nettoyer : il n’y a que Mirage sur ce PC.', cleanFound: '{n} ancien(s) dossier(s) trouvé(s), {s} en tout. Coche ce que tu veux supprimer.', cleanSaves: 'Contient des sauvegardes : elles seront supprimées aussi.', cleanSum: '{s} à libérer', cleanGo: 'Supprimer', cleanSure: 'Confirmer : supprimer {s} pour de bon', cleanCancel: 'Annuler', cleanDoing: 'Suppression…', cleanDone: '{s} libérés.', cleanFail: 'Pas pu tout supprimer (un programme est peut-être ouvert) : ', err_busy: 'Ferme le jeu avant de nettoyer.',
     gateTitle: 'Connecte-toi pour jouer', gateText: 'Mirage a besoin de ton compte Discord : il sert à tes statistiques, à tes journaux et au multijoueur.', gateGo: 'Se connecter avec Discord', gateNote: 'La connexion se fait dans ton navigateur. Mirage ne voit jamais ton mot de passe.', gateQuit: 'Quitter', gateWait: 'Termine la connexion dans ton navigateur…', gateCheck: 'Vérification du compte…', accTitle: 'Compte Discord', accIn: 'Connecté : {n}', accOut: 'Se déconnecter', err_login: 'Connecte-toi avec Discord pour jouer.', err_login_refused: 'La connexion a été annulée. Réessaie.', err_login_banned: 'Ce compte Discord ne peut pas utiliser Mirage.', err_login_timeout: 'La connexion a pris trop de temps. Réessaie.', err_login_browser: 'Le navigateur ne s’est pas ouvert.', err_login_down: 'Discord ne répond pas pour l’instant. Tu peux jouer cette fois ; Mirage te redemandera au prochain lancement.',
@@ -81,6 +82,7 @@ const TEXT = {
     never: 'None', minutes: ' min', play: 'Play', setup: 'Open settings', launching: 'Starting',
     noGame: 'Mirage launches your copy of the game. It does not provide the game.',
     goTitleMp: 'Joining the server', pipesDone: '{a} of {b} pipelines', pipesLeft: '{n} left', left: 'about {t} left', leftSoon: 'less than a minute', presetAzerty: 'Set everything · AZERTY', presetQwerty: 'Set everything · QWERTY', lmb: 'Left click when unarmed', lmbOff: 'Trigger (original)', lmbX: 'Punch', lmbB: 'Crouch', lmbBoth: 'Punch + trigger',
+    mpHint: 'You will join the Mirage server.', mpDown: 'The Mirage server is not answering right now. Try again in a moment.',
     language: 'Language',
     cleanTitle: 'Clean up', cleanIdle: 'Looks for old engines (VODKA, LARP, VIctory, Suspect…), their pipelines and shaders to free space. Mirage and its engine are never touched.', cleanScan: 'Search', cleanBusy: 'Searching…', cleanNone: 'Nothing to clean: only Mirage is on this PC.', cleanFound: '{n} old folder(s) found, {s} in total. Tick what you want to delete.', cleanSaves: 'Contains saves: they will be deleted too.', cleanSum: '{s} to free', cleanGo: 'Delete', cleanSure: 'Confirm: delete {s} for good', cleanCancel: 'Cancel', cleanDoing: 'Deleting…', cleanDone: '{s} freed.', cleanFail: 'Could not delete everything (a program may be open): ', err_busy: 'Close the game before cleaning.',
     gateTitle: 'Sign in to play', gateText: 'Mirage needs your Discord account: it is used for your stats, your logs and multiplayer.', gateGo: 'Sign in with Discord', gateNote: 'You sign in in your browser. Mirage never sees your password.', gateQuit: 'Quit', gateWait: 'Finish signing in in your browser…', gateCheck: 'Checking the account…', accTitle: 'Discord account', accIn: 'Signed in: {n}', accOut: 'Sign out', err_login: 'Sign in with Discord to play.', err_login_refused: 'Sign-in was cancelled. Try again.', err_login_banned: 'This Discord account cannot use Mirage.', err_login_timeout: 'Sign-in took too long. Try again.', err_login_browser: 'The browser did not open.', err_login_down: 'Discord is not answering right now. You can play this time; Mirage will ask again next start.',
@@ -133,7 +135,8 @@ function render() {
   document.querySelectorAll('[data-aria]').forEach((el) => { el.setAttribute('aria-label', t(el.dataset.aria)); });
   $('langNow').textContent = lang.slice(0, 2).toUpperCase();
   document.querySelectorAll('#langMenu button').forEach((b) => { b.classList.toggle('on', b.dataset.lang === lang); b.setAttribute('aria-checked', b.dataset.lang === lang); });
-  $('modeMulti').addEventListener('click', () => { view = 'mp'; render(); loadMp(); });
+  for (const [id, m] of [['modeSolo', 'solo'], ['modeMulti', 'multi']]) { $(id).classList.toggle('on', mode === m); $(id).setAttribute('aria-pressed', mode === m); }
+  $('modeHint').textContent = mode === 'multi' ? t('mpHint') : '';
 document.querySelectorAll('button.tab').forEach((el) => el.classList.toggle('on', el.dataset.view === view));
   $('view-play').hidden = view !== 'play';
   $('view-settings').hidden = view !== 'settings';
@@ -558,10 +561,45 @@ function setGo(on) {
   $('after').hidden = !on;
 }
 
+// Le mode de l'accueil : solo, ou multijoueur sur le serveur de Mirage (le premier que le panel annonce).
+let mode = 'solo', mpTarget = null;
+$('modeSolo').addEventListener('click', () => { mode = 'solo'; render(); });
+$('modeMulti').addEventListener('click', () => { mode = 'multi'; render(); });
+async function askMp() {
+  let me = {}, list = [];
+  $('play').disabled = true;
+  try { me = await invoke('mp_get'); } catch (error) { /* pas de nom gardé */ }
+  try { list = await invoke('mp_servers'); } catch (error) { list = []; }
+  $('play').disabled = false;
+  mpTarget = Array.isArray(list) && list.length ? list[0] : null;
+  if (!mpTarget) { $('error').textContent = t('mpDown'); return; }
+  $('mpAskServer').textContent = mpTarget.name;
+  if (!$('mpAskName').value) $('mpAskName').value = me.name || account.name || '';
+  $('mpAskPass').value = ''; $('mpAskPass').hidden = !mpTarget.password; $('mpAskPassLab').hidden = !mpTarget.password;
+  $('mpAsk').hidden = false;
+  (mpTarget.password && $('mpAskName').value ? $('mpAskPass') : $('mpAskName')).focus();
+}
+async function joinMp() {
+  if (!mpTarget || busy) return;
+  $('mpAsk').hidden = true; $('error').textContent = '';
+  busy = true; mpGoing = true; launch = null; pace = null; view = 'play'; setGo(true); render(); renderLaunch();
+  try {
+    await invoke('mp_join', { address: mpTarget.address, password: $('mpAskPass').value, name: $('mpAskName').value });
+  } catch (error) {
+    busy = false; mpGoing = false; launch = null; setGo(false); render();
+    $('error').textContent = explain(error);
+  }
+  $('mpAskPass').value = '';
+}
+$('mpAskGo').addEventListener('click', joinMp);
+$('mpAskNo').addEventListener('click', () => { $('mpAsk').hidden = true; $('mpAskPass').value = ''; });
+$('mpAsk').addEventListener('keydown', (e) => { if (e.key === 'Enter') joinMp(); else if (e.key === 'Escape') $('mpAskNo').click(); });
+
 async function play() {
   if (!st || busy) return;
   if (!st.game_ok) { view = 'settings'; render(); return; }
   $('error').textContent = '';
+  if (mode === 'multi') return askMp();
   busy = true; launch = null; pace = null; setGo(true); render(); renderLaunch();
   // Le M se fend, puis le jeu démarre et Mirage se range.
   await new Promise((done) => setTimeout(done, 1500));
@@ -611,7 +649,7 @@ document.addEventListener('contextmenu', (event) => event.preventDefault());
 
 listen('game-ended', async (event) => {
   busy = false; setGo(false);
-  if (mpGoing) { mpGoing = false; launch = null; view = 'mp'; $('mpError').textContent = event.payload.played ? '' : t('err_mp_never'); } else $('error').textContent = event.payload.played ? '' : t('err_never');
+  if (mpGoing) { mpGoing = false; launch = null; view = 'play'; $('error').textContent = event.payload.played ? '' : t('err_mp_never'); } else $('error').textContent = event.payload.played ? '' : t('err_never');
   await refresh();
 });
 

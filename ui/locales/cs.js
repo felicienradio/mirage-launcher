@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 LOCALES['cs'] = {
-  text: { err_login_down: "Discord teď neodpovídá. Tentokrát můžeš hrát; Mirage se zeptá znovu při příštím spuštění.",
+  text: { mpHint: "Připojíš se k serveru Mirage.", mpDown: "Server Mirage teď neodpovídá. Zkus to za chvíli.", err_login_down: "Discord teď neodpovídá. Tentokrát můžeš hrát; Mirage se zeptá znovu při příštím spuštění.",
     navPlay: 'Hrát',
     navSaves: 'Uložené hry',
     navGraphics: 'Grafika',

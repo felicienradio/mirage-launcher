@@ -222,3 +222,11 @@ button.tab:hover{background:#e7ddff1a;color:#faf8ff}
 #langMenu button.on{background:linear-gradient(176deg,#fff,#cfc4e8);color:#140a26}
 #view-settings .panel{overflow-y:auto}
 #view-settings .panel>*{flex-shrink:0}
+
+button.tab[hidden]{display:none}
+#mpAsk{position:absolute;inset:0;z-index:55;display:grid;place-items:center;background:#05030acc;backdrop-filter:blur(6px)}
+#mpAsk[hidden]{display:none}
+#mpAsk .gatebox{align-items:stretch;gap:6px}
+#mpAsk .lab{text-align:left;margin-top:8px}
+#mpAsk .field{width:100%;box-sizing:border-box}
+#mpAsk .use{margin-top:16px}

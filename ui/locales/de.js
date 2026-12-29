@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 LOCALES['de'] = {
-  text: { err_login_down: "Discord antwortet gerade nicht. Du kannst dieses Mal spielen; Mirage fragt beim nächsten Start erneut.",
+  text: { mpHint: "Du trittst dem Mirage-Server bei.", mpDown: "Der Mirage-Server antwortet gerade nicht. Versuch es gleich noch einmal.", err_login_down: "Discord antwortet gerade nicht. Du kannst dieses Mal spielen; Mirage fragt beim nächsten Start erneut.",
     navPlay: "Spielen", navSaves: "Spielstände", navGraphics: "Grafik", navKeys: "Steuerung", navMulti: "Mehrspieler", navSettings: "Einstellungen",
     soon: "Bald verfügbar", noServer: "Noch kein Server verbunden", minimize: "Minimieren", close: "Schließen", solo: "Solo", multi: "Mehrspieler",
     mpOff: "Mehrspieler nicht verfügbar: Noch kein Server verbunden.",

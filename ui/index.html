@@ -7,6 +7,7 @@
 </head>
 <body>
 <div id="app">
+<div id="mpAsk" hidden><div class="gatebox glass" role="dialog" aria-modal="true" aria-labelledby="mpAskTitle"><h1 class="title" id="mpAskTitle" data-t="multi"></h1><p id="mpAskServer"></p><label class="lab" for="mpAskName" data-t="mpName"></label><input class="field" id="mpAskName" maxlength="24" autocomplete="off" spellcheck="false"><label class="lab" for="mpAskPass" id="mpAskPassLab" data-t="mpPass"></label><input class="field" id="mpAskPass" type="password" maxlength="64" autocomplete="off"><button class="silver use" id="mpAskGo" data-t="mpJoin"></button><button class="ghost" id="mpAskNo" data-t="cleanCancel"></button></div></div>
 <div id="gate" hidden><div class="gatebox glass"><svg aria-hidden="true" width="64" height="64" viewBox="0 0 400 400"><polygon points="40,340 40,60 118,60 200,190 282,60 360,60 360,340 284,340 284,196 200,326 116,196 116,340" fill="#faf8ff"/></svg><h1 class="title" data-t="gateTitle"></h1><p data-t="gateText"></p><button class="silver use" id="gateGo" data-t="gateGo"></button><p class="note" id="gateState" role="status"></p><p class="note" data-t="gateNote"></p><button class="ghost" id="gateQuit" data-t="gateQuit"></button></div></div>
 <div id="upBar" role="status" hidden></div>
 <svg class="mark" id="mark" aria-hidden="true" viewBox="0 0 400 400">
@@ -31,7 +32,7 @@
 <button class="tab" data-view="saves" data-t="navSaves"></button>
 <button class="tab" data-view="graphics" data-t="navGraphics"></button>
 <button class="tab" data-view="keys" data-t="navKeys"></button>
-<button class="tab" data-view="mp" data-t="navMulti"></button>
+<button class="tab" data-view="mp" data-t="navMulti" hidden></button>
 <button class="tab" data-view="settings" data-t="navSettings"></button>
 </nav>
 <div class="right">
@@ -47,8 +48,8 @@
 <h1 class="title">Grand Theft Auto VI</h1>
 <div class="rule"></div>
 <div class="label">MODE</div>
-<div class="seg" role="group" aria-label="Mode"><button aria-pressed="true" class="on" data-t="solo"></button><button aria-pressed="false" id="modeMulti" data-t="multi"></button></div>
-<div class="hint" data-t="mpOff"></div>
+<div class="seg" role="group" aria-label="Mode"><button aria-pressed="true" class="on" id="modeSolo" data-t="solo"></button><button aria-pressed="false" id="modeMulti" data-t="multi"></button></div>
+<div class="hint" id="modeHint"></div>
 <div class="row"><span data-t="engine"></span><b id="engine"></b></div>
 <div class="row"><span data-t="game"></span><b id="game"></b></div>
 <div class="row last"><span data-t="party"></span><b id="party"></b></div>
