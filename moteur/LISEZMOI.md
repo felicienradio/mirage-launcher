@@ -9,7 +9,7 @@ Les changements sont dans `mirage.py`, qui les applique au code de Suspect Nativ
 - le menu en jeu du moteur ne s'ouvre plus (F1, F10, manette) : ses réglages sont dans le launcher, et le menu pause du jeu n'a plus l'entrée « Menu Suspect » ;
 - les overlays sont ceux des maquettes de Mirage.
 
-Version de départ actuelle : Suspect Native 3.1.0.
+Version de départ actuelle : Suspect Native 3.1.1.
 
 ## Le compiler (Linux, comme le launcher)
 
