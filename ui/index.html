@@ -51,7 +51,8 @@
 <div class="seg" role="group" aria-label="Mode"><button aria-pressed="true" class="on" id="modeSolo" data-t="solo"></button><button aria-pressed="false" id="modeMulti" data-t="multi"></button></div>
 <div class="hint" id="modeHint"></div>
 <div class="row"><span data-t="engine"></span><b id="engine"></b></div>
-<div class="row"><span data-t="game"></span><b id="game"></b></div>
+<div class="row" id="gameRow"><span data-t="game"></span><b id="game"></b></div>
+<div class="row" id="cardRow"><span data-t="cardLabel"></span><b id="cardName"></b></div>
 <div class="row last"><span data-t="party"></span><b id="party"></b></div>
 <div class="grow"></div>
 <p class="error" id="error" role="alert"></p>
@@ -93,8 +94,8 @@
 
 <main id="view-graphics" hidden>
 <section class="glass panel wide">
-<div class="head"><h1 class="title" data-t="navGraphics"></h1><input class="field ofind" id="optFind" type="search" maxlength="40" autocomplete="off" spellcheck="false" data-ph="optFind"></div>
-<div class="cpu"><span class="k" data-t="cpuLabel"></span><div class="seg" id="cpuSeg" role="group"><button data-cpu="quality" data-t="cpuQuality"></button><button data-cpu="balanced" data-t="cpuBalanced"></button><button data-cpu="smooth" data-t="cpuSmooth"></button></div><span class="note" data-t="cpuNote"></span></div>
+<div class="head ghead"><h1 class="title" data-t="navGraphics"></h1><div class="seg" id="cpuSeg" role="group"><button data-cpu="quality" data-t="cpuQuality"></button><button data-cpu="balanced" data-t="cpuBalanced"></button><button data-cpu="smooth" data-t="cpuSmooth"></button><button data-cpu="tiny" data-t="cpuTiny"></button></div><button class="ghost" id="cpuAuto" data-t="cpuAuto"></button><input class="field ofind" id="optFind" type="search" maxlength="40" autocomplete="off" spellcheck="false" data-ph="optFind"></div>
+<div class="cpu"><span class="k" data-t="cpuLabel"></span><span class="note" id="cpuNote" data-t="cpuNote"></span></div>
 <div class="cols">
 <div class="onav" id="optNav" role="navigation" aria-label="Catégories"></div>
 <div class="opts" id="opts"></div>
@@ -106,8 +107,8 @@
 
 <main id="view-keys" hidden>
 <section class="glass panel wide">
-<div class="head"><h1 class="title" data-t="navKeys"></h1><button class="ghost" id="presetAzerty" data-t="presetAzerty"></button><button class="ghost" id="presetQwerty" data-t="presetQwerty"></button><span class="beta" data-t="beta"></span></div>
-<div class="opts" id="keys"></div>
+<div class="head"><h1 class="title" data-t="navKeys"></h1><div class="seg" id="keySeg" role="group"><button id="presetAzerty">AZERTY</button><button id="presetQwerty">QWERTY</button></div><span class="beta" data-t="beta"></span></div>
+<div class="opts kcols" id="keys"></div>
 <p class="error" id="keyError" role="alert"></p>
 <p class="note" data-t="keyNote"></p>
 </section>
@@ -140,7 +141,7 @@
 <div class="set"><div><div class="k" data-t="gameFolder"></div><div class="v" id="gamePath"></div></div><button class="ghost" id="pickGame" data-t="choose"></button></div>
 <div class="set"><div><div class="k" data-t="engineFolder"></div><div class="v" id="enginePath"></div></div><button class="ghost" id="pickEngine" data-t="choose"></button></div>
 <div class="set" id="engineRow"><div><div class="k" data-t="ownTitle"></div><div class="v wrap" data-t="ownText"></div></div><button class="ghost" id="engineToggle"></button></div>
-<div class="set"><div><div class="k" data-t="accTitle"></div><div class="v wrap" id="accText"></div></div><button class="ghost" id="accOut" data-t="accOut"></button></div>
+<div class="set"><div><div class="k" data-t="accTitle"></div><div class="v wrap" id="accText"></div></div><button class="ghost" id="accOut"></button></div>
 <div class="set"><div><div class="k" data-t="mirTitle"></div><div class="v wrap" id="mirText"></div></div><button class="ghost" id="mirCheck" data-t="updCheck"></button></div>
 <div class="set"><div><div class="k" data-t="cleanTitle"></div><div class="v wrap" id="cleanText"></div></div><button class="ghost" id="cleanScan" data-t="cleanScan"></button></div>
 <div id="cleanBox" hidden><div id="cleanList"></div><div class="cleanfoot"><span id="cleanSum"></span><button class="ghost" id="cleanCancel" data-t="cleanCancel" hidden></button><button class="ghost danger" id="cleanGo" disabled></button></div></div>
@@ -169,7 +170,7 @@
 <g clip-path="url(#mt2)"><g class="mtop"><use href="#mk2"/></g></g>
 <g clip-path="url(#mb2)"><g class="mbot"><use href="#mk2"/></g></g>
 </svg>
-<div class="word"><span style="--i:0">M</span><span style="--i:1">i</span><span style="--i:2">r</span><span style="--i:3">a</span><span style="--i:4">g</span><span style="--i:5">e</span></div>
+<div class="iword"><div class="iup"><b>Mirage</b></div><i class="iline"></i><div class="idown"><b>Mirage</b></div></div>
 </div>
 </div>
 <script src="options.js"></script>

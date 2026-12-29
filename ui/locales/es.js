@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 LOCALES['es'] = {
-  text: { c_engine: "Motor (pruebas)", tuOn: "Activado", cpuLabel: "Fluidez en ciudad", cpuQuality: "Calidad", cpuBalanced: "Equilibrado", cpuSmooth: "Fluido", cpuNote: "Menos peatones, tráfico y distancia de dibujado: lo que más alivia al procesador en ciudad.", mpHint: "Te unirás al servidor de Mirage.", mpDown: "El servidor de Mirage no responde ahora. Inténtalo en un momento.", err_login_down: "Discord no responde ahora. Puedes jugar esta vez; Mirage volverá a preguntar al próximo inicio.",
+  text: { c_engine: "Motor (pruebas)", tuOff: "Desactivado", tuOn: "Activado", cpuLabel: "Fluidez en ciudad", cpuQuality: "Calidad", cpuBalanced: "Equilibrado", cpuSmooth: "Fluido", cardLabel: "Tarjeta gráfica", cpuTiny: "PC modesto", cpuAuto: "Automático", cpuNote: "Menos peatones, tráfico y distancia de dibujado: lo que más alivia al procesador en ciudad.", mpHint: "Te unirás al servidor de Mirage.", mpDown: "El servidor de Mirage no responde ahora. Inténtalo en un momento.", err_login_down: "Discord no responde ahora. Puedes jugar esta vez; Mirage volverá a preguntar al próximo inicio.",
     navPlay: "Jugar", navSaves: "Partidas", navGraphics: "Gráficos", navKeys: "Controles", navMulti: "Multijugador", navSettings: "Ajustes",
     soon: "Próximamente", noServer: "Aún no hay ningún servidor conectado", minimize: "Minimizar", close: "Cerrar", solo: "Un jugador", multi: "Multijugador",
     mpOff: "Multijugador no disponible: aún no hay ningún servidor conectado.",
@@ -53,10 +53,10 @@ LOCALES['es'] = {
     cleanSaves: "Contiene partidas: también se eliminarán.", cleanSum: "{s} por liberar", cleanGo: "Eliminar",
     cleanSure: "Confirmar: eliminar {s} para siempre", cleanCancel: "Cancelar", cleanDoing: "Eliminando…", cleanDone: "{s} liberados.",
     cleanFail: "No se ha podido eliminar todo (quizá haya un programa abierto): ", err_busy: "Cierra el juego antes de limpiar.",
-    gateTitle: "Inicia sesión para jugar", gateText: "Mirage necesita tu cuenta de Discord: la usa para tus estadísticas, tus registros y el multijugador.",
-    gateGo: "Iniciar sesión con Discord", gateNote: "La sesión se inicia en tu navegador. Mirage nunca ve tu contraseña.", gateQuit: "Salir",
-    gateWait: "Termina de iniciar sesión en el navegador…", gateCheck: "Comprobando la cuenta…", accTitle: "Cuenta de Discord", accIn: "Conectado: {n}", accOut: "Cerrar sesión",
-    err_login: "Inicia sesión con Discord para jugar.", err_login_refused: "Se ha cancelado el inicio de sesión. Vuelve a intentarlo.",
+    gateTitle: "Inicia sesión para el multijugador", gateText: "La cuenta de Discord solo hace falta para el multijugador. En solitario juegas sin ella.",
+    gateGo: "Iniciar sesión con Discord", gateNote: "La sesión se inicia en tu navegador. Mirage nunca ve tu contraseña.", gateQuit: "Ahora no",
+    gateWait: "Termina de iniciar sesión en el navegador…", gateCheck: "Comprobando la cuenta…", accTitle: "Cuenta de Discord", accIn: "Conectado: {n}", accNone: "Sin sesión: solo hace falta para el multijugador.", accOut: "Cerrar sesión",
+    err_login: "Inicia sesión con Discord para el multijugador.", err_login_refused: "Se ha cancelado el inicio de sesión. Vuelve a intentarlo.",
     err_login_banned: "Esta cuenta de Discord no puede usar Mirage.", err_login_timeout: "El inicio de sesión ha tardado demasiado. Vuelve a intentarlo.",
     err_login_browser: "El navegador no se ha abierto.",
     goTitle: "El juego se está iniciando", goText: "Mirage se va al área de notificación, junto al reloj, y vuelve cuando salgas del juego.",

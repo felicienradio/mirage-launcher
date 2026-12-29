@@ -1,4 +1,6 @@
 /* Mirage Launcher. Interface inspirée du launcher de Suspect (github.com/DKSus17/Suspect, GPL-3.0). */
+@font-face{font-family:Inter;src:url(fonts/Inter-Regular.ttf);font-weight:100 549}
+@font-face{font-family:Inter;src:url(fonts/Inter-SemiBold.ttf);font-weight:550 900}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:#05030a;user-select:none;-webkit-user-select:none}
 body{color:#faf8ff;font-family:Inter,"Segoe UI Variable Display","Segoe UI",sans-serif;letter-spacing:-.02em}
@@ -135,8 +137,6 @@ button.tab:hover{background:#e7ddff1a;color:#faf8ff}
 #intro .mbot{transition:none;animation:ibot 3s cubic-bezier(.2,.75,.2,1) both}
 #intro .mglow{transition:none;animation:iglow 3s ease-out both}
 #intro .msheen{animation:isheen 3s ease-in-out both}
-.word{position:absolute;left:0;right:0;top:570px;text-align:center;font-size:76px;font-weight:740;letter-spacing:-.045em;line-height:1}
-.word span{display:inline-block;animation:letter 3s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i)*60ms)}
 @keyframes float{from{transform:translateY(0)}50%{transform:translateY(-7px)}to{transform:translateY(0)}}
 @keyframes panelIn{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
 @keyframes msheen{0%,55%{transform:translateX(-120px)}100%{transform:translateX(760px)}}
@@ -147,8 +147,7 @@ button.tab:hover{background:#e7ddff1a;color:#faf8ff}
 @keyframes ibot{0%,4%{transform:translate(560px,-165px);opacity:0}12%{opacity:1}38%{transform:translate(-14px,4px)}48%,100%{transform:none;opacity:1}}
 @keyframes iglow{0%,36%{opacity:0}46%{opacity:1}100%{opacity:.55}}
 @keyframes isheen{0%,48%{transform:translateX(-120px)}78%,100%{transform:translateX(760px)}}
-@keyframes letter{0%,52%{opacity:0;transform:translateY(22px);filter:blur(10px)}72%,100%{opacity:1;transform:none;filter:blur(0)}}
-@media (prefers-reduced-motion:reduce){.mark,.panel,.after,.msheen,.imark,.word span,#intro .halo,#intro .mtop,#intro .mbot,#intro .mglow,#intro .msheen{animation:none}.mtop,.mbot,.mglow{transition:none}#intro{animation:introOut 200ms linear 900ms both}}
+@media (prefers-reduced-motion:reduce){.mark,.panel,.after,.msheen,.imark,#intro .halo,#intro .mtop,#intro .mbot,#intro .mglow,#intro .msheen{animation:none}.mtop,.mbot,.mglow{transition:none}#intro{animation:introOut 200ms linear 900ms both}}
 
 .mplist{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px;overflow-y:auto;padding:2px}
 .srv{display:grid;grid-template-columns:1fr auto;gap:4px 16px;text-align:left;padding:14px 16px;border-radius:14px;background:#0e0720a6;box-shadow:inset 0 0 0 1px #e0d4ff2e}
@@ -240,3 +239,39 @@ button.tab[hidden]{display:none}
 .cpu .seg{display:flex;width:auto}
 .cpu .seg button{flex:none;height:40px}
 .cpu .seg button{font-size:16px}
+
+/* Comme les maquettes : préréglages en haut de Graphismes, curseurs, touches en deux panneaux. */
+.ghead .title{flex:1}
+.ghead .seg,#keySeg{display:flex;flex:none;height:50px;padding:4px}
+.ghead .seg button,#keySeg button{flex:none;width:auto;height:42px;padding:0 15px;font-size:15px}
+.ghead #cpuAuto{height:50px}
+.cpu{margin:-4px 0 12px;gap:10px;font-size:14px}
+.cpu .k{font-size:14px}
+.cpu .note{font-size:14px;padding:0;border:0}
+.slide{display:flex;align-items:center;gap:16px;height:40px}
+.slide span{flex:none;width:56px;text-align:right;font-size:15.5px;font-weight:600;font-variant-numeric:tabular-nums}
+.slide input{flex:1;min-width:0;height:24px;margin:0;appearance:none;-webkit-appearance:none;background:none;cursor:pointer}
+.slide input::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,#8b5cff,#d9c8ff) 0/var(--p) 100% no-repeat,#e7ddff26}
+.slide input::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-6px;border-radius:50%;background:linear-gradient(175deg,#fff,#cdc3e6);box-shadow:0 0 0 1px #fff,0 2px 10px #0008,0 0 14px #8b5cff80}
+.slide input:focus-visible{outline:2px solid #c9a8ff;outline-offset:4px;border-radius:8px}
+.kcols{gap:20px;align-items:start}
+.kcol{min-width:0;display:flex;flex-direction:column;gap:14px}
+.kpan{padding:16px 16px 6px;border-radius:16px;background:#0e0720a6;box-shadow:inset 0 0 0 1px #e0d4ff2e}
+.kpan h2{margin:0 0 10px}
+.kpan .opt{min-height:51px;gap:10px}
+.kpan .keycap{width:150px;height:44px;border-radius:11px;font-size:15px;background:#e7ddff14;box-shadow:inset 0 0 0 1px #e6dcff40}
+.kpan .keycap.wait{background:#efe6ff;color:#1a1130}
+
+/* L'intro : le nom monte derrière une ligne d'horizon, son reflet tremble dessous, comme un mirage. */
+.iword{position:absolute;left:0;right:0;top:556px;height:200px}
+.iword b{display:block;text-align:center;font-size:84px;font-weight:740;line-height:100px;letter-spacing:-.05em;color:transparent;background:linear-gradient(180deg,#fff 30%,#d9c8ff 72%,#a88be0);-webkit-background-clip:text;background-clip:text}
+.iup{height:100px;overflow:hidden}
+.iup b{animation:rise 3s cubic-bezier(.16,.84,.24,1) both}
+.iline{position:absolute;left:50%;top:99px;width:620px;height:2px;margin-left:-310px;background:linear-gradient(90deg,transparent,#c9a8ff 22%,#fff 50%,#c9a8ff 78%,transparent);box-shadow:0 0 22px 2px #8b5cff90;animation:horizon 3s cubic-bezier(.2,.75,.2,1) both}
+.idown{height:74px;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,#000a,transparent 82%);mask-image:linear-gradient(180deg,#000a,transparent 82%);animation:shimmer 3s ease-out both}
+.idown b{animation:sink 3s cubic-bezier(.16,.84,.24,1) both}
+@keyframes horizon{0%,40%{transform:scaleX(0);opacity:0}48%{opacity:1}62%,86%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1.15);opacity:.35}}
+@keyframes rise{0%,50%{transform:translateY(100%)}76%,100%{transform:none}}
+@keyframes sink{0%,50%{transform:translateY(-100%) scaleY(-1)}76%,100%{transform:translateY(-14px) scaleY(-1)}}
+@keyframes shimmer{0%,52%{opacity:0;filter:blur(7px);transform:none}66%{opacity:.75;filter:blur(3px);transform:skewX(5deg)}76%{transform:skewX(-3.5deg)}86%{transform:skewX(2deg)}100%{opacity:.6;filter:blur(1.5px);transform:none}}
+@media (prefers-reduced-motion:reduce){.iup b,.idown,.idown b,.iline{animation:none}.idown b{transform:translateY(-14px) scaleY(-1)}}

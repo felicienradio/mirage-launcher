@@ -36,11 +36,11 @@ const TEXT = {
     noGame: 'Mirage lance ta copie du jeu. Il ne fournit pas le jeu.',
     goTitleMp: 'Connexion au serveur', pipesDone: '{a} pipelines sur {b}', pipesLeft: 'il en reste {n}', left: 'encore environ {t}', leftSoon: 'moins d’une minute', presetAzerty: 'Tout régler · AZERTY', presetQwerty: 'Tout régler · QWERTY', lmb: 'Clic gauche sans arme', lmbOff: 'Gâchette (d’origine)', lmbX: 'Coup de poing', lmbB: 'S’accroupir', lmbBoth: 'Coup de poing + gâchette',
     mpHint: 'Tu rejoindras le serveur de Mirage.', mpDown: 'Le serveur de Mirage ne répond pas pour l’instant. Réessaie dans un moment.',
-    cpuLabel: 'Fluidité en ville', cpuQuality: 'Qualité', cpuBalanced: 'Équilibré', cpuSmooth: 'Fluide', cpuNote: 'Moins de passants, de trafic et de distance d’affichage : c’est ce qui soulage le plus le processeur en ville.',
-c_engine: "Moteur (essais)", tuOn: "Activé", tu_rebar_pools: "Mémoire partagée avec la carte", tua_rebar_pools: "Le jeu écrit directement dans la mémoire de la carte graphique, comme sur console, au lieu de copier. Demande Resizable BAR.", tu_copies_ahead: "Copies préparées en avance", tua_copies_ahead: "Pour les PC sans Resizable BAR : les copies vers la carte sont préparées par paquets avant l’envoi.", tu_tight_copies: "Petites copies serrées", tua_tight_copies: "Range les petites copies par blocs de 4 Ko au lieu de 64 Ko : moins de mémoire de carte utilisée.", tu_texture_cache: "Cache de recherche des textures", tua_texture_cache: "Chaque fil garde ses dernières recherches de textures : moins d’attente entre les fils du processeur.", tu_copy_memo: "Mémo des copies", tua_copy_memo: "Évite de rechercher deux fois la même copie pendant une liste de dessin.", tu_avx2: "Lectures mémoire AVX2", tua_avx2: "Lit la mémoire du jeu avec les instructions AVX2 du processeur.", tu_record_side: "Fils de rendu prioritaires", tua_record_side: "Le fil de rendu du jeu et ses fils d’enregistrement passent au niveau de ses fils de travail.", tu_wait_spin: "Attente active (µs)", tua_wait_spin: "Le jeu patiente un court instant avant de s’endormir : réveil plus rapide, mais plus de processeur utilisé.", tuNote: "Essais du moteur, pas encore mesurés : allume-en un seul à la fois et regarde les ms sur l’overlay (F9). Si c’est pire ou instable, remets « Par défaut ».",
+    cpuLabel: 'Fluidité en ville', cpuQuality: 'Qualité', cpuBalanced: 'Équilibré', cpuSmooth: 'Fluide', cardLabel: "Carte graphique", cpuTiny: "Petite config", cpuAuto: "Automatique", cpuNote: 'Moins de passants, de trafic et de distance d’affichage : c’est ce qui soulage le plus le processeur en ville.',
+c_engine: "Moteur (essais)", tuOff: "Désactivé", tuOn: "Activé", tu_record_side: "Fils de rendu prioritaires", tua_record_side: "Le fil de rendu du jeu et ses fils d’enregistrement passent au niveau de ses fils de travail.", tuNote: "Essais du moteur, pas encore mesurés : allume-en un seul à la fois et regarde les ms sur l’overlay (F9). Si c’est pire ou instable, remets « Par défaut ».",
     language: 'Langue',
     cleanTitle: 'Nettoyage', cleanIdle: 'Cherche les anciens moteurs (VODKA, LARP, VIctory, Suspect…), leurs pipelines et leurs shaders pour libérer de la place. Mirage et son moteur ne sont jamais touchés.', cleanScan: 'Chercher', cleanBusy: 'Recherche en cours…', cleanNone: 'Rien à nettoyer : il n’y a que Mirage sur ce PC.', cleanFound: '{n} ancien(s) dossier(s) trouvé(s), {s} en tout. Coche ce que tu veux supprimer.', cleanSaves: 'Contient des sauvegardes : elles seront supprimées aussi.', cleanSum: '{s} à libérer', cleanGo: 'Supprimer', cleanSure: 'Confirmer : supprimer {s} pour de bon', cleanCancel: 'Annuler', cleanDoing: 'Suppression…', cleanDone: '{s} libérés.', cleanFail: 'Pas pu tout supprimer (un programme est peut-être ouvert) : ', err_busy: 'Ferme le jeu avant de nettoyer.',
-    gateTitle: 'Connecte-toi pour jouer', gateText: 'Mirage a besoin de ton compte Discord : il sert à tes statistiques, à tes journaux et au multijoueur.', gateGo: 'Se connecter avec Discord', gateNote: 'La connexion se fait dans ton navigateur. Mirage ne voit jamais ton mot de passe.', gateQuit: 'Quitter', gateWait: 'Termine la connexion dans ton navigateur…', gateCheck: 'Vérification du compte…', accTitle: 'Compte Discord', accIn: 'Connecté : {n}', accOut: 'Se déconnecter', err_login: 'Connecte-toi avec Discord pour jouer.', err_login_refused: 'La connexion a été annulée. Réessaie.', err_login_banned: 'Ce compte Discord ne peut pas utiliser Mirage.', err_login_timeout: 'La connexion a pris trop de temps. Réessaie.', err_login_browser: 'Le navigateur ne s’est pas ouvert.', err_login_down: 'Discord ne répond pas pour l’instant. Tu peux jouer cette fois ; Mirage te redemandera au prochain lancement.',
+    gateTitle: "Connecte-toi pour le multijoueur", gateText: "Le compte Discord sert seulement au multijoueur. En solo, tu joues sans.", gateGo: 'Se connecter avec Discord', gateNote: 'La connexion se fait dans ton navigateur. Mirage ne voit jamais ton mot de passe.', gateQuit: "Plus tard", gateWait: 'Termine la connexion dans ton navigateur…', gateCheck: 'Vérification du compte…', accTitle: 'Compte Discord', accIn: 'Connecté : {n}', accNone: "Pas connecté : utile seulement pour le multijoueur.", accOut: 'Se déconnecter', err_login: "Connecte-toi avec Discord pour jouer en multijoueur.", err_login_refused: 'La connexion a été annulée. Réessaie.', err_login_banned: 'Ce compte Discord ne peut pas utiliser Mirage.', err_login_timeout: 'La connexion a pris trop de temps. Réessaie.', err_login_browser: 'Le navigateur ne s’est pas ouvert.', err_login_down: 'Discord ne répond pas pour l’instant. Tu peux jouer cette fois ; Mirage te redemandera au prochain lancement.',
     goTitle: 'Le jeu se lance', goText: 'Mirage se range dans la zone de notification, près de l’horloge, et revient quand tu quittes le jeu.',
     gameFolder: 'Dossier du jeu', engineFolder: 'Dossier de Suspect Native', choose: 'Choisir', notSet: 'Aucun dossier choisi',
     disclaimer: 'Mirage ne contient, ne télécharge et ne partage aucun fichier du jeu. Il faut déjà avoir le jeu.',
@@ -85,11 +85,11 @@ c_engine: "Moteur (essais)", tuOn: "Activé", tu_rebar_pools: "Mémoire partagé
     noGame: 'Mirage launches your copy of the game. It does not provide the game.',
     goTitleMp: 'Joining the server', pipesDone: '{a} of {b} pipelines', pipesLeft: '{n} left', left: 'about {t} left', leftSoon: 'less than a minute', presetAzerty: 'Set everything · AZERTY', presetQwerty: 'Set everything · QWERTY', lmb: 'Left click when unarmed', lmbOff: 'Trigger (original)', lmbX: 'Punch', lmbB: 'Crouch', lmbBoth: 'Punch + trigger',
     mpHint: 'You will join the Mirage server.', mpDown: 'The Mirage server is not answering right now. Try again in a moment.',
-    cpuLabel: 'Smoothness in town', cpuQuality: 'Quality', cpuBalanced: 'Balanced', cpuSmooth: 'Smooth', cpuNote: 'Fewer pedestrians, less traffic and a shorter draw distance: what relieves the processor most in town.',
-c_engine: "Engine (trials)", tuOn: "On", tu_rebar_pools: "Memory shared with the card", tua_rebar_pools: "The game writes straight into the graphics card's memory, as on console, instead of copying. Needs Resizable BAR.", tu_copies_ahead: "Copies prepared ahead", tua_copies_ahead: "For PCs without Resizable BAR: copies to the card are prepared in batches before they are sent.", tu_tight_copies: "Tight small copies", tua_tight_copies: "Places small copies on 4 KB instead of 64 KB: less card memory used.", tu_texture_cache: "Texture lookup cache", tua_texture_cache: "Each thread keeps its latest texture lookups: less waiting between processor threads.", tu_copy_memo: "Copy memo", tua_copy_memo: "Avoids looking up the same copy twice within a draw list.", tu_avx2: "AVX2 memory reads", tua_avx2: "Reads the game's memory with the processor's AVX2 instructions.", tu_record_side: "Render threads first", tua_record_side: "The game's render thread and recording threads run at the level of its job threads.", tu_wait_spin: "Active wait (µs)", tua_wait_spin: "The game waits a short moment before sleeping: faster wake-up, but more processor used.", tuNote: "Engine trials, not measured yet: turn on one at a time and watch the ms on the overlay (F9). If it is worse or unstable, set it back to “Default”.",
+    cpuLabel: 'Smoothness in town', cpuQuality: 'Quality', cpuBalanced: 'Balanced', cpuSmooth: 'Smooth', cardLabel: "Graphics card", cpuTiny: "Small PC", cpuAuto: "Automatic", cpuNote: 'Fewer pedestrians, less traffic and a shorter draw distance: what relieves the processor most in town.',
+c_engine: "Engine (trials)", tuOff: "Off", tuOn: "On", tu_record_side: "Render threads first", tua_record_side: "The game's render thread and recording threads run at the level of its job threads.", tuNote: "Engine trials, not measured yet: turn on one at a time and watch the ms on the overlay (F9). If it is worse or unstable, set it back to “Default”.",
     language: 'Language',
     cleanTitle: 'Clean up', cleanIdle: 'Looks for old engines (VODKA, LARP, VIctory, Suspect…), their pipelines and shaders to free space. Mirage and its engine are never touched.', cleanScan: 'Search', cleanBusy: 'Searching…', cleanNone: 'Nothing to clean: only Mirage is on this PC.', cleanFound: '{n} old folder(s) found, {s} in total. Tick what you want to delete.', cleanSaves: 'Contains saves: they will be deleted too.', cleanSum: '{s} to free', cleanGo: 'Delete', cleanSure: 'Confirm: delete {s} for good', cleanCancel: 'Cancel', cleanDoing: 'Deleting…', cleanDone: '{s} freed.', cleanFail: 'Could not delete everything (a program may be open): ', err_busy: 'Close the game before cleaning.',
-    gateTitle: 'Sign in to play', gateText: 'Mirage needs your Discord account: it is used for your stats, your logs and multiplayer.', gateGo: 'Sign in with Discord', gateNote: 'You sign in in your browser. Mirage never sees your password.', gateQuit: 'Quit', gateWait: 'Finish signing in in your browser…', gateCheck: 'Checking the account…', accTitle: 'Discord account', accIn: 'Signed in: {n}', accOut: 'Sign out', err_login: 'Sign in with Discord to play.', err_login_refused: 'Sign-in was cancelled. Try again.', err_login_banned: 'This Discord account cannot use Mirage.', err_login_timeout: 'Sign-in took too long. Try again.', err_login_browser: 'The browser did not open.', err_login_down: 'Discord is not answering right now. You can play this time; Mirage will ask again next start.',
+    gateTitle: "Sign in for multiplayer", gateText: "The Discord account is only needed for multiplayer. You can play solo without it.", gateGo: 'Sign in with Discord', gateNote: 'You sign in in your browser. Mirage never sees your password.', gateQuit: "Not now", gateWait: 'Finish signing in in your browser…', gateCheck: 'Checking the account…', accTitle: 'Discord account', accIn: 'Signed in: {n}', accNone: "Not signed in: only needed for multiplayer.", accOut: 'Sign out', err_login: "Sign in with Discord to play multiplayer.", err_login_refused: 'Sign-in was cancelled. Try again.', err_login_banned: 'This Discord account cannot use Mirage.', err_login_timeout: 'Sign-in took too long. Try again.', err_login_browser: 'The browser did not open.', err_login_down: 'Discord is not answering right now. You can play this time; Mirage will ask again next start.',
     goTitle: 'The game is starting', goText: 'Mirage goes to the notification area, next to the clock, and comes back when you quit the game.',
     gameFolder: 'Game folder', engineFolder: 'Suspect Native folder', choose: 'Choose', notSet: 'No folder chosen',
     disclaimer: 'Mirage does not contain, download or share any game file. You must already have the game.',
@@ -166,6 +166,9 @@ document.querySelectorAll('button.tab').forEach((el) => el.classList.toggle('on'
   $('party').textContent = active ? active.name : '';
   $('game').textContent = st.game_ok ? t('gameOk') : t('gameBad');
   $('game').className = st.game_ok ? '' : 'bad';
+  $('gameRow').hidden = st.game_ok;
+  $('cardRow').hidden = !(pcInfo && pcInfo.card);
+  $('cardName').textContent = pcInfo ? pcInfo.card.replace(/^(NVIDIA|AMD|Intel(\(R\))?) /, '') : '';
   $('playLabel').textContent = busy || st.running ? t('launching') : ready ? t('play') : t('setup');
   $('play').disabled = busy || st.running || loading;
   $('gamePath').textContent = st.game_dir || t('notSet');
@@ -251,6 +254,19 @@ function optRow(id, label, about, small, choices, value, change) {
   return row;
 }
 
+// Des pourcentages : un curseur à nous, une position par valeur que le moteur connaît. Sans choix du joueur, il montre 100 %.
+function slider(id, choices, value, change) {
+  const box = document.createElement('div'); box.className = 'slide';
+  const at = (v) => { const i = choices.findIndex((c) => c[0] === v); return i >= 0 ? i : Math.max(0, choices.findIndex((c) => parseInt(c[1], 10) === 100)); };
+  const input = document.createElement('input'), out = document.createElement('span');
+  input.type = 'range'; input.id = id; input.min = 0; input.max = choices.length - 1; input.step = 1; input.value = at(value);
+  const show = () => { out.textContent = parseInt(choices[input.value][1], 10) + ' %'; input.style.setProperty('--p', input.value * 100 / (choices.length - 1) + '%'); input.setAttribute('aria-valuetext', out.textContent); };
+  input.addEventListener('input', show);
+  input.addEventListener('change', async () => { const v = choices[input.value][0]; if (v !== value && await change(v)) value = v; else input.value = at(value); show(); renderCpu(); });
+  show(); box.append(input, out);
+  return box;
+}
+
 function heading(text) { const h = document.createElement('h2'); h.textContent = text; return h; }
 
 // L'écran Graphismes, comme la maquette : les catégories à gauche, une carte par réglage à droite, une recherche.
@@ -260,6 +276,8 @@ function optCard(id, name, about, hint, choices, value, change) {
   const nm = document.createElement('span'); nm.className = 'onm'; nm.textContent = name;
   const hn = document.createElement('span'); hn.className = 'ohn'; hn.textContent = hint;
   top.append(nm, hn); card.append(top);
+  const parts = choices.filter((c) => c[0] !== 'default');
+  if (parts.length > 4 && parts.every((c) => /^\d+ ?%$/.test(c[1]))) { const s = slider(id, parts, value, change); s.firstChild.setAttribute('aria-label', name); card.append(s); return card; }
   const short = choices.length <= 4 && choices.every((c) => String(c[1]).length <= 14);
   if (!short) { card.append(picker(id, choices, value, change)); return card; }
   const seg = document.createElement('div'); seg.className = 'oseg'; seg.id = id; seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', name);
@@ -276,17 +294,32 @@ function optCard(id, name, about, hint, choices, value, change) {
 }
 
 // Fluidité en ville : trois réglages du moteur d'un coup (passants, trafic, distance d'affichage).
-const CPU = { quality: ['default', 'default', 'default'], balanced: ['75%', '75%', '90%'], smooth: ['50%', '50%', '80%'] };
+const CPU = { quality: ['default', 'default', 'default'], balanced: ['75%', '75%', '90%'], smooth: ['50%', '50%', '80%'], tiny: ['25%', '25%', '30%'] };
 const CPU_KEYS = ['crowd_density', 'traffic_density', 'draw_distance'];
 function renderCpu() {
   const now = CPU_KEYS.map((k) => optValues[k] || 'default');
   document.querySelectorAll('#cpuSeg button').forEach((b) => { const on = CPU[b.dataset.cpu].every((v, i) => v === now[i] || (v === 'default' && now[i] === '100%')); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
 }
-document.querySelectorAll('#cpuSeg button').forEach((b) => b.addEventListener('click', async () => {
+async function pickCpu(name) {
   $('optError').textContent = '';
-  for (let i = 0; i < 3; i++) { try { await invoke('options_set', { key: CPU_KEYS[i], value: CPU[b.dataset.cpu][i] }); optValues[CPU_KEYS[i]] = CPU[b.dataset.cpu][i]; } catch (error) { $('optError').textContent = explain(error); break; } }
+  for (let i = 0; i < 3; i++) { try { await invoke('options_set', { key: CPU_KEYS[i], value: CPU[name][i] }); optValues[CPU_KEYS[i]] = CPU[name][i]; } catch (error) { $('optError').textContent = explain(error); render(); return false; } }
   render();
-}));
+  return true;
+}
+document.querySelectorAll('#cpuSeg button').forEach((b) => b.addEventListener('click', () => { $('cpuNote').textContent = t('cpuNote'); pickCpu(b.dataset.cpu); }));
+// Automatique : l'image d'abord. « Petite config » abîme trop le lointain pour être prise seule au-dessus de 4 fils (mesures : moteur/PLAN-OPTIMISATION.md).
+const cpuFor = (threads) => (threads <= 4 ? 'tiny' : threads <= 12 ? 'smooth' : threads <= 16 ? 'balanced' : 'quality');
+// Les textures descendent quand la carte a peu de mémoire ; à partir de 8 Go, le moteur garde les siennes.
+const textureFor = (gb) => (gb > 0 && gb <= 4 ? '2 levels down' : gb > 0 && gb <= 6 ? '1 level down' : 'default');
+$('cpuAuto').addEventListener('click', async () => {
+  try {
+    const pc = await invoke('hardware'), name = cpuFor(pc.threads), texture = textureFor(pc.card_gb), unit = lang === 'fr' ? ' Go' : ' GB';
+    if (!(await pickCpu(name))) return;
+    await invoke('options_set', { key: 'texture_detail', value: texture }); optValues.texture_detail = texture; render();
+    const seen = ['CPU ×' + pc.threads, pc.ram_gb ? 'RAM ' + pc.ram_gb + unit : '', pc.card ? pc.card + ' ' + pc.card_gb + unit : ''].filter(Boolean).join(' · ');
+    $('cpuNote').textContent = seen + ' → ' + t('cpu' + name[0].toUpperCase() + name.slice(1));
+  } catch (error) { $('optError').textContent = explain(error); }
+});
 
 function renderOptions() {
   renderCpu();
@@ -296,7 +329,7 @@ function renderOptions() {
   box.dataset.stamp = stamp;
   const fail = (error) => { $('optError').textContent = explain(error); return false; };
   const keep = () => { box.dataset.stamp = lang + optCat + optFind + JSON.stringify(optValues) + JSON.stringify(launchChoices) + JSON.stringify(overlay) + JSON.stringify(tune); };
-  const TU = { rebar_pools: ['1'], copies_ahead: ['64', '128', '256'], tight_copies: ['1'], texture_cache: ['1'], copy_memo: ['1'], avx2: ['1'], record_side: ['1'], wait_spin: ['50', '100', '200'] };
+  const TU = { record_side: ['1'] };
   const OV = { show: ['off', 'small', 'medium'], size: ['50', '60', '75', '90', '100', '125', '150'], corner: ['top-left', 'top-right', 'bottom-left', 'bottom-right'], color: ['violet', 'midnight', 'plum', 'black', 'graphite', 'navy', 'petrol', 'forest', 'wine', 'brown'], opacity: ['0', '25', '50', '75', '100'] };
   // Chaque réglage : sa catégorie, son nom, et de quoi faire sa carte.
   const all = [{ cat: 'launch', name: t('console'), make: () => optCard('o_console', t('console'), '', t('optStart'), [['', t('optDefault')], ['series-x', t('consoleX')], ['series-s', t('consoleS')]], launchChoices.console, async (v) => {
@@ -317,7 +350,7 @@ function renderOptions() {
   }
   for (const o of OPTIONS) {
     const name = named('options', o);
-    all.push({ cat: o.group, name, key: o.key, make: () => optCard('o_' + o.key, name, o.about, o.when === 'Now' ? '' : o.when === 'Start' ? t('optStart') : t('optReset'), [['default', t('optDefault')], ...o.choices.map((c) => [c, c])], optValues[o.key] ?? 'default', async (v) => {
+    all.push({ cat: o.group, name, key: o.key, make: () => optCard('o_' + o.key, name, o.about, o.when === 'Now' ? '' : o.when === 'Start' ? t('optStart') : t('optReset'), [['default', t('optDefault')], ...o.choices.map((c) => [c, c === 'off' ? t('tuOff') : c === 'on' ? t('tuOn') : c])], optValues[o.key] ?? 'default', async (v) => {
       $('optError').textContent = '';
       try { await invoke('options_set', { key: o.key, value: v }); optValues[o.key] = v; keep(); return true; } catch (error) { return fail(error); }
     }) });
@@ -368,13 +401,15 @@ async function keysWrite(changes) {
   waiting = null; renderKeys(true);
 }
 
-function preset(azerty) {
+function presetKeys(azerty) {
   const swap = { W: 'Z', Z: 'W', A: 'Q', Q: 'A' };
   // Le clic gauche sans arme donne un coup de poing, comme dans les jeux PC ; d'origine il appuie la gâchette, ce qui met à couvert.
   const changes = { lmb_melee: 'x' };
   for (const c of CONTROLS) changes[c.key] = (c.best || c.def || 'none').split(',').map((k) => k.trim()).map((k) => (azerty && swap[k.toUpperCase()]) || k).join(', ');
-  keysWrite(changes);
+  return changes;
 }
+const preset = (azerty) => keysWrite(presetKeys(azerty));
+const isPreset = (azerty) => { const want = presetKeys(azerty); return CONTROLS.every((c) => (keyOf(c) || 'none') === want[c.key]); };
 
 function renderKeys(force) {
   const box = $('keys'), stamp = lang + launchChoices.input;
@@ -402,7 +437,16 @@ function renderKeys(force) {
       row.append(name, cap, clear); nodes.push(row);
     }
   }
-  const top = box.scrollTop; box.replaceChildren(...nodes); box.scrollTop = top;
+  // Deux colonnes de panneaux, comme la maquette : à pied à gauche, en véhicule à droite.
+  const cols = [0, 1].map(() => { const c = document.createElement('div'); c.className = 'kcol'; return c; });
+  let panel = null, n = -1;
+  for (const node of nodes) {
+    if (node.tagName === 'H2') { n++; panel = document.createElement('div'); panel.className = 'kpan'; cols[[1, 0, 0, 1, 1, 0][n]].append(panel); }
+    if (node.childElementCount || node.textContent) panel.append(node);
+  }
+  cols[1].append(cols[1].firstChild);
+  for (const [id, az] of [['presetAzerty', true], ['presetQwerty', false]]) { const on = isPreset(az); $(id).classList.toggle('on', on); $(id).setAttribute('aria-pressed', on); }
+  const top = box.scrollTop; box.replaceChildren(...cols); box.scrollTop = top;
 }
 
 function captured(name) {
@@ -556,9 +600,13 @@ $('cleanGo').addEventListener('click', async () => {
 });
 
 let account = { signed: false, name: '', avatar: '' };
+// Le compte n'est demandé que pour le multijoueur, ou depuis Réglages ; `gateNext` : la suite, une fois connecté.
+let gateNext = null;
+function openGate(next) { gateNext = next || null; $('gateState').textContent = ''; $('gate').hidden = false; $('gateGo').focus(); }
 function renderAccount() {
-  $('gate').hidden = account.signed || account.pass === true;
-  $('accText').textContent = account.signed ? t('accIn').replace('{n}', account.name || 'Discord') : '';
+  if (account.signed || account.pass) { const next = gateNext; gateNext = null; $('gate').hidden = true; if (next) next(); }
+  $('accText').textContent = account.signed ? t('accIn').replace('{n}', account.name || 'Discord') : t('accNone');
+  $('accOut').textContent = t(account.signed ? 'accOut' : 'gateGo');
 }
 async function loadAccount() {
   $('gateState').textContent = t('gateCheck');
@@ -571,11 +619,13 @@ $('gateGo').addEventListener('click', async () => {
   try { account = await invoke('account_login'); $('gateState').textContent = ''; } catch (error) { $('gateState').textContent = explain(error); if (String(error).startsWith('login_down')) { $('setError').textContent = explain(error); account = { signed: false, pass: true, name: '', avatar: '' }; } }
   $('gateGo').disabled = false; renderAccount();
 });
-$('gateQuit').addEventListener('click', () => invoke('window_action', { action: 'close' }).catch(() => window.close()));
-$('accOut').addEventListener('click', async () => { try { await invoke('account_logout'); } catch (error) { /* rien */ } account = { signed: false, name: '', avatar: '' }; renderAccount(); });
+$('gateQuit').addEventListener('click', () => { gateNext = null; $('gate').hidden = true; });
+$('accOut').addEventListener('click', async () => { if (!account.signed) { openGate(); return; } try { await invoke('account_logout'); } catch (error) { /* rien */ } account = { signed: false, name: '', avatar: '' }; renderAccount(); });
 
+let pcInfo = null;
 async function refresh() {
   st = await invoke('status');
+  if (!pcInfo) { try { pcInfo = await invoke('hardware'); } catch { pcInfo = null; } }
   await loadSaves();
   try { optValues = await invoke('options_get'); launchChoices = await invoke('launch_get'); overlay = await invoke('overlay_get'); tune = await invoke('tune_get') || {}; keyValues = await invoke('keys_get'); } catch { optValues = {}; }
   if (LANGS.some(([code]) => code === st.lang)) lang = st.lang;
@@ -592,6 +642,7 @@ let mode = 'solo', mpTarget = null;
 $('modeSolo').addEventListener('click', () => { mode = 'solo'; render(); });
 $('modeMulti').addEventListener('click', () => { mode = 'multi'; render(); });
 async function askMp() {
+  if (!account.signed && !account.pass) { openGate(askMp); return; }
   let me = {}, list = [];
   $('play').disabled = true;
   try { me = await invoke('mp_get'); } catch (error) { /* pas de nom gardé */ }

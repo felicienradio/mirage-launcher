@@ -8,6 +8,7 @@
 
 mod adopt;
 mod engine;
+mod hardware;
 mod journal;
 mod account;
 mod clean;
@@ -209,6 +210,7 @@ fn clean_delete(ids: Vec<String>) -> Result<Cleaned, String> {
 /// La connexion Discord est en panne du côté du panel : le joueur peut jouer sans compte jusqu'à la fermeture de Mirage.
 static LOGIN_DOWN: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
 
+/// Le multijoueur demande un compte ; le solo non.
 fn may_play() -> bool {
     !load_config().account_token.is_empty() || LOGIN_DOWN.load(Ordering::SeqCst)
 }
@@ -385,16 +387,7 @@ fn overlay_of(cfg: &Config) -> std::collections::BTreeMap<String, String> {
 }
 
 /// Les essais de vitesse du moteur : le nom du choix, la variable du moteur, ses valeurs. Rien de choisi : la variable n'est pas posée.
-const TUNE: [(&str, &str, &[&str]); 8] = [
-    ("rebar_pools", "SUSPECT_NATIVE_REBAR_POOLS", &["1"]),
-    ("copies_ahead", "SUSPECT_NATIVE_COPIES_AHEAD", &["64", "128", "256"]),
-    ("tight_copies", "SUSPECT_NATIVE_TIGHT_COPIES", &["1"]),
-    ("texture_cache", "SUSPECT_NATIVE_TEXTURE_AT_CACHE", &["1"]),
-    ("copy_memo", "SUSPECT_NATIVE_COPY_MEMO", &["1"]),
-    ("avx2", "SUSPECT_NATIVE_SAFECOPY_AVX2", &["1"]),
-    ("record_side", "SUSPECT_NATIVE_RECORD_SIDE", &["1"]),
-    ("wait_spin", "SUSPECT_NATIVE_WAIT_SPIN_US", &["50", "100", "200"]),
-];
+const TUNE: [(&str, &str, &[&str]); 1] = [("record_side", "SUSPECT_NATIVE_RECORD_SIDE", &["1"])];
 
 fn tune_env(cmd: &mut Command, cfg: &Config) {
     for (key, variable, values) in TUNE {
@@ -403,6 +396,12 @@ fn tune_env(cmd: &mut Command, cfg: &Config) {
             journal::log("info", &format!("essai moteur: {variable}={v}"));
         }
     }
+}
+
+/// Le PC du joueur, pour le choix automatique des réglages.
+#[tauri::command]
+fn hardware() -> hardware::Hardware {
+    hardware::read()
 }
 
 #[tauri::command]
@@ -760,9 +759,6 @@ struct Ended {
 /// Lance le jeu du joueur avec Suspect Native, range Mirage dans la zone de notification et le rouvre à la fin.
 #[tauri::command(async)]
 fn play(app: AppHandle) -> Result<(), String> {
-    if !may_play() {
-        return Err("login".into());
-    }
     use std::os::windows::process::CommandExt;
     let cfg = load_config();
     if !game_ok(&cfg) {
@@ -1306,7 +1302,7 @@ fn main() {
             .build(app)?;
             Ok(())
         })
-        .invoke_handler(tauri::generate_handler![clean_scan, clean_delete, account_get, account_login, account_logout, self_update, play_now, mp_get, mp_servers, mp_join, status, set_lang, pick_folder, window_action, play, engine_update, saves_list, saves_change, set_send_logs, home_images, options_get, options_set, launch_get, launch_set, keys_get, keys_set, overlay_get, overlay_set, tune_get, tune_set, set_engine])
+        .invoke_handler(tauri::generate_handler![clean_scan, clean_delete, account_get, account_login, account_logout, self_update, play_now, mp_get, mp_servers, mp_join, status, set_lang, pick_folder, window_action, play, engine_update, saves_list, saves_change, set_send_logs, home_images, options_get, options_set, launch_get, launch_set, keys_get, keys_set, overlay_get, overlay_set, tune_get, tune_set, hardware, set_engine])
         .run(tauri::generate_context!())
         .expect("Mirage n'a pas pu démarrer");
 }

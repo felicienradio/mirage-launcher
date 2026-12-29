@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 LOCALES['de'] = {
-  text: { c_engine: "Engine (Tests)", tuOn: "An", cpuLabel: "Flüssigkeit in der Stadt", cpuQuality: "Qualität", cpuBalanced: "Ausgewogen", cpuSmooth: "Flüssig", cpuNote: "Weniger Passanten, Verkehr und Sichtweite: Das entlastet den Prozessor in der Stadt am meisten.", mpHint: "Du trittst dem Mirage-Server bei.", mpDown: "Der Mirage-Server antwortet gerade nicht. Versuch es gleich noch einmal.", err_login_down: "Discord antwortet gerade nicht. Du kannst dieses Mal spielen; Mirage fragt beim nächsten Start erneut.",
+  text: { c_engine: "Engine (Tests)", tuOff: "Aus", tuOn: "An", cpuLabel: "Flüssigkeit in der Stadt", cpuQuality: "Qualität", cpuBalanced: "Ausgewogen", cpuSmooth: "Flüssig", cardLabel: "Grafikkarte", cpuTiny: "Kleiner PC", cpuAuto: "Automatisch", cpuNote: "Weniger Passanten, Verkehr und Sichtweite: Das entlastet den Prozessor in der Stadt am meisten.", mpHint: "Du trittst dem Mirage-Server bei.", mpDown: "Der Mirage-Server antwortet gerade nicht. Versuch es gleich noch einmal.", err_login_down: "Discord antwortet gerade nicht. Du kannst dieses Mal spielen; Mirage fragt beim nächsten Start erneut.",
     navPlay: "Spielen", navSaves: "Spielstände", navGraphics: "Grafik", navKeys: "Steuerung", navMulti: "Mehrspieler", navSettings: "Einstellungen",
     soon: "Bald verfügbar", noServer: "Noch kein Server verbunden", minimize: "Minimieren", close: "Schließen", solo: "Solo", multi: "Mehrspieler",
     mpOff: "Mehrspieler nicht verfügbar: Noch kein Server verbunden.",
@@ -53,10 +53,10 @@ LOCALES['de'] = {
     cleanSaves: "Enthält Spielstände: Sie werden mitgelöscht.", cleanSum: "{s} werden frei", cleanGo: "Löschen",
     cleanSure: "Bestätigen: {s} endgültig löschen", cleanCancel: "Abbrechen", cleanDoing: "Wird gelöscht…", cleanDone: "{s} freigegeben.",
     cleanFail: "Nicht alles gelöscht (vielleicht ist ein Programm offen): ", err_busy: "Schließ das Spiel, bevor du aufräumst.",
-    gateTitle: "Zum Spielen anmelden", gateText: "Mirage braucht dein Discord-Konto: für deine Statistiken, deine Protokolle und den Mehrspieler.",
-    gateGo: "Mit Discord anmelden", gateNote: "Du meldest dich im Browser an. Mirage sieht dein Passwort nie.", gateQuit: "Beenden",
-    gateWait: "Schließ die Anmeldung im Browser ab…", gateCheck: "Konto wird geprüft…", accTitle: "Discord-Konto", accIn: "Angemeldet: {n}", accOut: "Abmelden",
-    err_login: "Melde dich mit Discord an, um zu spielen.", err_login_refused: "Anmeldung abgebrochen. Versuch es erneut.",
+    gateTitle: "Für den Mehrspieler anmelden", gateText: "Das Discord-Konto braucht nur der Mehrspieler. Allein spielst du auch ohne.",
+    gateGo: "Mit Discord anmelden", gateNote: "Du meldest dich im Browser an. Mirage sieht dein Passwort nie.", gateQuit: "Jetzt nicht",
+    gateWait: "Schließ die Anmeldung im Browser ab…", gateCheck: "Konto wird geprüft…", accTitle: "Discord-Konto", accIn: "Angemeldet: {n}", accNone: "Nicht angemeldet: nur für den Mehrspieler nötig.", accOut: "Abmelden",
+    err_login: "Melde dich für den Mehrspieler mit Discord an.", err_login_refused: "Anmeldung abgebrochen. Versuch es erneut.",
     err_login_banned: "Dieses Discord-Konto darf Mirage nicht nutzen.", err_login_timeout: "Die Anmeldung hat zu lange gedauert. Versuch es erneut.",
     err_login_browser: "Der Browser hat sich nicht geöffnet.",
     goTitle: "Das Spiel startet", goText: "Mirage wandert in den Infobereich neben der Uhr und kommt zurück, wenn du das Spiel beendest.",

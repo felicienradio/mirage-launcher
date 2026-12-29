@@ -63,4 +63,4 @@ Le script compile le launcher puis son installateur (`dist/Mirage-Launcher-Setup
 
 ## Crédits et licence
 
-Mirage s'appuie sur [Suspect](https://github.com/DKSus17/Suspect) (GPL-3.0) et sur [VI:MP](https://github.com/VI-MP/VI-MP) (GPL-3.0). Le code de Mirage est publié sous licence GPL-3.0-or-later : voir [LICENSE](LICENSE).
+Mirage s'appuie sur [Suspect](https://github.com/DKSus17/Suspect) (GPL-3.0) et sur [VI:MP](https://github.com/VI-MP/VI-MP) (GPL-3.0). Le code de Mirage est publié sous licence GPL-3.0-or-later : voir [LICENSE](LICENSE). La police de l’interface est [Inter](https://github.com/rsms/inter) (SIL Open Font License 1.1, [texte](ui/fonts/Inter-LICENSE.txt)).
