@@ -57,8 +57,9 @@
 <div class="foot" data-t="noGame"></div>
 </section>
 <section class="glass after" id="after" hidden>
-<h2 class="title" data-t="goTitle"></h2>
+<h2 class="title" id="goTitle"></h2>
 <p id="goStep"></p>
+<p id="goMore"></p>
 <button class="ghost now" id="goNow" data-t="playNow" hidden></button>
 <div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="goBar"><div id="goFill"></div></div>
 <p data-t="goText"></p>
@@ -102,7 +103,7 @@
 
 <main id="view-keys" hidden>
 <section class="glass panel wide">
-<div class="head"><h1 class="title" data-t="navKeys"></h1><button class="ghost" id="presetAzerty">AZERTY</button><button class="ghost" id="presetQwerty">QWERTY</button><span class="beta" data-t="beta"></span></div>
+<div class="head"><h1 class="title" data-t="navKeys"></h1><button class="ghost" id="presetAzerty" data-t="presetAzerty"></button><button class="ghost" id="presetQwerty" data-t="presetQwerty"></button><span class="beta" data-t="beta"></span></div>
 <div class="opts" id="keys"></div>
 <p class="error" id="keyError" role="alert"></p>
 <p class="note" data-t="keyNote"></p>
@@ -123,8 +124,6 @@
 <input class="field" id="mpPass" type="password" maxlength="64" autocomplete="off">
 <div class="grow"></div>
 <p class="error" id="mpError" role="alert"></p>
-<p class="mpstep" id="mpStep" role="status"></p>
-<button class="ghost now" id="mpNow" data-t="playNow" hidden></button>
 <button class="silver use" id="mpJoin" data-t="mpJoin"></button>
 </aside>
 </div>

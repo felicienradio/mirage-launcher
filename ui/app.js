@@ -34,6 +34,7 @@ const TEXT = {
     err_no_party: 'Cette partie n’est plus là.', err_engine: 'Suspect Native n’a pas pu être téléchargé. Vérifie ta connexion, puis réessaie.', gameOk: 'Dossier trouvé', gameBad: 'Dossier à choisir',
     never: 'Aucune', minutes: ' min', play: 'Jouer', setup: 'Ouvrir les réglages', launching: 'Lancement',
     noGame: 'Mirage lance ta copie du jeu. Il ne fournit pas le jeu.',
+    goTitleMp: 'Connexion au serveur', pipesDone: '{a} pipelines sur {b}', pipesLeft: 'il en reste {n}', left: 'encore environ {t}', leftSoon: 'moins d’une minute', presetAzerty: 'Tout régler · AZERTY', presetQwerty: 'Tout régler · QWERTY', lmb: 'Clic gauche sans arme', lmbOff: 'Gâchette (d’origine)', lmbX: 'Coup de poing', lmbB: 'S’accroupir', lmbBoth: 'Coup de poing + gâchette',
     goTitle: 'Le jeu se lance', goText: 'Mirage se range dans la zone de notification, près de l’horloge, et revient quand tu quittes le jeu.',
     gameFolder: 'Dossier du jeu', engineFolder: 'Dossier de Suspect Native', choose: 'Choisir', notSet: 'Aucun dossier choisi',
     disclaimer: 'Mirage ne contient, ne télécharge et ne partage aucun fichier du jeu. Il faut déjà avoir le jeu.',
@@ -76,6 +77,7 @@ const TEXT = {
     err_no_party: 'That game is no longer there.', err_engine: 'Suspect Native could not be downloaded. Check your connection, then try again.', gameOk: 'Folder found', gameBad: 'Folder to choose',
     never: 'None', minutes: ' min', play: 'Play', setup: 'Open settings', launching: 'Starting',
     noGame: 'Mirage launches your copy of the game. It does not provide the game.',
+    goTitleMp: 'Joining the server', pipesDone: '{a} of {b} pipelines', pipesLeft: '{n} left', left: 'about {t} left', leftSoon: 'less than a minute', presetAzerty: 'Set everything · AZERTY', presetQwerty: 'Set everything · QWERTY', lmb: 'Left click when unarmed', lmbOff: 'Trigger (original)', lmbX: 'Punch', lmbB: 'Crouch', lmbBoth: 'Punch + trigger',
     goTitle: 'The game is starting', goText: 'Mirage goes to the notification area, next to the clock, and comes back when you quit the game.',
     gameFolder: 'Game folder', engineFolder: 'Suspect Native folder', choose: 'Choose', notSet: 'No folder chosen',
     disclaimer: 'Mirage does not contain, download or share any game file. You must already have the game.',
@@ -161,9 +163,29 @@ document.querySelectorAll('button.tab').forEach((el) => el.classList.toggle('on'
   $('enginePath').className = st.engine_ok ? 'v' : 'v bad';
 }
 
+// Depuis quand l'étape affichée avance, pour dire le temps qui reste.
+let pace = null;
+function remaining(step) {
+  const now = Date.now(), id = step.stage + step.part + '/' + step.total;
+  if (!pace || pace.id !== id || step.done < pace.done) pace = { id, at: now, done: step.done };
+  const made = step.done - pace.done, spent = (now - pace.at) / 1000;
+  if (made < 20 || spent < 8) return '';
+  const secs = (step.total - step.done) * spent / made;
+  if (secs < 60) return t('leftSoon');
+  const mins = Math.round(secs / 60);
+  return t('left').replace('{t}', mins >= 60 ? Math.floor(mins / 60) + ' h ' + String(mins % 60).padStart(2, '0') : mins + ' min');
+}
 function renderLaunch() {
   const step = launch && launch.stage !== 'playing' ? launch : null;
-  $('goStep').textContent = !step ? t('stepWait') : (step.stage === 'pipelines' ? t('stepPipelines') : t('stepPrograms')) + (step.parts > 1 ? ' · ' + step.part + t('stepOf') + step.parts : '') + ' · ' + Math.floor(step.percent) + ' %';
+  const count = (n) => Number(n).toLocaleString(lang === 'en' ? 'en-US' : 'fr-FR');
+  $('goTitle').textContent = t(mpGoing ? 'goTitleMp' : 'goTitle');
+  $('goStep').textContent = !step ? t(mpGoing ? 'mpStarting' : 'stepWait') : (step.stage === 'vimp' ? t('mpGet') : step.stage === 'pipelines' ? t('stepPipelines') : t('stepPrograms')) + (step.parts > 1 ? ' · ' + step.part + t('stepOf') + step.parts : '') + ' · ' + Math.floor(step.percent) + ' %';
+  const more = [];
+  if (step && step.stage === 'pipelines' && step.total > 0) {
+    more.push(t('pipesDone').replace('{a}', count(step.done)).replace('{b}', count(step.total)), t('pipesLeft').replace('{n}', count(step.total - step.done)));
+    const left = remaining(step); if (left) more.push(left);
+  }
+  $('goMore').textContent = more.join(' · ');
   $('goNow').hidden = !(step && step.stage === 'pipelines');
   $('goFill').style.width = (step ? step.percent : 0) + '%';
   $('goBar').setAttribute('aria-valuenow', step ? Math.floor(step.percent) : 0);
@@ -298,7 +320,7 @@ async function keysWrite(changes) {
   // Tout le tableau est écrit : le fichier dit alors toutes les touches, pas seulement celle changée.
   const all = { enabled: '1', profile: 'custom' };
   for (const c of CONTROLS) all[c.key] = keyOf(c) || 'none';
-  for (const k of ['sensitivity', 'invert_y']) if (keyValues[k]) all[k] = keyValues[k];
+  for (const k of ['sensitivity', 'invert_y', 'lmb_melee']) if (keyValues[k]) all[k] = keyValues[k];
   Object.assign(all, changes);
   try { await invoke('keys_set', { values: all }); keyValues = all; } catch (error) { $('keyError').textContent = explain(error); }
   waiting = null; renderKeys(true);
@@ -306,8 +328,9 @@ async function keysWrite(changes) {
 
 function preset(azerty) {
   const swap = { W: 'Z', Z: 'W', A: 'Q', Q: 'A' };
-  const changes = {};
-  for (const c of CONTROLS) changes[c.key] = (c.def || 'none').split(',').map((k) => k.trim()).map((k) => (azerty && swap[k.toUpperCase()]) || k).join(', ');
+  // Le clic gauche sans arme donne un coup de poing, comme dans les jeux PC ; d'origine il appuie la gâchette, ce qui met à couvert.
+  const changes = { lmb_melee: 'x' };
+  for (const c of CONTROLS) changes[c.key] = (c.best || c.def || 'none').split(',').map((k) => k.trim()).map((k) => (azerty && swap[k.toUpperCase()]) || k).join(', ');
   keysWrite(changes);
 }
 
@@ -321,6 +344,7 @@ function renderKeys(force) {
   }));
   nodes.push(optRow('k_sens', t('sens'), '', '', ['0.25', '0.5', '0.75', '1.0', '1.25', '1.5', '2.0', '3.0'].map((v) => [v, v]), keyValues.sensitivity ?? '1.0', async (v) => { await keysWrite({ sensitivity: v }); return false; }));
   nodes.push(optRow('k_inv', t('invertY'), '', '', [['0', t('no')], ['1', t('yes')]], keyValues.invert_y === '1' ? '1' : '0', async (v) => { await keysWrite({ invert_y: v }); return false; }));
+  nodes.push(optRow('k_lmb', t('lmb'), '', '', [['0', t('lmbOff')], ['x', t('lmbX')], ['b', t('lmbB')], ['1', t('lmbBoth')]], keyValues.lmb_melee || '0', async (v) => { await keysWrite({ lmb_melee: v }); return false; }));
   nodes.push(document.createElement('div'));
   for (const group of ['move', 'foot', 'car', 'air', 'other']) {
     nodes.push(heading(t('k_' + group)));
@@ -417,10 +441,6 @@ function renderMp() {
       return row;
     }));
   }
-  const making = busy && mpGoing && launch && (launch.stage === 'pipelines' || launch.stage === 'programs');
-  const step = launch && launch.stage === 'vimp' ? t('mpGet') + (launch.percent ? ' ' + Math.floor(launch.percent) + ' %' : '') : making ? t(launch.stage === 'pipelines' ? 'stepPipelines' : 'stepPrograms') + ' · ' + Math.floor(launch.percent) + ' %' : (busy && mpGoing ? t(launch && launch.stage === 'playing' ? 'mpPlaying' : 'mpStarting') : '');
-  $('mpNow').hidden = !(making && launch.stage === 'pipelines');
-  $('mpStep').textContent = step;
   $('mpJoin').disabled = busy || (st && st.running);
 }
 
@@ -435,14 +455,14 @@ async function loadMp() {
 
 $('optFind').addEventListener('input', () => { optFind = $('optFind').value; $('opts').scrollTop = 0; renderOptions(); });
 $('mpAddress').addEventListener('input', renderMp);
-['mpNow', 'goNow'].forEach((id) => $(id).addEventListener('click', () => { invoke('play_now').catch(() => {}); }));
+$('goNow').addEventListener('click', () => { invoke('play_now').catch(() => {}); });
 $('mpJoin').addEventListener('click', async () => {
   $('mpError').textContent = '';
-  busy = true; mpGoing = true; launch = null; renderMp();
+  busy = true; mpGoing = true; launch = null; pace = null; view = 'play'; setGo(true); render(); renderLaunch();
   try {
     await invoke('mp_join', { address: $('mpAddress').value, password: $('mpPass').value, name: $('mpName').value });
   } catch (error) {
-    busy = false; mpGoing = false; launch = null;
+    busy = false; mpGoing = false; launch = null; setGo(false); view = 'mp'; render();
     $('mpError').textContent = explain(error);
   }
   renderMp();
@@ -465,7 +485,7 @@ async function play() {
   if (!st || busy) return;
   if (!st.game_ok) { view = 'settings'; render(); return; }
   $('error').textContent = '';
-  busy = true; launch = null; setGo(true); render();
+  busy = true; launch = null; pace = null; setGo(true); render(); renderLaunch();
   // Le M se fend, puis le jeu démarre et Mirage se range.
   await new Promise((done) => setTimeout(done, 1500));
   try {
@@ -508,7 +528,7 @@ document.addEventListener('contextmenu', (event) => event.preventDefault());
 
 listen('game-ended', async (event) => {
   busy = false; setGo(false);
-  if (mpGoing) { mpGoing = false; launch = null; $('mpError').textContent = event.payload.played ? '' : t('err_mp_never'); } else $('error').textContent = event.payload.played ? '' : t('err_never');
+  if (mpGoing) { mpGoing = false; launch = null; view = 'mp'; $('mpError').textContent = event.payload.played ? '' : t('err_mp_never'); } else $('error').textContent = event.payload.played ? '' : t('err_never');
   await refresh();
 });
 

@@ -1,6 +1,6 @@
 {
   "productName": "Mirage Launcher",
-  "version": "0.9.2",
+  "version": "0.9.3",
   "identifier": "com.miragelauncher.app",
   "build": { "frontendDist": "../ui" },
   "app": {

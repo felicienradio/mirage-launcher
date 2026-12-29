@@ -32,6 +32,7 @@ const CONTROLS = [
  },
  {
   "key": "look_up",
+  "best": "none",
   "group": "move",
   "fr": "Regarder en haut",
   "en": "Look up",
@@ -39,6 +40,7 @@ const CONTROLS = [
  },
  {
   "key": "look_down",
+  "best": "none",
   "group": "move",
   "fr": "Regarder en bas",
   "en": "Look down",
@@ -46,6 +48,7 @@ const CONTROLS = [
  },
  {
   "key": "look_left",
+  "best": "none",
   "group": "move",
   "fr": "Regarder à gauche",
   "en": "Look left",
@@ -53,6 +56,7 @@ const CONTROLS = [
  },
  {
   "key": "look_right",
+  "best": "none",
   "group": "move",
   "fr": "Regarder à droite",
   "en": "Look right",
@@ -130,6 +134,7 @@ const CONTROLS = [
  },
  {
   "key": "look_behind",
+  "best": "C",
   "group": "foot",
   "fr": "Regarder derrière (RS)",
   "en": "Look behind (RS)",
@@ -214,6 +219,7 @@ const CONTROLS = [
  },
  {
   "key": "walk",
+  "best": "B",
   "group": "foot",
   "fr": "Marcher (maintenir)",
   "en": "Walk (hold)",
@@ -228,6 +234,7 @@ const CONTROLS = [
  },
  {
   "key": "nitrous",
+  "best": "Mouse4",
   "group": "car",
   "fr": "Nitro (véhicule)",
   "en": "Nitrous (in vehicle)",
@@ -235,6 +242,7 @@ const CONTROLS = [
  },
  {
   "key": "radio_wheel",
+  "best": "Y",
   "group": "car",
   "fr": "Radio / menu du véhicule",
   "en": "Radio / vehicle menu (in vehicle)",
@@ -256,6 +264,7 @@ const CONTROLS = [
  },
  {
   "key": "headlight_mode",
+  "best": "J",
   "group": "car",
   "fr": "Phares : mode suivant (véhicule)",
   "en": "Headlights: next mode (in vehicle)",
@@ -263,6 +272,7 @@ const CONTROLS = [
  },
  {
   "key": "vehicle_duck",
+  "best": "Z",
   "group": "car",
   "fr": "Se baisser (véhicule)",
   "en": "Duck (in vehicle)",
@@ -277,6 +287,7 @@ const CONTROLS = [
  },
  {
   "key": "cinematic_camera",
+  "best": "L",
   "group": "car",
   "fr": "Caméra cinématique (véhicule)",
   "en": "Cinematic camera (in vehicle)",
@@ -284,6 +295,7 @@ const CONTROLS = [
  },
  {
   "key": "indicator_left",
+  "best": "Num1",
   "group": "car",
   "fr": "Clignotant gauche (véhicule)",
   "en": "Indicator left (in vehicle)",
@@ -291,6 +303,7 @@ const CONTROLS = [
  },
  {
   "key": "indicator_right",
+  "best": "Num3",
   "group": "car",
   "fr": "Clignotant droit (véhicule)",
   "en": "Indicator right (in vehicle)",
@@ -298,6 +311,7 @@ const CONTROLS = [
  },
  {
   "key": "radio_next",
+  "best": "O",
   "group": "car",
   "fr": "Station de radio suivante (véhicule)",
   "en": "Next radio station (in vehicle)",
@@ -305,6 +319,7 @@ const CONTROLS = [
  },
  {
   "key": "radio_previous",
+  "best": "I",
   "group": "car",
   "fr": "Station de radio précédente (véhicule)",
   "en": "Previous radio station (in vehicle)",
@@ -312,6 +327,7 @@ const CONTROLS = [
  },
  {
   "key": "radio_off",
+  "best": "U",
   "group": "car",
   "fr": "Radio marche / arrêt (véhicule)",
   "en": "Radio on / off (in vehicle)",
@@ -326,6 +342,7 @@ const CONTROLS = [
  },
  {
   "key": "holster",
+  "best": "Mouse5",
   "group": "foot",
   "fr": "Ranger / sortir l’arme",
   "en": "Holster / draw weapon",
@@ -361,6 +378,7 @@ const CONTROLS = [
  },
  {
   "key": "phone",
+  "best": "P",
   "group": "foot",
   "fr": "Téléphone (à pied)",
   "en": "Phone (on foot)",
@@ -368,6 +386,7 @@ const CONTROLS = [
  },
  {
   "key": "switch_character",
+  "best": "F5",
   "group": "foot",
   "fr": "Changer de personnage (à pied)",
   "en": "Switch character (on foot)",
@@ -375,6 +394,7 @@ const CONTROLS = [
  },
  {
   "key": "character_wheel",
+  "best": "F6",
   "group": "foot",
   "fr": "Roue des personnages (à pied)",
   "en": "Character wheel (on foot)",
@@ -389,6 +409,7 @@ const CONTROLS = [
  },
  {
   "key": "map_key",
+  "best": "M",
   "group": "other",
   "fr": "Carte",
   "en": "Map",
@@ -417,6 +438,7 @@ const CONTROLS = [
  },
  {
   "key": "flight_throttle_up",
+  "best": "W",
   "group": "air",
   "fr": "Avion : accélérer / monter",
   "en": "Aircraft: throttle up / climb",
@@ -424,6 +446,7 @@ const CONTROLS = [
  },
  {
   "key": "flight_throttle_down",
+  "best": "S",
   "group": "air",
   "fr": "Avion : ralentir / descendre",
   "en": "Aircraft: throttle down / descend",
@@ -431,6 +454,7 @@ const CONTROLS = [
  },
  {
   "key": "flight_yaw_left",
+  "best": "A",
   "group": "air",
   "fr": "Avion : lacet à gauche (X)",
   "en": "Aircraft: yaw left (X)",
@@ -438,6 +462,7 @@ const CONTROLS = [
  },
  {
   "key": "flight_yaw_right",
+  "best": "D",
   "group": "air",
   "fr": "Avion : lacet à droite (B)",
   "en": "Aircraft: yaw right (B)",
@@ -445,6 +470,7 @@ const CONTROLS = [
  },
  {
   "key": "flight_pitch_down",
+  "best": "Num8",
   "group": "air",
   "fr": "Avion : piquer",
   "en": "Aircraft: pitch forward (nose down)",
@@ -452,6 +478,7 @@ const CONTROLS = [
  },
  {
   "key": "flight_pitch_up",
+  "best": "Num5",
   "group": "air",
   "fr": "Avion : cabrer",
   "en": "Aircraft: pitch back (nose up)",
@@ -459,6 +486,7 @@ const CONTROLS = [
  },
  {
   "key": "flight_roll_left",
+  "best": "Num4",
   "group": "air",
   "fr": "Avion : roulis à gauche",
   "en": "Aircraft: roll left",
@@ -466,6 +494,7 @@ const CONTROLS = [
  },
  {
   "key": "flight_roll_right",
+  "best": "Num6",
   "group": "air",
   "fr": "Avion : roulis à droite",
   "en": "Aircraft: roll right",
@@ -473,6 +502,7 @@ const CONTROLS = [
  },
  {
   "key": "flight_fire",
+  "best": "Space",
   "group": "air",
   "fr": "Avion : tirer (RB)",
   "en": "Aircraft: fire (RB)",
@@ -480,6 +510,7 @@ const CONTROLS = [
  },
  {
   "key": "flight_gear",
+  "best": "G",
   "group": "air",
   "fr": "Avion : train d’atterrissage (L3)",
   "en": "Aircraft: landing gear (L3)",

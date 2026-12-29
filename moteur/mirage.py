@@ -284,3 +284,29 @@ change(panels / "overlay/line.rs", [
     ("    let begins = pad + signature_width(sign).ceil() as u32 + of(7);", "    let begins = pad + (0.0 * signature_width(sign)) as u32;"),
     ("    c.signature([pad as f32, (high as f32 - sign) / 2.0], sign);\n", ""),
 ])
+
+# Quand le jeu est en pause, les chiffres (overlay, pastille, panneau F2) s'effacent : ils ne passent plus sur son menu.
+change(panels / "mod.rs", [
+    ("        let panes: Vec<_> = self.painted.iter().rev().flatten().cloned().collect();",
+     "        let hidden = suspect_input::paused();\n        let panes: Vec<_> = self.painted.iter().enumerate().rev().filter(|(at, _)| !(hidden && matches!(at, 1 | 3 | 5))).filter_map(|(_, pane)| pane.clone()).collect();"),
+])
+
+# Les messages du moteur à l'écran, en français quand le jeu est en français.
+pc = panels.parent
+change(panels / "mod.rs", [
+    ("pub fn open() -> bool {", "/// (Mirage) `french` quand le jeu est en français, `english` sinon.\npub fn fr(english: &'static str, french: &'static str) -> &'static str {\n    if suspect_core::i18n::language() == \"fr\" { french } else { english }\n}\n\npub fn open() -> bool {"),
+])
+change(pc / "advice.rs", [
+    ('crate::panels::notice("Graphics driver", "Its room for shaders is small. Start the game as administrator once.");',
+     'crate::panels::notice(crate::panels::fr("Graphics driver", "Pilote graphique"), crate::panels::fr("Its room for shaders is small. Start the game as administrator once.", "Sa place pour les shaders est petite. Lance le jeu une fois en administrateur."));'),
+    ('crate::panels::notice("Memory", format!("It runs at {runs} MT/s and is made for {made_for}: XMP or EXPO is off in the BIOS."));',
+     'crate::panels::notice(crate::panels::fr("Memory", "Mémoire"), if crate::panels::fr("", "fr").is_empty() { format!("It runs at {runs} MT/s and is made for {made_for}: XMP or EXPO is off in the BIOS.") } else { format!("Elle tourne à {runs} MT/s et elle est faite pour {made_for} : XMP ou EXPO est coupé dans le BIOS.") });'),
+])
+change(pc / "render/promise.rs", [
+    ('crate::panels::notice("Memory", "Windows has almost none left to give. Close other programs or make the page file larger.");',
+     'crate::panels::notice(crate::panels::fr("Memory", "Mémoire"), crate::panels::fr("Windows has almost none left to give. Close other programs or make the page file larger.", "Windows n’en a presque plus à donner. Ferme d’autres programmes ou agrandis le fichier d’échange."));'),
+])
+change(pc / "screenshot.rs", [
+    ('panels::notice("Screenshot", format!("not taken: {why}"));', 'panels::notice(panels::fr("Screenshot", "Capture d’écran"), if panels::fr("", "fr").is_empty() { format!("not taken: {why}") } else { format!("pas prise : {why}") });'),
+    ('panels::notice("Screenshot", path.file_name()', 'panels::notice(panels::fr("Screenshot", "Capture d’écran"), path.file_name()'),
+])

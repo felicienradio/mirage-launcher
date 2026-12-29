@@ -563,6 +563,9 @@ struct Launch {
     part: u64,
     parts: u64,
     percent: f64,
+    /// Ce qui est fait et ce qu'il y a à faire dans l'étape (des pipelines, pendant la compilation).
+    done: u64,
+    total: u64,
 }
 
 /// Où en est Native, d'après sa dernière ligne `step <partie> <parties> <étape> <fait> <total>`.
@@ -576,7 +579,7 @@ fn step_of(log: &str) -> Option<Launch> {
         "preload.step.build" => "pipelines",
         _ => return None,
     };
-    Some(Launch { stage, part, parts, percent: if total > 0 { done.min(total) as f64 * 100.0 / total as f64 } else { 0.0 } })
+    Some(Launch { stage, part, parts, percent: if total > 0 { done.min(total) as f64 * 100.0 / total as f64 } else { 0.0 }, done: done.min(total), total })
 }
 
 #[derive(Serialize, Clone)]
@@ -911,7 +914,7 @@ fn mp_join(app: AppHandle, address: String, password: String, name: String) -> R
     let version = {
         let app = app.clone();
         mp::ensure(&mp_dir(), &move |got, all| {
-            let _ = app.emit("launch", Launch { stage: "vimp", part: 1, parts: 1, percent: got as f64 * 100.0 / all.max(1) as f64 });
+            let _ = app.emit("launch", Launch { stage: "vimp", part: 1, parts: 1, percent: got as f64 * 100.0 / all.max(1) as f64, ..Launch::default() });
         })
         .map_err(free)?
     };
