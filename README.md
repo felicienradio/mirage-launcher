@@ -35,8 +35,8 @@ Les fichiers de `maquettes/` s'ouvrent dans un navigateur par un double-clic. Ce
 
 ## Ce qui est prévu
 
-- Un seul moteur : **Suspect Native**, installé et mis à jour automatiquement depuis le dépôt de Suspect.
-- Tous les réglages de Suspect Native, rangés à notre façon.
+- Un seul moteur : le **moteur Mirage**, livré et mis à jour avec le launcher.
+- Tous les réglages du moteur, rangés à notre façon.
 - Des préréglages de touches (AZERTY, QWERTY, QWERTZ, manette), avec la possibilité d'effacer une touche et l'alerte en cas de doublon.
 - L'interface du multijoueur en jeu, au style de Mirage.
 - Au clic sur Jouer, le M se fend en deux, puis Mirage se range dans la zone de notification pendant le jeu.
@@ -45,7 +45,7 @@ Les fichiers de `maquettes/` s'ouvrent dans un navigateur par un double-clic. Ce
 
 ## Le moteur Mirage
 
-Mirage lance le jeu avec le moteur Mirage : Suspect Native (GPL-3.0-or-later) avec quelques changements, décrits dans [moteur/LISEZMOI.md](moteur/LISEZMOI.md). Le moteur de Suspect, tel quel, reste disponible dans Réglages.
+Mirage lance le jeu avec le moteur Mirage : Suspect Native (GPL-3.0-or-later) avec quelques changements, décrits dans [moteur/LISEZMOI.md](moteur/LISEZMOI.md). C'est le seul moteur du launcher.
 
 ## Journaux
 

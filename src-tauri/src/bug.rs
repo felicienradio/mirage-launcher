@@ -143,10 +143,9 @@ fn pack(said: &str, kind: &str) -> Vec<u8> {
     let logs = native.join("home").join("logs");
     let pc = crate::hardware::read();
     let summary = format!(
-        "Message: {}\n\nMirage: {}\nMoteur: {}\nOù: {kind}\nProcesseur: {} fils\nRAM: {} Go\nCarte: {} ({} Go)\n\n--- Message entier ---\n{said}\n",
+        "Message: {}\n\nMirage: {}\nMoteur: Mirage\nOù: {kind}\nProcesseur: {} fils\nRAM: {} Go\nCarte: {} ({} Go)\n\n--- Message entier ---\n{said}\n",
         said.split_whitespace().collect::<Vec<_>>().join(" "),
         env!("CARGO_PKG_VERSION"),
-        if cfg.engine == "suspect" { "Suspect d'origine" } else { "Mirage" },
         pc.threads,
         pc.ram_gb,
         pc.card,

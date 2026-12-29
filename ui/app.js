@@ -11,27 +11,27 @@ const TEXT = {
     solo: 'Solo', multi: 'Multijoueur', mpOff: 'Multijoueur indisponible : aucun serveur connecté pour l’instant.',
     engine: 'Moteur', game: 'Jeu', last: 'Dernière session',
     ready: 'Prêt à jouer', notReady: 'À configurer', running: 'Jeu en cours',
-    engineBad: 'Sera téléchargé', engineCheck: 'Vérification', engineGet: 'Téléchargement ', engineFail: 'Téléchargement impossible', fromSuspect: ', repris de Suspect',
+    engineFail: "Introuvable",
     party: 'Sauvegarde', newParty: 'Nouvelle partie', newName: 'Nouvelle partie', partyName: 'Nom de la partie', playTime: 'Temps de jeu avec Mirage', slots: 'Emplacements dans le jeu', size: 'Taille', duplicate: 'Dupliquer', active: 'ACTIVE',
     del: 'Supprimer', delSure: 'Confirmer ?', party_active: 'Cette partie est en place dans le jeu : joue d’abord avec une autre pour pouvoir la supprimer.',
     useThis: 'Jouer avec cette partie', isActive: 'Partie en place', hours: ' h ', slotWord: ' emplacement', slotsWord: ' emplacements', empty: 'Partie neuve',
     savesNote: 'Changer de partie ne supprime rien : Mirage copie d’abord celle en place. Le temps de jeu est compté par Mirage ; la progression et l’image de chaque partie viendront ensuite.',
-    beta: 'BÊTA', optDefault: 'Par défaut', optNote: 'Ce sont les réglages du moteur Suspect Native, ceux de son menu en jeu. « Par défaut » laisse le moteur choisir. Se change jeu fermé.', optStart: 'au prochain lancement', optReset: 'au prochain chargement',
+    beta: 'BÊTA', optDefault: 'Par défaut', optNote: "Ce sont les réglages du moteur Mirage. « Par défaut » laisse le moteur choisir. Se change jeu fermé.", optStart: 'au prochain lancement', optReset: 'au prochain chargement',
     g_overlay: 'Overlays en jeu (F9)', ov_show: 'Affichage au lancement', ov_size: 'Taille des overlays', ov_corner: 'Position', ov_color: 'Couleur du fond', ov_opacity: 'Opacité du fond',
     ov_off: 'Caché', ov_small: 'Compact', ov_medium: 'Détaillé', 'ov_top-left': 'En haut à gauche', 'ov_top-right': 'En haut à droite', 'ov_bottom-left': 'En bas à gauche', 'ov_bottom-right': 'En bas à droite',
     ov_violet: 'Violet Mirage', ov_midnight: 'Minuit', ov_plum: 'Prune', ov_black: 'Noir', ov_graphite: 'Graphite', ov_navy: 'Marine', ov_petrol: 'Pétrole', ov_forest: 'Forêt', ov_wine: 'Bordeaux', ov_brown: 'Brun',
     g_launch: 'Lancement', console: 'Profil de console', consoleX: 'Xbox Series X', consoleS: 'Xbox Series S', input: 'Jouer avec', inputKeys: 'Clavier et souris', inputPad: 'Manette', inputAuto: 'Les deux (automatique)',
     k_move: 'Déplacement', k_foot: 'À pied', k_car: 'Véhicule', k_air: 'Avion et hélicoptère', k_other: 'Menus et divers', k_mouse: 'Souris', sens: 'Sensibilité de la souris', invertY: 'Inverser l’axe vertical', yes: 'Oui', no: 'Non',
     keyNone: 'Aucune', keyWait: 'Appuie sur une touche…', keyClear: 'Enlever la touche', keyBad: 'Cette touche n’est pas prise en charge par le moteur.', keyNote: 'Clique sur une touche puis appuie sur la nouvelle (Échap pour annuler). AZERTY et QWERTY remettent toutes les touches du préréglage. Se change jeu fermé.',
-    ownTitle: 'Moteur du jeu', ownText: 'Le moteur Mirage est Suspect Native avec les couleurs de Mirage en jeu et sans le menu F10. En cas de souci, repasse sur celui de Suspect.', ownOn: 'Moteur Mirage', ownOff: 'Moteur Suspect', ownName: 'Moteur Mirage',
+    ownName: 'Moteur Mirage',
     mirTitle: 'Mises à jour', mirHave: 'Mirage {v} est à jour. Il vérifie à chaque ouverture, pour lui et pour son moteur.', mirBusy: 'Recherche en cours…', mirGet: 'Téléchargement de Mirage {v} · {p} %', mirWait: 'Mirage {v} est prêt : il s’installera à la fermeture du jeu.', mirInstall: 'Installation de Mirage {v} : il va se rouvrir.', mirFail: 'La recherche a échoué. Vérifie ta connexion.',
-    updTitle: 'Mises à jour du moteur', updCheck: 'Chercher les mises à jour', updHave: 'Suspect Native {v} en place. Mirage vérifie à chaque ouverture.', updNone: 'Moteur absent.', updBusy: 'Recherche en cours…', updFail: 'La recherche a échoué. Vérifie ta connexion.',
+    updCheck: 'Chercher les mises à jour',
     g_picture: 'Image', g_scale: 'Mise à l’échelle', g_frames: 'Fluidité', g_world: 'Monde', g_game: 'Jeu et interface',
     c_picture: 'Image', c_scale: 'DLSS et FSR', c_frames: 'Performance', c_world: 'Monde', c_game: 'Jeu', c_overlay: 'Overlays', c_launch: 'Lancement', optFind: 'Chercher un réglage', optNone: 'Aucun réglage ne porte ce nom.', optResetPage: 'Réinitialiser cette page',
     playNow: 'Jouer maintenant',
-    stepPrograms: 'Préparation du jeu', stepPipelines: 'Compilation des pipelines', stepWait: 'Démarrage de Suspect Native', stepOf: ' sur ',
+    stepPrograms: 'Préparation du jeu', stepPipelines: 'Compilation des pipelines', stepWait: "Démarrage du moteur Mirage", stepOf: ' sur ',
     logsTitle: 'Journaux techniques', logsText: 'Mirage envoie à son panel ce qu’il fait (ouverture, moteur, lancement, erreurs) pour trouver les pannes. Aucun nom ni dossier, seulement un identifiant au hasard.', logsOn: 'Envoi activé', logsOff: 'Envoi coupé',
-    err_no_party: 'Cette partie n’est plus là.', err_engine: 'Suspect Native n’a pas pu être téléchargé. Vérifie ta connexion, puis réessaie.', gameOk: 'Dossier trouvé', gameBad: 'Dossier à choisir',
+    err_no_party: 'Cette partie n’est plus là.', err_engine: "Le moteur Mirage est introuvable. Réinstalle Mirage, puis réessaie.", gameOk: 'Dossier trouvé', gameBad: 'Dossier à choisir',
     never: 'Aucune', minutes: ' min', play: 'Jouer', setup: 'Ouvrir les réglages', launching: 'Lancement',
     noGame: 'Mirage lance ta copie du jeu. Il ne fournit pas le jeu.',
     goTitleMp: 'Connexion au serveur', pipesDone: '{a} pipelines sur {b}', pipesLeft: 'il en reste {n}', left: 'encore environ {t}', leftSoon: 'moins d’une minute', presetAzerty: 'Tout régler · AZERTY', presetQwerty: 'Tout régler · QWERTY', lmb: 'Clic gauche sans arme', lmbOff: 'Gâchette (d’origine)', lmbX: 'Coup de poing', lmbB: 'S’accroupir', lmbBoth: 'Coup de poing + gâchette',
@@ -42,17 +42,16 @@ c_engine: "Moteur (essais)", tuOff: "Désactivé", tuOn: "Activé", tu_record_si
     cleanTitle: 'Nettoyage', cleanIdle: 'Cherche les anciens moteurs (VODKA, LARP, VIctory, Suspect…), leurs pipelines et leurs shaders pour libérer de la place. Mirage et son moteur ne sont jamais touchés.', cleanScan: 'Chercher', cleanBusy: 'Recherche en cours…', cleanNone: 'Rien à nettoyer : il n’y a que Mirage sur ce PC.', cleanFound: '{n} ancien(s) dossier(s) trouvé(s), {s} en tout. Coche ce que tu veux supprimer.', cleanSaves: 'Contient des sauvegardes : elles seront supprimées aussi.', cleanSum: '{s} à libérer', cleanGo: 'Supprimer', cleanSure: 'Confirmer : supprimer {s} pour de bon', cleanCancel: 'Annuler', cleanDoing: 'Suppression…', cleanDone: '{s} libérés.', cleanFail: 'Pas pu tout supprimer (un programme est peut-être ouvert) : ', err_busy: 'Ferme le jeu avant de nettoyer.',
     gateTitle: "Connecte-toi pour le multijoueur", gateText: "Le compte Discord sert seulement au multijoueur. En solo, tu joues sans.", gateGo: 'Se connecter avec Discord', gateNote: 'La connexion se fait dans ton navigateur. Mirage ne voit jamais ton mot de passe.', gateQuit: "Plus tard", gateWait: 'Termine la connexion dans ton navigateur…', gateCheck: 'Vérification du compte…', accTitle: 'Compte Discord', accIn: 'Connecté : {n}', accNone: "Pas connecté : utile seulement pour le multijoueur.", accOut: 'Se déconnecter', err_login: "Connecte-toi avec Discord pour jouer en multijoueur.", err_login_refused: 'La connexion a été annulée. Réessaie.', err_login_banned: 'Ce compte Discord ne peut pas utiliser Mirage.', err_login_timeout: 'La connexion a pris trop de temps. Réessaie.', err_login_browser: 'Le navigateur ne s’est pas ouvert.', err_login_down: 'Discord ne répond pas pour l’instant. Tu peux jouer cette fois ; Mirage te redemandera au prochain lancement.',
     goTitle: 'Le jeu se lance', goText: 'Mirage se range dans la zone de notification, près de l’horloge, et revient quand tu quittes le jeu.',
-    gameFolder: 'Dossier du jeu', engineFolder: 'Dossier de Suspect Native', choose: 'Choisir', notSet: 'Aucun dossier choisi',
+    gameFolder: 'Dossier du jeu', choose: 'Choisir', notSet: 'Aucun dossier choisi',
     disclaimer: 'Mirage ne contient, ne télécharge et ne partage aucun fichier du jeu. Il faut déjà avoir le jeu.',
     credits: 'Moteur : Suspect Native, du projet Suspect (GPL-3.0). Mirage est un logiciel libre sous licence GPL-3.0.',
     err_no_game: 'Ce dossier ne contient pas le programme du jeu (game_scarlett_master.exe). Choisis le dossier où il se trouve.',
-    err_no_engine: 'Ce dossier ne contient pas suspect-native.exe. Choisis le dossier « native » de Suspect.',
     mpBeta: 'VI:MP · ESSAI', mpAddress: 'Adresse du serveur', mpName: 'Ton nom de joueur', mpPass: 'Mot de passe du serveur', mpJoin: 'Rejoindre', mpLocked: 'Mot de passe demandé.', mpNone: 'Aucun serveur annoncé pour l’instant. Tu peux taper une adresse à droite.', mpLoading: 'Recherche des serveurs…',
     mpGet: 'Téléchargement de VI:MP', mpStarting: 'Lancement du jeu…', mpPlaying: 'En jeu',
     mpNote: 'Le multijoueur passe par VI:MP, un projet libre que Mirage télécharge depuis sa page officielle. Tes sauvegardes du solo sont mises de côté pendant la partie et remises ensuite. Jamais essayé avec le moteur Mirage : dis-nous ce qui se passe.',
     err_mp_never: 'Le jeu ne s’est pas ouvert en multijoueur. Le détail est dans le journal envoyé au panel.', err_mp_address: 'Cette adresse de serveur n’est pas valable (exemple : jeu.exemple.fr:7788).', err_mp_name: 'Choisis un nom de 2 à 24 lettres ou chiffres.', err_mp_password: 'Ce mot de passe contient un caractère refusé.', err_vimp_no_file: 'La version de VI:MP n’a pas été trouvée sur sa page.', err_vimp_no_hash: 'VI:MP n’a pas pu être vérifié : rien n’a été installé.', err_vimp_unpack: 'L’archive de VI:MP n’a pas pu être ouverte.', err_bad_download: 'Le téléchargement est arrivé abîmé : rien n’a été installé. Réessaie.',
-    err_running: 'Le jeu est déjà en cours.', err_start: 'Suspect Native n’a pas pu démarrer : ',
-    err_never: 'Le jeu ne s’est pas ouvert. Lance-le une fois depuis Suspect pour voir le message d’erreur, puis réessaie.',
+    err_running: 'Le jeu est déjà en cours.', err_start: "Le moteur Mirage n’a pas pu démarrer : ",
+    err_never: "Le jeu ne s’est pas ouvert. Réessaie, et si ça recommence, clique sur « Signaler un bug ».",
   },
   en: {
     navPlay: 'Play', navSaves: 'Saves', navGraphics: 'Graphics', navKeys: 'Controls', navMulti: 'Multiplayer', navSettings: 'Settings',
@@ -60,27 +59,27 @@ c_engine: "Moteur (essais)", tuOff: "Désactivé", tuOn: "Activé", tu_record_si
     solo: 'Solo', multi: 'Multiplayer', mpOff: 'Multiplayer unavailable: no server connected yet.',
     engine: 'Engine', game: 'Game', last: 'Last session',
     ready: 'Ready to play', notReady: 'Setup needed', running: 'Game running',
-    engineBad: 'Will be downloaded', engineCheck: 'Checking', engineGet: 'Downloading ', engineFail: 'Download failed', fromSuspect: ', taken from Suspect',
+    engineFail: "Missing",
     party: 'Save', newParty: 'New game', newName: 'New game', partyName: 'Name of this game', playTime: 'Play time with Mirage', slots: 'Slots in the game', size: 'Size', duplicate: 'Duplicate', active: 'ACTIVE',
     del: 'Delete', delSure: 'Confirm?', party_active: 'This game is in place in the game: play with another one first to delete it.',
     useThis: 'Play with this game', isActive: 'Game in place', hours: ' h ', slotWord: ' slot', slotsWord: ' slots', empty: 'New game',
     savesNote: 'Switching games deletes nothing: Mirage first copies the one in place. Play time is counted by Mirage; progress and a picture for each game will come later.',
-    beta: 'BETA', optDefault: 'Default', optNote: 'These are the settings of the Suspect Native engine, those of its in-game menu. “Default” lets the engine choose. Change them with the game closed.', optStart: 'at next launch', optReset: 'at next load',
+    beta: 'BETA', optDefault: 'Default', optNote: "These are the settings of the Mirage engine. “Default” lets the engine choose. Change them with the game closed.", optStart: 'at next launch', optReset: 'at next load',
     g_overlay: 'In-game overlays (F9)', ov_show: 'Shown at launch', ov_size: 'Overlay size', ov_corner: 'Position', ov_color: 'Background colour', ov_opacity: 'Background opacity',
     ov_off: 'Hidden', ov_small: 'Compact', ov_medium: 'Detailed', 'ov_top-left': 'Top left', 'ov_top-right': 'Top right', 'ov_bottom-left': 'Bottom left', 'ov_bottom-right': 'Bottom right',
     ov_violet: 'Mirage violet', ov_midnight: 'Midnight', ov_plum: 'Plum', ov_black: 'Black', ov_graphite: 'Graphite', ov_navy: 'Navy', ov_petrol: 'Petrol', ov_forest: 'Forest', ov_wine: 'Wine', ov_brown: 'Brown',
     g_launch: 'Launch', console: 'Console profile', consoleX: 'Xbox Series X', consoleS: 'Xbox Series S', input: 'Play with', inputKeys: 'Keyboard and mouse', inputPad: 'Controller', inputAuto: 'Both (automatic)',
     k_move: 'Movement', k_foot: 'On foot', k_car: 'Vehicle', k_air: 'Plane and helicopter', k_other: 'Menus and misc', k_mouse: 'Mouse', sens: 'Mouse sensitivity', invertY: 'Invert vertical axis', yes: 'Yes', no: 'No',
     keyNone: 'None', keyWait: 'Press a key…', keyClear: 'Remove the key', keyBad: 'The engine does not support this key.', keyNote: 'Click a key, then press the new one (Esc to cancel). AZERTY and QWERTY put back every key of the preset. Change them with the game closed.',
-    ownTitle: 'Game engine', ownText: 'The Mirage engine is Suspect Native with Mirage’s colours in game and without the F10 menu. If something goes wrong, switch back to Suspect’s.', ownOn: 'Mirage engine', ownOff: 'Suspect engine', ownName: 'Mirage engine',
+    ownName: 'Mirage engine',
     mirTitle: 'Updates', mirHave: 'Mirage {v} is up to date. It checks at every start, for itself and its engine.', mirBusy: 'Checking…', mirGet: 'Downloading Mirage {v} · {p} %', mirWait: 'Mirage {v} is ready: it will install when the game closes.', mirInstall: 'Installing Mirage {v}: it will reopen.', mirFail: 'The check failed. Check your connection.',
-    updTitle: 'Engine updates', updCheck: 'Check for updates', updHave: 'Suspect Native {v} installed. Mirage checks at every start.', updNone: 'Engine missing.', updBusy: 'Checking…', updFail: 'The check failed. Check your connection.',
+    updCheck: 'Check for updates',
     g_picture: 'Picture', g_scale: 'Upscaling', g_frames: 'Smoothness', g_world: 'World', g_game: 'Game and interface',
     c_picture: 'Picture', c_scale: 'DLSS and FSR', c_frames: 'Performance', c_world: 'World', c_game: 'Game', c_overlay: 'Overlays', c_launch: 'Launch', optFind: 'Search a setting', optNone: 'No setting has this name.', optResetPage: 'Reset this page',
     playNow: 'Play now',
-    stepPrograms: 'Preparing the game', stepPipelines: 'Compiling pipelines', stepWait: 'Starting Suspect Native', stepOf: ' of ',
+    stepPrograms: 'Preparing the game', stepPipelines: 'Compiling pipelines', stepWait: "Starting the Mirage engine", stepOf: ' of ',
     logsTitle: 'Technical logs', logsText: 'Mirage sends its panel what it does (opening, engine, launch, errors) to find faults. No name or folder, only a random identifier.', logsOn: 'Sending on', logsOff: 'Sending off',
-    err_no_party: 'That game is no longer there.', err_engine: 'Suspect Native could not be downloaded. Check your connection, then try again.', gameOk: 'Folder found', gameBad: 'Folder to choose',
+    err_no_party: 'That game is no longer there.', err_engine: "The Mirage engine is missing. Reinstall Mirage, then try again.", gameOk: 'Folder found', gameBad: 'Folder to choose',
     never: 'None', minutes: ' min', play: 'Play', setup: 'Open settings', launching: 'Starting',
     noGame: 'Mirage launches your copy of the game. It does not provide the game.',
     goTitleMp: 'Joining the server', pipesDone: '{a} of {b} pipelines', pipesLeft: '{n} left', left: 'about {t} left', leftSoon: 'less than a minute', presetAzerty: 'Set everything · AZERTY', presetQwerty: 'Set everything · QWERTY', lmb: 'Left click when unarmed', lmbOff: 'Trigger (original)', lmbX: 'Punch', lmbB: 'Crouch', lmbBoth: 'Punch + trigger',
@@ -91,17 +90,16 @@ c_engine: "Engine (trials)", tuOff: "Off", tuOn: "On", tu_record_side: "Render t
     cleanTitle: 'Clean up', cleanIdle: 'Looks for old engines (VODKA, LARP, VIctory, Suspect…), their pipelines and shaders to free space. Mirage and its engine are never touched.', cleanScan: 'Search', cleanBusy: 'Searching…', cleanNone: 'Nothing to clean: only Mirage is on this PC.', cleanFound: '{n} old folder(s) found, {s} in total. Tick what you want to delete.', cleanSaves: 'Contains saves: they will be deleted too.', cleanSum: '{s} to free', cleanGo: 'Delete', cleanSure: 'Confirm: delete {s} for good', cleanCancel: 'Cancel', cleanDoing: 'Deleting…', cleanDone: '{s} freed.', cleanFail: 'Could not delete everything (a program may be open): ', err_busy: 'Close the game before cleaning.',
     gateTitle: "Sign in for multiplayer", gateText: "The Discord account is only needed for multiplayer. You can play solo without it.", gateGo: 'Sign in with Discord', gateNote: 'You sign in in your browser. Mirage never sees your password.', gateQuit: "Not now", gateWait: 'Finish signing in in your browser…', gateCheck: 'Checking the account…', accTitle: 'Discord account', accIn: 'Signed in: {n}', accNone: "Not signed in: only needed for multiplayer.", accOut: 'Sign out', err_login: "Sign in with Discord to play multiplayer.", err_login_refused: 'Sign-in was cancelled. Try again.', err_login_banned: 'This Discord account cannot use Mirage.', err_login_timeout: 'Sign-in took too long. Try again.', err_login_browser: 'The browser did not open.', err_login_down: 'Discord is not answering right now. You can play this time; Mirage will ask again next start.',
     goTitle: 'The game is starting', goText: 'Mirage goes to the notification area, next to the clock, and comes back when you quit the game.',
-    gameFolder: 'Game folder', engineFolder: 'Suspect Native folder', choose: 'Choose', notSet: 'No folder chosen',
+    gameFolder: 'Game folder', choose: 'Choose', notSet: 'No folder chosen',
     disclaimer: 'Mirage does not contain, download or share any game file. You must already have the game.',
     credits: 'Engine: Suspect Native, from the Suspect project (GPL-3.0). Mirage is free software under the GPL-3.0 license.',
     err_no_game: 'This folder does not contain the game program (game_scarlett_master.exe). Choose the folder where it is.',
-    err_no_engine: 'This folder does not contain suspect-native.exe. Choose Suspect’s “native” folder.',
     mpBeta: 'VI:MP · TEST', mpAddress: 'Server address', mpName: 'Your player name', mpPass: 'Server password', mpJoin: 'Join', mpLocked: 'Password required.', mpNone: 'No server announced yet. You can type an address on the right.', mpLoading: 'Looking for servers…',
     mpGet: 'Downloading VI:MP', mpStarting: 'Starting the game…', mpPlaying: 'In game',
     mpNote: 'Multiplayer goes through VI:MP, a free project that Mirage downloads from its official page. Your solo saves are set aside during the session and put back afterwards. Never tried with the Mirage engine: tell us what happens.',
     err_mp_never: 'The game did not open in multiplayer. The detail is in the log sent to the panel.', err_mp_address: 'This server address is not valid (example: jeu.exemple.fr:7788).', err_mp_name: 'Pick a name of 2 to 24 letters or digits.', err_mp_password: 'This password has a character that is not accepted.', err_vimp_no_file: 'VI:MP’s version was not found on its page.', err_vimp_no_hash: 'VI:MP could not be verified: nothing was installed.', err_vimp_unpack: 'VI:MP’s archive could not be opened.', err_bad_download: 'The download arrived damaged: nothing was installed. Try again.',
-    err_running: 'The game is already running.', err_start: 'Suspect Native could not start: ',
-    err_never: 'The game did not open. Start it once from Suspect to see the error message, then try again.',
+    err_running: 'The game is already running.', err_start: "The Mirage engine could not start: ",
+    err_never: "The game did not open. Try again, and if it happens again, click “Report a bug”.",
   },
 };
 
@@ -156,13 +154,12 @@ document.querySelectorAll('button.tab').forEach((el) => el.classList.toggle('on'
   renderSaves();
   $('mark').style.display = view === 'play' ? '' : 'none';
   if (!st) return;
-  const ready = st.game_ok, loading = engine.phase === 'check' || engine.phase === 'download';
+  const ready = st.game_ok;
   $('ver').textContent = st.version;
   $('state').textContent = busy && !st.running ? t('launching') : st.running ? t('running') : ready ? t('ready') : t('notReady');
   $('dot').className = ready ? 'dot' : 'dot warn';
-  $('engine').textContent = engine.phase === 'download' ? t('engineGet') + Math.floor(engine.done * 100 / Math.max(1, engine.total)) + ' %' : engine.phase === 'check' ? t('engineCheck')
-    : st.engine_ok ? (st.own_engine ? t('ownName') : 'Suspect Native ' + st.engine_version.replace(/^v/, '')) + (st.from_suspect && !st.own_engine ? t('fromSuspect') : '') : engine.phase === 'failed' ? t('engineFail') : t('engineBad');
-  $('engine').className = st.engine_ok || loading ? '' : 'bad';
+  $('engine').textContent = !st.engine_ok || engine.phase === 'failed' ? t('engineFail') : t('ownName');
+  $('engine').className = st.engine_ok && engine.phase !== 'failed' ? '' : 'bad';
   const active = parties.find((p) => p.active);
   $('party').textContent = active ? active.name : '';
   $('game').textContent = st.game_ok ? t('gameOk') : t('gameBad');
@@ -171,20 +168,15 @@ document.querySelectorAll('button.tab').forEach((el) => el.classList.toggle('on'
   $('cardRow').hidden = !(pcInfo && pcInfo.card);
   $('cardName').textContent = pcInfo ? pcInfo.card.replace(/^(NVIDIA|AMD|Intel(\(R\))?) /, '') : '';
   $('playLabel').textContent = busy || st.running ? t('launching') : ready ? t('play') : t('setup');
-  $('play').disabled = busy || st.running || loading;
+  $('play').disabled = busy || st.running;
   $('gamePath').textContent = st.game_dir || t('notSet');
   $('gamePath').className = st.game_ok ? 'v' : 'v bad';
-  $('enginePath').textContent = st.native_dir;
   const up = { check: 'mirBusy', get: 'mirGet', wait: 'mirWait', install: 'mirInstall', failed: 'mirFail' }[selfUp.phase] || 'mirHave';
   $('mirText').textContent = t(up).replace('{v}', up === 'mirHave' ? st.version : selfUp.version).replace('{p}', Math.floor(selfUp.percent));
   $('mirCheck').disabled = !['none', 'failed'].includes(selfUp.phase);
   $('upBar').hidden = !['get', 'wait', 'install'].includes(selfUp.phase);
   $('upBar').textContent = $('upBar').hidden ? '' : $('mirText').textContent;
-  $('engineRow').style.display = st.own_engine_there ? '' : 'none';
-  $('engineToggle').textContent = st.own_engine ? t('ownOn') : t('ownOff');
-  $('engineToggle').disabled = busy || st.running;
   $('logsToggle').textContent = st.send_logs ? t('logsOn') : t('logsOff');
-  $('enginePath').className = st.engine_ok ? 'v' : 'v bad';
 }
 
 // Depuis quand l'étape affichée avance, pour dire le temps qui reste.
@@ -712,10 +704,8 @@ $('min').addEventListener('click', () => invoke('window_action', { action: 'mini
 $('close').addEventListener('click', () => invoke('window_action', { action: 'close' }));
 $('play').addEventListener('click', play);
 $('pickGame').addEventListener('click', () => pick('game'));
-$('pickEngine').addEventListener('click', () => pick('native'));
 $('presetAzerty').addEventListener('click', () => preset(true));
 $('presetQwerty').addEventListener('click', () => preset(false));
-$('engineToggle').addEventListener('click', async () => { await invoke('set_engine', { own: !st.own_engine }); await refresh(); });
 $('logsToggle').addEventListener('click', async () => { await invoke('set_send_logs', { on: !st.send_logs }); await refresh(); });
 $('newParty').addEventListener('click', () => savesChange('new', '', t('newName')));
 $('dUse').addEventListener('click', () => savesChange('use', picked, ''));
