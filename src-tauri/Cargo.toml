@@ -1,6 +1,6 @@
 [package]
 name = "mirage-launcher"
-version = "0.9.0"
+version = "0.9.1"
 description = "Launcher pour lancer ta propre copie du jeu avec Suspect Native"
 license = "GPL-3.0-or-later"
 edition = "2021"

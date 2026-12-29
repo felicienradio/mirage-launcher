@@ -27,6 +27,7 @@ const TEXT = {
     mirTitle: 'Mises à jour de Mirage', mirHave: 'Mirage {v} est à jour. Il vérifie à chaque ouverture ; le moteur Mirage arrive avec.', mirBusy: 'Recherche en cours…', mirGet: 'Téléchargement de Mirage {v} · {p} %', mirWait: 'Mirage {v} est prêt : il s’installera à la fermeture du jeu.', mirInstall: 'Installation de Mirage {v} : il va se rouvrir.', mirFail: 'La recherche a échoué. Vérifie ta connexion.',
     updTitle: 'Mises à jour du moteur', updCheck: 'Chercher les mises à jour', updHave: 'Suspect Native {v} en place. Mirage vérifie à chaque ouverture.', updNone: 'Moteur absent.', updBusy: 'Recherche en cours…', updFail: 'La recherche a échoué. Vérifie ta connexion.',
     g_picture: 'Image', g_scale: 'Mise à l’échelle', g_frames: 'Fluidité', g_world: 'Monde', g_game: 'Jeu et interface',
+    c_picture: 'Image', c_scale: 'DLSS et FSR', c_frames: 'Performance', c_world: 'Monde', c_game: 'Jeu', c_overlay: 'Overlays', c_launch: 'Lancement', optFind: 'Chercher un réglage', optNone: 'Aucun réglage ne porte ce nom.', optResetPage: 'Réinitialiser cette page',
     playNow: 'Jouer maintenant',
     stepPrograms: 'Préparation du jeu', stepPipelines: 'Compilation des pipelines', stepWait: 'Démarrage de Suspect Native', stepOf: ' sur ',
     logsTitle: 'Journaux techniques', logsText: 'Mirage envoie à son panel ce qu’il fait (ouverture, moteur, lancement, erreurs) pour trouver les pannes. Aucun nom ni dossier, seulement un identifiant au hasard.', logsOn: 'Envoi activé', logsOff: 'Envoi coupé',
@@ -68,6 +69,7 @@ const TEXT = {
     mirTitle: 'Mirage updates', mirHave: 'Mirage {v} is up to date. It checks at every start; the Mirage engine comes with it.', mirBusy: 'Checking…', mirGet: 'Downloading Mirage {v} · {p} %', mirWait: 'Mirage {v} is ready: it will install when the game closes.', mirInstall: 'Installing Mirage {v}: it will reopen.', mirFail: 'The check failed. Check your connection.',
     updTitle: 'Engine updates', updCheck: 'Check for updates', updHave: 'Suspect Native {v} installed. Mirage checks at every start.', updNone: 'Engine missing.', updBusy: 'Checking…', updFail: 'The check failed. Check your connection.',
     g_picture: 'Picture', g_scale: 'Upscaling', g_frames: 'Smoothness', g_world: 'World', g_game: 'Game and interface',
+    c_picture: 'Picture', c_scale: 'DLSS and FSR', c_frames: 'Performance', c_world: 'World', c_game: 'Game', c_overlay: 'Overlays', c_launch: 'Launch', optFind: 'Search a setting', optNone: 'No setting has this name.', optResetPage: 'Reset this page',
     playNow: 'Play now',
     stepPrograms: 'Preparing the game', stepPipelines: 'Compiling pipelines', stepWait: 'Starting Suspect Native', stepOf: ' of ',
     logsTitle: 'Technical logs', logsText: 'Mirage sends its panel what it does (opening, engine, launch, errors) to find faults. No name or folder, only a random identifier.', logsOn: 'Sending on', logsOff: 'Sending off',
@@ -92,7 +94,7 @@ const TEXT = {
 let lang = 'fr', st = null, view = 'play', busy = false;
 let engine = { phase: '', done: 0, total: 0 }, parties = [], picked = '';
 const SHOTS = ['linear-gradient(160deg,#b08cff,#6a3fd0 55%,#150b38)', 'linear-gradient(160deg,#ff9a6b,#c2477d 55%,#2b1558)', 'linear-gradient(160deg,#5fd6ff,#3a6fd8 55%,#150b38)', 'linear-gradient(160deg,#ffd27a,#e0703c 55%,#2b1558)', 'linear-gradient(160deg,#9ff0c8,#2f9a8a 55%,#150b38)'];
-let images = [], optValues = {}, launch = null, launchChoices = { console: '', input: 'keys' }, keyValues = {}, waiting = null, overlay = {}, sure = '', mpServers = [], mpLoaded = false, mpGoing = false, selfUp = { phase: 'none', version: '', percent: 0 };
+let images = [], optValues = {}, launch = null, launchChoices = { console: '', input: 'keys' }, keyValues = {}, waiting = null, overlay = {}, sure = '', mpServers = [], mpLoaded = false, mpGoing = false, selfUp = { phase: 'none', version: '', percent: 0 }, optCat = 'picture', optFind = '';
 const shot = (id) => { const n = Number(id.slice(1)); return images.length ? `url("${images[n % images.length]}")` : SHOTS[n % SHOTS.length]; };
 const duration = (secs) => !secs ? t('never') : secs < 3600 ? Math.max(1, Math.round(secs / 60)) + t('minutes') : Math.floor(secs / 3600) + t('hours') + String(Math.floor(secs % 3600 / 60)).padStart(2, '0');
 const day = (secs) => secs ? new Date(secs * 1000).toLocaleDateString(lang === 'en' ? 'en-GB' : 'fr-FR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }) : t('never');
@@ -110,6 +112,7 @@ function render() {
   document.documentElement.lang = lang;
   document.querySelectorAll('[data-t]').forEach((el) => { el.textContent = t(el.dataset.t); });
   document.querySelectorAll('[data-title]').forEach((el) => { el.title = t(el.dataset.title); });
+  document.querySelectorAll('[data-ph]').forEach((el) => { el.placeholder = t(el.dataset.ph); el.setAttribute('aria-label', t(el.dataset.ph)); });
   document.querySelectorAll('[data-aria]').forEach((el) => { el.setAttribute('aria-label', t(el.dataset.aria)); });
   $('fr').className = lang === 'fr' ? 'on' : '';
   $('en').className = lang === 'en' ? 'on' : '';
@@ -209,36 +212,72 @@ function optRow(id, label, about, small, choices, value, change) {
 
 function heading(text) { const h = document.createElement('h2'); h.textContent = text; return h; }
 
+// L'écran Graphismes, comme la maquette : les catégories à gauche, une carte par réglage à droite, une recherche.
+function optCard(id, name, about, hint, choices, value, change) {
+  const card = document.createElement('div'); card.className = 'ocard'; if (about) card.title = about;
+  const top = document.createElement('div'); top.className = 'otop';
+  const nm = document.createElement('span'); nm.className = 'onm'; nm.textContent = name;
+  const hn = document.createElement('span'); hn.className = 'ohn'; hn.textContent = hint;
+  top.append(nm, hn); card.append(top);
+  const short = choices.length <= 4 && choices.every((c) => String(c[1]).length <= 14);
+  if (!short) { card.append(picker(id, choices, value, change)); return card; }
+  const seg = document.createElement('div'); seg.className = 'oseg'; seg.id = id; seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', name);
+  for (const [v, text] of choices) {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = text; b.setAttribute('aria-pressed', v === value); if (v === value) b.className = 'on';
+    b.addEventListener('click', async () => {
+      if (b.classList.contains('on') || !(await change(v))) return;
+      seg.querySelectorAll('button').forEach((x) => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
+    });
+    seg.append(b);
+  }
+  card.append(seg);
+  return card;
+}
+
 function renderOptions() {
-  const box = $('opts'), stamp = lang + JSON.stringify(optValues) + JSON.stringify(launchChoices) + JSON.stringify(overlay);
+  const box = $('opts'), nav = $('optNav'), stamp = lang + optCat + optFind + JSON.stringify(optValues) + JSON.stringify(launchChoices) + JSON.stringify(overlay);
   if (box.dataset.stamp === stamp) return;
   box.dataset.stamp = stamp;
   const fail = (error) => { $('optError').textContent = explain(error); return false; };
-  const nodes = [heading(t('g_launch'))];
-  nodes.push(optRow('o_console', t('console'), '', t('optStart'), [['', t('optDefault')], ['series-x', t('consoleX')], ['series-s', t('consoleS')]], launchChoices.console, async (v) => {
-    $('optError').textContent = '';
-    try { await invoke('launch_set', { key: 'console', value: v }); launchChoices.console = v; box.dataset.stamp = lang + JSON.stringify(optValues) + JSON.stringify(launchChoices); return true; } catch (error) { return fail(error); }
-  }));
-  nodes.push(document.createElement('div'));
-  nodes.push(heading(t('g_overlay')));
+  const keep = () => { box.dataset.stamp = lang + optCat + optFind + JSON.stringify(optValues) + JSON.stringify(launchChoices) + JSON.stringify(overlay); };
   const OV = { show: ['off', 'small', 'medium'], size: ['50', '60', '75', '90', '100', '125', '150'], corner: ['top-left', 'top-right', 'bottom-left', 'bottom-right'], color: ['violet', 'midnight', 'plum', 'black', 'graphite', 'navy', 'petrol', 'forest', 'wine', 'brown'], opacity: ['0', '25', '50', '75', '100'] };
+  // Chaque réglage : sa catégorie, son nom, et de quoi faire sa carte.
+  const all = [{ cat: 'launch', name: t('console'), make: () => optCard('o_console', t('console'), '', t('optStart'), [['', t('optDefault')], ['series-x', t('consoleX')], ['series-s', t('consoleS')]], launchChoices.console, async (v) => {
+    $('optError').textContent = '';
+    try { await invoke('launch_set', { key: 'console', value: v }); launchChoices.console = v; keep(); return true; } catch (error) { return fail(error); }
+  }) }];
   for (const [key, values] of Object.entries(OV)) {
-    nodes.push(optRow('ov_' + key, t('ov_' + key), '', t('optStart'), values.map((v) => [v, /^\d+$/.test(v) ? v + ' %' : t('ov_' + v)]), overlay[key] ?? values[0], async (v) => {
+    all.push({ cat: 'overlay', name: t('ov_' + key), make: () => optCard('ov_' + key, t('ov_' + key), '', t('optStart'), values.map((v) => [v, /^\d+$/.test(v) ? v + ' %' : t('ov_' + v)]), overlay[key] ?? values[0], async (v) => {
       $('optError').textContent = '';
-      try { await invoke('overlay_set', { key, value: v }); overlay[key] = v; box.dataset.stamp = ''; return true; } catch (error) { return fail(error); }
-    }));
+      try { await invoke('overlay_set', { key, value: v }); overlay[key] = v; keep(); return true; } catch (error) { return fail(error); }
+    }) });
   }
-  nodes.push(document.createElement('div'));
-  for (const group of ['picture', 'scale', 'frames', 'world', 'game']) {
-    nodes.push(heading(t('g_' + group)));
-    for (const o of OPTIONS.filter((x) => x.group === group)) {
-      nodes.push(optRow('o_' + o.key, lang === 'en' ? o.en : o.fr, o.about, o.when === 'Now' ? '' : o.when === 'Start' ? t('optStart') : t('optReset'), [['default', t('optDefault')], ...o.choices.map((c) => [c, c])], optValues[o.key] ?? 'default', async (v) => {
-        $('optError').textContent = '';
-        try { await invoke('options_set', { key: o.key, value: v }); optValues[o.key] = v; box.dataset.stamp = lang + JSON.stringify(optValues) + JSON.stringify(launchChoices); return true; } catch (error) { return fail(error); }
-      }));
-    }
+  for (const o of OPTIONS) {
+    const name = lang === 'en' ? o.en : o.fr;
+    all.push({ cat: o.group, name, key: o.key, make: () => optCard('o_' + o.key, name, o.about, o.when === 'Now' ? '' : o.when === 'Start' ? t('optStart') : t('optReset'), [['default', t('optDefault')], ...o.choices.map((c) => [c, c])], optValues[o.key] ?? 'default', async (v) => {
+      $('optError').textContent = '';
+      try { await invoke('options_set', { key: o.key, value: v }); optValues[o.key] = v; keep(); return true; } catch (error) { return fail(error); }
+    }) });
   }
-  const top = box.scrollTop; box.replaceChildren(...nodes); box.scrollTop = top;
+  const cats = ['picture', 'scale', 'frames', 'world', 'game', 'overlay', 'launch'];
+  nav.replaceChildren(...cats.map((c) => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = !optFind && c === optCat ? 'ocat on' : 'ocat';
+    const nm = document.createElement('span'); nm.textContent = t('c_' + c);
+    const n = document.createElement('span'); n.className = 'n'; n.textContent = all.filter((x) => x.cat === c).length;
+    b.append(nm, n);
+    b.addEventListener('click', () => { optCat = c; optFind = ''; $('optFind').value = ''; box.scrollTop = 0; renderOptions(); });
+    return b;
+  }));
+  const find = optFind.trim().toLowerCase();
+  const shown = all.filter((x) => (find ? x.name.toLowerCase().includes(find) : x.cat === optCat));
+  if (!shown.length) { const none = document.createElement('p'); none.className = 'note onone'; none.textContent = t('optNone'); box.replaceChildren(none); } else box.replaceChildren(...shown.map((x) => x.make()));
+  const keys = find ? [] : shown.filter((x) => x.key && (optValues[x.key] ?? 'default') !== 'default').map((x) => x.key);
+  $('optReset').hidden = !keys.length;
+  $('optReset').onclick = async () => {
+    $('optError').textContent = '';
+    for (const key of keys) { try { await invoke('options_set', { key, value: 'default' }); optValues[key] = 'default'; } catch (error) { fail(error); break; } }
+    renderOptions();
+  };
 }
 
 // Les noms de touches que le moteur connaît (parse_vk) : les lettres et chiffres sont ceux du clavier du joueur.
@@ -395,6 +434,7 @@ async function loadMp() {
   renderMp();
 }
 
+$('optFind').addEventListener('input', () => { optFind = $('optFind').value; $('opts').scrollTop = 0; renderOptions(); });
 $('mpAddress').addEventListener('input', renderMp);
 ['mpNow', 'goNow'].forEach((id) => $(id).addEventListener('click', () => { invoke('play_now').catch(() => {}); }));
 $('mpJoin').addEventListener('click', async () => {
