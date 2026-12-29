@@ -63,7 +63,11 @@ fn flush() {
         "lines": lines.iter().map(|(level, msg)| serde_json::json!({ "level": level, "msg": msg })).collect::<Vec<_>>(),
     });
     let sent = crate::engine::client().and_then(|c| {
-        c.post(format!("{PANEL}/v1/launcher/log")).header("content-type", "application/json").timeout(Duration::from_secs(20)).body(body.to_string()).send().and_then(|r| r.error_for_status()).map_err(|e| e.to_string())
+        let token = crate::load_config().account_token;
+        let post = c.post(format!("{PANEL}/v1/launcher/log")).header("content-type", "application/json");
+        // (Connecté : le journal porte le compte Discord, pour que le panel sache de qui il vient.)
+        let post = if token.is_empty() { post } else { post.bearer_auth(token) };
+        post.timeout(Duration::from_secs(20)).body(body.to_string()).send().and_then(|r| r.error_for_status()).map_err(|e| e.to_string())
     });
     // Pas de réseau : les lignes attendent le prochain envoi (les 300 dernières).
     if sent.is_err() {

@@ -196,3 +196,29 @@ button.tab:hover{background:#e7ddff1a;color:#faf8ff}
 .gatebox p{margin:0;color:#cfc6e4}
 .gatebox .use{width:100%;margin-top:8px}
 #gateState{min-height:20px;color:#c9a8ff}
+
+#cleanBox{margin:0 0 14px;padding:6px 16px 14px;border-radius:12px;background:#0d071980;box-shadow:inset 0 0 0 1px #e0d4ff2e}
+#cleanBox[hidden]{display:none}
+.cleanrow{display:flex;align-items:center;gap:14px;padding:11px 0;border-bottom:1px solid #e0d4ff1f;cursor:pointer}
+.cleanrow .box{flex:none;width:22px;height:22px;border-radius:6px;box-shadow:inset 0 0 0 2px #c9a8ff90;display:grid;place-items:center;color:#140a26;font-weight:800}
+.cleanrow.on .box{background:#c9a8ff;box-shadow:none}
+.cleanrow .what{flex:1;min-width:0}
+.cleanrow .what b{display:block;font-weight:600}
+.cleanrow .what span{display:block;font-size:13.5px;color:#b9aed3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cleanrow .what em{font-style:normal;color:#ffcf7a}
+.cleanrow .big{flex:none;font-variant-numeric:tabular-nums;font-weight:600}
+.cleanfoot{display:flex;align-items:center;gap:12px;padding-top:12px}
+.cleanfoot span{flex:1;color:#cfc6e4}
+.ghost.danger:not(:disabled){color:#ffb4a8;box-shadow:inset 0 0 0 1px #ff8a7a90}
+.ghost.danger.sure{background:#ff6b5a;color:#1b0703;box-shadow:none}
+.ghost:disabled{opacity:.45;cursor:not-allowed}
+
+.lang{position:relative}
+#langNow{width:54px}
+#langMenu{position:absolute;top:50px;right:0;z-index:70;width:210px;padding:6px;border-radius:12px;background:#1a0f33;box-shadow:inset 0 0 0 1px #e6dcff40,0 18px 50px #000a;display:grid;grid-template-columns:1fr;gap:2px}
+#langMenu[hidden]{display:none}
+#langMenu button{width:auto;height:36px;padding:0 12px;text-align:left;border-radius:8px;font-size:15px;font-weight:550}
+#langMenu button:hover{background:#e7ddff1a}
+#langMenu button.on{background:linear-gradient(176deg,#fff,#cfc4e8);color:#140a26}
+#view-settings .panel{overflow-y:auto}
+#view-settings .panel>*{flex-shrink:0}

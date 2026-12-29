@@ -27,6 +27,8 @@ h1{margin:18px 0 10px;font-size:clamp(40px,7vw,72px);line-height:1.05;font-weigh
 .lead{max-width:680px;margin:0 auto;font-size:20px;color:#cfc6e4}
 .soon{display:inline-flex;align-items:center;gap:10px;margin-top:28px;height:56px;padding:0 26px;border-radius:14px;font-size:18px;font-weight:700;color:#140a26;background:linear-gradient(175deg,#fff,#f1ecfb 50%,#cdc3e6);box-shadow:inset 0 1px 2px #fff,0 4px 22px #0006,0 6px 40px #c9a8ff33}
 .prog{margin-top:26px;max-width:520px}.progtop{display:flex;justify-content:space-between;align-items:baseline;font-weight:600}.progtop b{font-size:34px;font-variant-numeric:tabular-nums;color:#fff}.progbar{height:10px;border-radius:6px;background:rgba(201,168,255,.16);overflow:hidden;margin:8px 0 6px}#progFill{height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,#8b5cff,#e9dcff);transition:width 1.2s ease}
+.beta{display:inline-flex;align-items:center;margin-top:22px;height:52px;padding:0 24px;border-radius:14px;font-size:17px;font-weight:700;color:#fff;text-decoration:none;background:linear-gradient(175deg,#8b5cff,#5b3fb0);box-shadow:0 6px 30px #8b5cff66}.beta:hover{filter:brightness(1.12)}
+.lang{position:relative}#langNow{min-width:54px}#langMenu{position:absolute;top:46px;right:0;z-index:5;width:210px;padding:6px;border-radius:12px;background:#1a0f33;box-shadow:0 0 0 1px #e6dcff40,0 18px 50px #000a;display:grid;gap:2px}#langMenu[hidden]{display:none}#langMenu button{all:unset;box-sizing:border-box;cursor:pointer;height:36px;padding:0 12px;border-radius:8px;font-size:15px;color:#f1ecfb;display:flex;align-items:center}#langMenu button:hover{background:#e7ddff1a}#langMenu button[aria-checked=true]{background:linear-gradient(176deg,#fff,#cfc4e8);color:#140a26}
 .soon i{width:10px;height:10px;border-radius:50%;background:#8b5cff;box-shadow:0 0 10px #8b5cff}
 .small{margin-top:14px;font-size:14.5px;color:#a79dc0}
 .glass{background:linear-gradient(145deg,#e6daff15,transparent 74%,#d6caff19),rgb(20 11 38/.66);border:1.25px solid #e6dcff4a;border-radius:20px;box-shadow:inset 0 1px 4px #e9dcff38,0 8px 34px #0004}
@@ -52,7 +54,7 @@ footer{margin:72px 0 40px;padding-top:22px;border-top:1px solid #e0d4ff2e;font-s
 <header>
 <img src="logo.png" width="38" height="38" alt="">
 <span class="name">Mirage</span>
-<div class="lang" role="group" aria-label="Langue / Language"><button id="fr" aria-pressed="true">FR</button><button id="en" aria-pressed="false">EN</button></div>
+<div class="lang"><button id="langNow" aria-haspopup="menu" aria-expanded="false" aria-label="Langue / Language"></button><div id="langMenu" role="menu" hidden></div></div>
 <a class="gh" href="https://github.com/felicienradio/mirage-launcher">GitHub</a>
 </header>
 <main>
@@ -62,6 +64,8 @@ footer{margin:72px 0 40px;padding-top:22px;border-top:1px solid #e0d4ff2e;font-s
 <p class="lead" data-t="lead"></p>
 <div class="soon"><i></i><span data-t="soon"></span></div>
 <p class="small" data-t="soonText"></p>
+<a class="beta" href="https://vi.felicien.xyz/beta" data-t="betaGo"></a>
+<p class="small" data-t="betaText"></p>
 <div class="prog" id="prog" hidden><div class="progtop"><span data-t="progress"></span><b id="progN"></b></div><div class="progbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="progBar"><div id="progFill"></div></div><p class="small" data-t="progressText"></p></div>
 </section>
 <p class="glass notice" data-t="notice"></p>
@@ -85,10 +89,22 @@ footer{margin:72px 0 40px;padding-top:22px;border-top:1px solid #e0d4ff2e;font-s
 </main>
 <footer data-t="foot"></footer>
 </div>
+<script>window.SITE = {};</script>
+<script src="locales/de.js"></script>
+<script src="locales/es.js"></script>
+<script src="locales/it.js"></script>
+<script src="locales/pl.js"></script>
+<script src="locales/pt-BR.js"></script>
+<script src="locales/ru.js"></script>
+<script src="locales/tr.js"></script>
+<script src="locales/cs.js"></script>
+<script src="locales/zh-CN.js"></script>
+<script src="locales/zh-TW.js"></script>
 <script>
 const T = {
   fr: {
     lead: 'Un launcher libre pour lancer ta propre copie du jeu avec le moteur Mirage, en solo et en multijoueur.',
+    betaGo: 'Demander à être bêta-testeur', betaText: 'Tu te connectes avec Discord, ta demande part chez nous, et on te répond sur cette même page.',
     progress: 'Avancement de Mirage', progressText: 'Du premier lancement au launcher complet : moteur, solo, multijoueur.',
     soon: 'Bientôt disponible', soonText: 'Mirage est en cours d’essai. Le téléchargement arrivera ici.',
     notice: '<b>Mirage ne fournit pas le jeu.</b> Il ne contient, ne télécharge et ne partage aucun fichier du jeu. Il faut déjà avoir le jeu : Mirage est seulement un logiciel qui le lance.',
@@ -107,6 +123,7 @@ const T = {
   },
   en: {
     lead: 'A free launcher to start your own copy of the game with the Mirage engine, solo and multiplayer.',
+    betaGo: 'Ask to be a beta tester', betaText: 'You sign in with Discord, your request reaches us, and the answer shows on that same page.',
     progress: 'Mirage progress', progressText: 'From the first launch to the full launcher: engine, single player, multiplayer.',
     soon: 'Coming soon', soonText: 'Mirage is being tested. The download will appear here.',
     notice: '<b>Mirage does not provide the game.</b> It does not contain, download or share any game file. You must already own the game: Mirage is only software that starts it.',
@@ -124,15 +141,29 @@ const T = {
     foot: 'Mirage Launcher is an independent project, not affiliated with the game’s publisher. It distributes no game files.'
   }
 };
+const LANGS = [['fr', 'Français'], ['en', 'English'], ['de', 'Deutsch'], ['es', 'Español'], ['it', 'Italiano'], ['pl', 'Polski'], ['pt-BR', 'Português (Brasil)'], ['ru', 'Русский'], ['tr', 'Türkçe'], ['cs', 'Čeština'], ['zh-CN', '简体中文'], ['zh-TW', '繁體中文']];
+const menu = document.getElementById('langMenu'), now = document.getElementById('langNow');
 function show(lang) {
+  const text = (k) => (T[lang] || window.SITE[lang] || {})[k] ?? T.en[k];
   document.documentElement.lang = lang;
-  document.querySelectorAll('[data-t]').forEach((el) => { el.innerHTML = T[lang][el.dataset.t]; });
-  document.querySelectorAll('[data-alt]').forEach((el) => { el.alt = T[lang][el.dataset.alt]; });
-  for (const l of ['fr', 'en']) document.getElementById(l).setAttribute('aria-pressed', l === lang);
+  document.querySelectorAll('[data-t]').forEach((el) => { el.innerHTML = text(el.dataset.t); });
+  document.querySelectorAll('[data-alt]').forEach((el) => { el.alt = text(el.dataset.alt); });
+  now.textContent = lang.slice(0, 2).toUpperCase();
+  menu.querySelectorAll('button').forEach((b) => b.setAttribute('aria-checked', b.dataset.lang === lang));
+  try { localStorage.setItem('lang', lang); } catch (e) { /* rien */ }
 }
-document.getElementById('fr').onclick = () => show('fr');
-document.getElementById('en').onclick = () => show('en');
-show((navigator.language || 'fr').toLowerCase().startsWith('fr') ? 'fr' : 'en');
+for (const [code, name] of LANGS) {
+  const b = document.createElement('button'); b.dataset.lang = code; b.textContent = name; b.setAttribute('role', 'menuitemradio');
+  b.onclick = () => { menu.hidden = true; show(code); };
+  menu.append(b);
+}
+now.onclick = (e) => { e.stopPropagation(); menu.hidden = !menu.hidden; now.setAttribute('aria-expanded', !menu.hidden); };
+document.addEventListener('click', () => { menu.hidden = true; });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') menu.hidden = true; });
+let first = null; try { first = localStorage.getItem('lang'); } catch (e) { /* rien */ }
+const want = (navigator.language || 'en').toLowerCase();
+const known = (c) => LANGS.some(([code]) => code === c);
+show(known(first) ? first : (LANGS.find(([code]) => want === code.toLowerCase()) || LANGS.find(([code]) => want.slice(0, 2) === code.slice(0, 2).toLowerCase()) || ['en'])[0]);
 fetch('https://vi.felicien.xyz/v1/progress').then((r) => r.ok ? r.json() : null).then((p) => {
   if (!p || typeof p.percent !== 'number') return;
   const n = Math.round(p.percent * 10) / 10;

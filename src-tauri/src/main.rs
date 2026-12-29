@@ -10,6 +10,7 @@ mod adopt;
 mod engine;
 mod journal;
 mod account;
+mod clean;
 mod mp;
 mod update;
 mod options;
@@ -170,6 +171,45 @@ struct Status {
     send_logs: bool,
 }
 
+/// Ce que Mirage utilise et que le nettoyage ne touche jamais : son dossier, celui du moteur, celui du jeu.
+fn clean_kept() -> Vec<PathBuf> {
+    let cfg = load_config();
+    let mut kept = vec![config_path().parent().map(Path::to_path_buf).unwrap_or_default(), native_dir(&cfg)];
+    if !cfg.game_dir.is_empty() {
+        kept.push(PathBuf::from(&cfg.game_dir));
+    }
+    kept
+}
+
+#[tauri::command(async)]
+fn clean_scan() -> Vec<clean::Found> {
+    clean::scan(&clean_kept())
+}
+
+#[derive(Serialize)]
+struct Cleaned {
+    freed: u64,
+    failed: Vec<String>,
+}
+
+/// Supprime pour de bon les anciens dossiers cochés et confirmés par le joueur.
+#[tauri::command(async)]
+fn clean_delete(ids: Vec<String>) -> Result<Cleaned, String> {
+    if RUNNING.load(Ordering::SeqCst) {
+        return Err("busy".into());
+    }
+    let (freed, failed) = clean::delete(&ids, &clean_kept());
+    journal::log("info", &format!("nettoyage: {} dossier(s) demandé(s), {} Mo libérés, {} échec(s)", ids.len(), freed / 1_048_576, failed.len()));
+    Ok(Cleaned { freed, failed })
+}
+
+/// La connexion Discord est en panne du côté du panel : le joueur peut jouer sans compte jusqu'à la fermeture de Mirage.
+static LOGIN_DOWN: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+
+fn may_play() -> bool {
+    !load_config().account_token.is_empty() || LOGIN_DOWN.load(Ordering::SeqCst)
+}
+
 #[derive(Serialize)]
 struct Account {
     signed: bool,
@@ -218,6 +258,11 @@ fn account_login() -> Result<Account, String> {
             Ok(account::Poll::Waiting) | Err(_) => {}
             Ok(account::Poll::Refused(why)) => {
                 journal::log("warn", &format!("compte: connexion refusée ({why})"));
+                if why == "discord" {
+                    // (Le panel n'a pas pu parler à Discord : ce n'est pas la faute du joueur, il n'est pas bloqué.)
+                    LOGIN_DOWN.store(true, Ordering::SeqCst);
+                    return Err("login_down".into());
+                }
                 return Err(if why == "banni" { "login_banned".into() } else { "login_refused".into() });
             }
             Ok(account::Poll::Done(token, user)) => {
@@ -268,7 +313,7 @@ fn status() -> Status {
 #[tauri::command]
 fn set_lang(lang: String) -> Result<(), String> {
     let mut cfg = load_config();
-    cfg.lang = if lang == "en" { "en".into() } else { "fr".into() };
+    cfg.lang = if ["en", "de", "es", "it", "pl", "pt-BR", "ru", "tr", "cs", "zh-CN", "zh-TW"].contains(&lang.as_str()) { lang } else { "fr".into() };
     save_config(&cfg)
 }
 
@@ -673,7 +718,7 @@ struct Ended {
 /// Lance le jeu du joueur avec Suspect Native, range Mirage dans la zone de notification et le rouvre à la fin.
 #[tauri::command(async)]
 fn play(app: AppHandle) -> Result<(), String> {
-    if load_config().account_token.is_empty() {
+    if !may_play() {
         return Err("login".into());
     }
     use std::os::windows::process::CommandExt;
@@ -957,7 +1002,7 @@ fn vimp_config(program: &Path, key: &str, value: &str) -> Result<(), String> {
 /// le temps de la partie : le multijoueur joue dans sa propre partie, « Multijoueur ».
 #[tauri::command(async)]
 fn mp_join(app: AppHandle, address: String, password: String, name: String) -> Result<(), String> {
-    if load_config().account_token.is_empty() {
+    if !may_play() {
         return Err("login".into());
     }
     use std::os::windows::process::CommandExt;
@@ -1193,7 +1238,7 @@ fn main() {
             .build(app)?;
             Ok(())
         })
-        .invoke_handler(tauri::generate_handler![account_get, account_login, account_logout, self_update, play_now, mp_get, mp_servers, mp_join, status, set_lang, pick_folder, window_action, play, engine_update, saves_list, saves_change, set_send_logs, home_images, options_get, options_set, launch_get, launch_set, keys_get, keys_set, overlay_get, overlay_set, set_engine])
+        .invoke_handler(tauri::generate_handler![clean_scan, clean_delete, account_get, account_login, account_logout, self_update, play_now, mp_get, mp_servers, mp_join, status, set_lang, pick_folder, window_action, play, engine_update, saves_list, saves_change, set_send_logs, home_images, options_get, options_set, launch_get, launch_set, keys_get, keys_set, overlay_get, overlay_set, set_engine])
         .run(tauri::generate_context!())
         .expect("Mirage n'a pas pu démarrer");
 }

@@ -35,7 +35,9 @@ const TEXT = {
     never: 'Aucune', minutes: ' min', play: 'Jouer', setup: 'Ouvrir les réglages', launching: 'Lancement',
     noGame: 'Mirage lance ta copie du jeu. Il ne fournit pas le jeu.',
     goTitleMp: 'Connexion au serveur', pipesDone: '{a} pipelines sur {b}', pipesLeft: 'il en reste {n}', left: 'encore environ {t}', leftSoon: 'moins d’une minute', presetAzerty: 'Tout régler · AZERTY', presetQwerty: 'Tout régler · QWERTY', lmb: 'Clic gauche sans arme', lmbOff: 'Gâchette (d’origine)', lmbX: 'Coup de poing', lmbB: 'S’accroupir', lmbBoth: 'Coup de poing + gâchette',
-    gateTitle: 'Connecte-toi pour jouer', gateText: 'Mirage a besoin de ton compte Discord : il sert à tes statistiques, à tes journaux et au multijoueur.', gateGo: 'Se connecter avec Discord', gateNote: 'La connexion se fait dans ton navigateur. Mirage ne voit jamais ton mot de passe.', gateQuit: 'Quitter', gateWait: 'Termine la connexion dans ton navigateur…', gateCheck: 'Vérification du compte…', accTitle: 'Compte Discord', accIn: 'Connecté : {n}', accOut: 'Se déconnecter', err_login: 'Connecte-toi avec Discord pour jouer.', err_login_refused: 'La connexion a été annulée. Réessaie.', err_login_banned: 'Ce compte Discord ne peut pas utiliser Mirage.', err_login_timeout: 'La connexion a pris trop de temps. Réessaie.', err_login_browser: 'Le navigateur ne s’est pas ouvert.',
+    language: 'Langue',
+    cleanTitle: 'Nettoyage', cleanIdle: 'Cherche les anciens moteurs (VODKA, LARP, VIctory, Suspect…), leurs pipelines et leurs shaders pour libérer de la place. Mirage et son moteur ne sont jamais touchés.', cleanScan: 'Chercher', cleanBusy: 'Recherche en cours…', cleanNone: 'Rien à nettoyer : il n’y a que Mirage sur ce PC.', cleanFound: '{n} ancien(s) dossier(s) trouvé(s), {s} en tout. Coche ce que tu veux supprimer.', cleanSaves: 'Contient des sauvegardes : elles seront supprimées aussi.', cleanSum: '{s} à libérer', cleanGo: 'Supprimer', cleanSure: 'Confirmer : supprimer {s} pour de bon', cleanCancel: 'Annuler', cleanDoing: 'Suppression…', cleanDone: '{s} libérés.', cleanFail: 'Pas pu tout supprimer (un programme est peut-être ouvert) : ', err_busy: 'Ferme le jeu avant de nettoyer.',
+    gateTitle: 'Connecte-toi pour jouer', gateText: 'Mirage a besoin de ton compte Discord : il sert à tes statistiques, à tes journaux et au multijoueur.', gateGo: 'Se connecter avec Discord', gateNote: 'La connexion se fait dans ton navigateur. Mirage ne voit jamais ton mot de passe.', gateQuit: 'Quitter', gateWait: 'Termine la connexion dans ton navigateur…', gateCheck: 'Vérification du compte…', accTitle: 'Compte Discord', accIn: 'Connecté : {n}', accOut: 'Se déconnecter', err_login: 'Connecte-toi avec Discord pour jouer.', err_login_refused: 'La connexion a été annulée. Réessaie.', err_login_banned: 'Ce compte Discord ne peut pas utiliser Mirage.', err_login_timeout: 'La connexion a pris trop de temps. Réessaie.', err_login_browser: 'Le navigateur ne s’est pas ouvert.', err_login_down: 'Discord ne répond pas pour l’instant. Tu peux jouer cette fois ; Mirage te redemandera au prochain lancement.',
     goTitle: 'Le jeu se lance', goText: 'Mirage se range dans la zone de notification, près de l’horloge, et revient quand tu quittes le jeu.',
     gameFolder: 'Dossier du jeu', engineFolder: 'Dossier de Suspect Native', choose: 'Choisir', notSet: 'Aucun dossier choisi',
     disclaimer: 'Mirage ne contient, ne télécharge et ne partage aucun fichier du jeu. Il faut déjà avoir le jeu.',
@@ -79,7 +81,9 @@ const TEXT = {
     never: 'None', minutes: ' min', play: 'Play', setup: 'Open settings', launching: 'Starting',
     noGame: 'Mirage launches your copy of the game. It does not provide the game.',
     goTitleMp: 'Joining the server', pipesDone: '{a} of {b} pipelines', pipesLeft: '{n} left', left: 'about {t} left', leftSoon: 'less than a minute', presetAzerty: 'Set everything · AZERTY', presetQwerty: 'Set everything · QWERTY', lmb: 'Left click when unarmed', lmbOff: 'Trigger (original)', lmbX: 'Punch', lmbB: 'Crouch', lmbBoth: 'Punch + trigger',
-    gateTitle: 'Sign in to play', gateText: 'Mirage needs your Discord account: it is used for your stats, your logs and multiplayer.', gateGo: 'Sign in with Discord', gateNote: 'You sign in in your browser. Mirage never sees your password.', gateQuit: 'Quit', gateWait: 'Finish signing in in your browser…', gateCheck: 'Checking the account…', accTitle: 'Discord account', accIn: 'Signed in: {n}', accOut: 'Sign out', err_login: 'Sign in with Discord to play.', err_login_refused: 'Sign-in was cancelled. Try again.', err_login_banned: 'This Discord account cannot use Mirage.', err_login_timeout: 'Sign-in took too long. Try again.', err_login_browser: 'The browser did not open.',
+    language: 'Language',
+    cleanTitle: 'Clean up', cleanIdle: 'Looks for old engines (VODKA, LARP, VIctory, Suspect…), their pipelines and shaders to free space. Mirage and its engine are never touched.', cleanScan: 'Search', cleanBusy: 'Searching…', cleanNone: 'Nothing to clean: only Mirage is on this PC.', cleanFound: '{n} old folder(s) found, {s} in total. Tick what you want to delete.', cleanSaves: 'Contains saves: they will be deleted too.', cleanSum: '{s} to free', cleanGo: 'Delete', cleanSure: 'Confirm: delete {s} for good', cleanCancel: 'Cancel', cleanDoing: 'Deleting…', cleanDone: '{s} freed.', cleanFail: 'Could not delete everything (a program may be open): ', err_busy: 'Close the game before cleaning.',
+    gateTitle: 'Sign in to play', gateText: 'Mirage needs your Discord account: it is used for your stats, your logs and multiplayer.', gateGo: 'Sign in with Discord', gateNote: 'You sign in in your browser. Mirage never sees your password.', gateQuit: 'Quit', gateWait: 'Finish signing in in your browser…', gateCheck: 'Checking the account…', accTitle: 'Discord account', accIn: 'Signed in: {n}', accOut: 'Sign out', err_login: 'Sign in with Discord to play.', err_login_refused: 'Sign-in was cancelled. Try again.', err_login_banned: 'This Discord account cannot use Mirage.', err_login_timeout: 'Sign-in took too long. Try again.', err_login_browser: 'The browser did not open.', err_login_down: 'Discord is not answering right now. You can play this time; Mirage will ask again next start.',
     goTitle: 'The game is starting', goText: 'Mirage goes to the notification area, next to the clock, and comes back when you quit the game.',
     gameFolder: 'Game folder', engineFolder: 'Suspect Native folder', choose: 'Choose', notSet: 'No folder chosen',
     disclaimer: 'Mirage does not contain, download or share any game file. You must already have the game.',
@@ -101,28 +105,34 @@ const SHOTS = ['linear-gradient(160deg,#b08cff,#6a3fd0 55%,#150b38)', 'linear-gr
 let images = [], optValues = {}, launch = null, launchChoices = { console: '', input: 'keys' }, keyValues = {}, waiting = null, overlay = {}, sure = '', mpServers = [], mpLoaded = false, mpGoing = false, selfUp = { phase: 'none', version: '', percent: 0 }, optCat = 'picture', optFind = '';
 const shot = (id) => { const n = Number(id.slice(1)); return images.length ? `url("${images[n % images.length]}")` : SHOTS[n % SHOTS.length]; };
 const duration = (secs) => !secs ? t('never') : secs < 3600 ? Math.max(1, Math.round(secs / 60)) + t('minutes') : Math.floor(secs / 3600) + t('hours') + String(Math.floor(secs % 3600 / 60)).padStart(2, '0');
-const day = (secs) => secs ? new Date(secs * 1000).toLocaleDateString(lang === 'en' ? 'en-GB' : 'fr-FR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }) : t('never');
+const day = (secs) => secs ? new Date(secs * 1000).toLocaleDateString(lang === 'en' ? 'en-GB' : lang, { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }) : t('never');
 const slotsText = (n) => !n ? t('empty') : n + (n > 1 ? t('slotsWord') : t('slotWord'));
-const t = (key) => TEXT[lang][key] ?? key;
+// Les langues de Mirage : celles du moteur. Le français et l'anglais sont ici ; les autres dans `locales/<code>.js`.
+const LANGS = [['fr', 'Français'], ['en', 'English'], ['de', 'Deutsch'], ['es', 'Español'], ['it', 'Italiano'], ['pl', 'Polski'], ['pt-BR', 'Português (Brasil)'], ['ru', 'Русский'], ['tr', 'Türkçe'], ['cs', 'Čeština'], ['zh-CN', '简体中文'], ['zh-TW', '繁體中文']];
+const LOC = () => (window.LOCALES || {})[lang] || {};
+const t = (key) => (TEXT[lang] || {})[key] ?? (LOC().text || {})[key] ?? TEXT.en[key] ?? key;
+const french = () => lang === 'fr';
+// Le nom d'une option ou d'une touche dans la langue choisie (à défaut, en anglais).
+const named = (kind, x) => lang === 'fr' ? x.fr : (LOC()[kind] || {})[x.key] ?? x.en;
 
 function explain(error) {
   const text = String(error);
-  for (const k of ['login_refused', 'login_banned', 'login_timeout', 'login_browser', 'login']) if (text.startsWith(k)) return t('err_' + k);
+  if (text === 'busy') return t('err_busy');
+  for (const k of ['login_down', 'login_refused', 'login_banned', 'login_timeout', 'login_browser', 'login']) if (text.startsWith(k)) return t('err_' + k);
   if (text.startsWith('start_failed')) return t('err_start') + text.slice(13);
   if (text.startsWith('no_engine:')) return t('err_engine');
-  return TEXT[lang]['err_' + text] ?? text;
+  return t('err_' + text) === 'err_' + text ? text : t('err_' + text);
 }
 
 function render() {
   document.documentElement.lang = lang;
+  queueMicrotask(() => { if (cleanLang !== lang) { cleanLang = lang; cleanNote = cleanFound.length ? t('cleanFound').replace('{n}', cleanFound.length).replace('{s}', sizeText(cleanFound.reduce((a, f) => a + f.bytes, 0))) : ''; } renderClean(); renderAccount(); });
   document.querySelectorAll('[data-t]').forEach((el) => { el.textContent = t(el.dataset.t); });
   document.querySelectorAll('[data-title]').forEach((el) => { el.title = t(el.dataset.title); });
   document.querySelectorAll('[data-ph]').forEach((el) => { el.placeholder = t(el.dataset.ph); el.setAttribute('aria-label', t(el.dataset.ph)); });
   document.querySelectorAll('[data-aria]').forEach((el) => { el.setAttribute('aria-label', t(el.dataset.aria)); });
-  $('fr').className = lang === 'fr' ? 'on' : '';
-  $('en').className = lang === 'en' ? 'on' : '';
-  $('fr').setAttribute('aria-pressed', lang === 'fr');
-  $('en').setAttribute('aria-pressed', lang === 'en');
+  $('langNow').textContent = lang.slice(0, 2).toUpperCase();
+  document.querySelectorAll('#langMenu button').forEach((b) => { b.classList.toggle('on', b.dataset.lang === lang); b.setAttribute('aria-checked', b.dataset.lang === lang); });
   $('modeMulti').addEventListener('click', () => { view = 'mp'; render(); loadMp(); });
 document.querySelectorAll('button.tab').forEach((el) => el.classList.toggle('on', el.dataset.view === view));
   $('view-play').hidden = view !== 'play';
@@ -180,7 +190,7 @@ function remaining(step) {
 }
 function renderLaunch() {
   const step = launch && launch.stage !== 'playing' ? launch : null;
-  const count = (n) => Number(n).toLocaleString(lang === 'en' ? 'en-US' : 'fr-FR');
+  const count = (n) => Number(n).toLocaleString(lang);
   $('goTitle').textContent = t(mpGoing ? 'goTitleMp' : 'goTitle');
   $('goStep').textContent = !step ? t(mpGoing ? 'mpStarting' : 'stepWait') : (step.stage === 'vimp' ? t('mpGet') : step.stage === 'pipelines' ? t('stepPipelines') : t('stepPrograms')) + (step.parts > 1 ? ' · ' + step.part + t('stepOf') + step.parts : '') + ' · ' + Math.floor(step.percent) + ' %';
   const more = [];
@@ -277,7 +287,7 @@ function renderOptions() {
     }) });
   }
   for (const o of OPTIONS) {
-    const name = lang === 'en' ? o.en : o.fr;
+    const name = named('options', o);
     all.push({ cat: o.group, name, key: o.key, make: () => optCard('o_' + o.key, name, o.about, o.when === 'Now' ? '' : o.when === 'Start' ? t('optStart') : t('optReset'), [['default', t('optDefault')], ...o.choices.map((c) => [c, c])], optValues[o.key] ?? 'default', async (v) => {
       $('optError').textContent = '';
       try { await invoke('options_set', { key: o.key, value: v }); optValues[o.key] = v; keep(); return true; } catch (error) { return fail(error); }
@@ -353,7 +363,7 @@ function renderKeys(force) {
     nodes.push(heading(t('k_' + group)));
     for (const c of CONTROLS.filter((x) => x.group === group)) {
       const row = document.createElement('div'); row.className = 'opt';
-      const name = document.createElement('label'); name.textContent = lang === 'en' ? c.en : c.fr;
+      const name = document.createElement('label'); name.textContent = named('controls', c);
       const cap = document.createElement('button'); cap.type = 'button'; const value = keyOf(c);
       cap.className = 'keycap' + (waiting === c.key ? ' wait' : !value || value.toLowerCase() === 'none' ? ' none' : '');
       cap.textContent = waiting === c.key ? t('keyWait') : shown(value); cap.setAttribute('aria-label', name.textContent + ' : ' + cap.textContent);
@@ -405,7 +415,7 @@ function renderSaves() {
   $('dTime').textContent = duration(cur.play_secs);
   $('dLast').textContent = day(cur.last_played);
   $('dSlots').textContent = slotsText(cur.slots);
-  $('dSize').textContent = (cur.bytes / 1048576).toFixed(1).replace('.', lang === 'en' ? '.' : ',') + (lang === 'en' ? ' MB' : ' Mo');
+  $('dSize').textContent = Number((cur.bytes / 1048576).toFixed(1)).toLocaleString(lang) + (french() ? ' Mo' : ' MB');
   $('dUse').textContent = cur.active ? t('isActive') : t('useThis');
   $('dUse').disabled = cur.active || busy || (st && st.running);
   $('dDel').textContent = sure === cur.id ? t('delSure') : t('del');
@@ -471,9 +481,54 @@ $('mpJoin').addEventListener('click', async () => {
   renderMp();
 });
 
+// ---- Nettoyage : anciens moteurs et leurs fichiers. Rien ne part sans être coché puis confirmé.
+let cleanFound = [], cleanPicked = new Set(), cleanSure = false, cleanNote = '', cleanLang = '';
+function sizeText(bytes) {
+  const gb = bytes / 1073741824;
+  const n = Number(gb >= 1 ? gb.toFixed(1) : (bytes / 1048576).toFixed(0)).toLocaleString(lang);
+  return n + ' ' + (gb >= 1 ? (french() ? 'Go' : 'GB') : (french() ? 'Mo' : 'MB'));
+}
+function renderClean() {
+  const total = cleanFound.filter((f) => cleanPicked.has(f.id)).reduce((a, f) => a + f.bytes, 0);
+  $('cleanText').textContent = cleanNote || t('cleanIdle');
+  $('cleanBox').hidden = !cleanFound.length;
+  const list = $('cleanList'); list.textContent = '';
+  for (const f of cleanFound) {
+    const row = document.createElement('div'); row.className = 'cleanrow' + (cleanPicked.has(f.id) ? ' on' : ''); row.setAttribute('role', 'checkbox'); row.setAttribute('aria-checked', cleanPicked.has(f.id)); row.tabIndex = 0;
+    const box = document.createElement('div'); box.className = 'box'; box.textContent = cleanPicked.has(f.id) ? '✓' : '';
+    const what = document.createElement('div'); what.className = 'what';
+    const b = document.createElement('b'); b.textContent = f.name; const p = document.createElement('span'); p.textContent = f.path; what.append(b, p);
+    if (f.saves) { const w = document.createElement('span'); const em = document.createElement('em'); em.textContent = t('cleanSaves'); w.append(em); what.append(w); }
+    const big = document.createElement('div'); big.className = 'big'; big.textContent = sizeText(f.bytes);
+    row.append(box, what, big);
+    const flip = () => { cleanPicked.has(f.id) ? cleanPicked.delete(f.id) : cleanPicked.add(f.id); cleanSure = false; renderClean(); };
+    row.addEventListener('click', flip); row.addEventListener('keydown', (e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); flip(); } });
+    list.append(row);
+  }
+  $('cleanSum').textContent = cleanPicked.size ? t('cleanSum').replace('{s}', sizeText(total)) : '';
+  $('cleanGo').textContent = cleanSure ? t('cleanSure').replace('{s}', sizeText(total)) : t('cleanGo');
+  $('cleanGo').classList.toggle('sure', cleanSure); $('cleanGo').disabled = !cleanPicked.size; $('cleanCancel').hidden = !cleanSure;
+}
+async function cleanScan() {
+  cleanFound = []; cleanPicked = new Set(); cleanSure = false; cleanNote = t('cleanBusy'); renderClean(); $('cleanScan').disabled = true;
+  try { cleanFound = await invoke('clean_scan'); } catch (error) { cleanFound = []; }
+  $('cleanScan').disabled = false;
+  cleanNote = cleanFound.length ? t('cleanFound').replace('{n}', cleanFound.length).replace('{s}', sizeText(cleanFound.reduce((a, f) => a + f.bytes, 0))) : t('cleanNone');
+  renderClean();
+}
+$('cleanScan').addEventListener('click', cleanScan);
+$('cleanCancel').addEventListener('click', () => { cleanSure = false; renderClean(); });
+$('cleanGo').addEventListener('click', async () => {
+  if (!cleanSure) { cleanSure = true; renderClean(); return; }
+  const ids = [...cleanPicked]; cleanSure = false; cleanNote = t('cleanDoing'); $('cleanGo').disabled = true; $('cleanText').textContent = cleanNote;
+  let note;
+  try { const r = await invoke('clean_delete', { ids }); note = t('cleanDone').replace('{s}', sizeText(r.freed)) + (r.failed.length ? ' ' + t('cleanFail') + r.failed.join(' · ') : ''); } catch (error) { note = explain(error); }
+  await cleanScan(); cleanNote = note + (cleanFound.length ? '' : ' ' + t('cleanNone')); renderClean();
+});
+
 let account = { signed: false, name: '', avatar: '' };
 function renderAccount() {
-  $('gate').hidden = account.signed;
+  $('gate').hidden = account.signed || account.pass === true;
   $('accText').textContent = account.signed ? t('accIn').replace('{n}', account.name || 'Discord') : '';
 }
 async function loadAccount() {
@@ -484,7 +539,7 @@ async function loadAccount() {
 }
 $('gateGo').addEventListener('click', async () => {
   $('gateGo').disabled = true; $('gateState').textContent = t('gateWait');
-  try { account = await invoke('account_login'); $('gateState').textContent = ''; } catch (error) { $('gateState').textContent = explain(error); }
+  try { account = await invoke('account_login'); $('gateState').textContent = ''; } catch (error) { $('gateState').textContent = explain(error); if (String(error).startsWith('login_down')) { $('setError').textContent = explain(error); account = { signed: false, pass: true, name: '', avatar: '' }; } }
   $('gateGo').disabled = false; renderAccount();
 });
 $('gateQuit').addEventListener('click', () => invoke('window_action', { action: 'close' }).catch(() => window.close()));
@@ -494,7 +549,7 @@ async function refresh() {
   st = await invoke('status');
   await loadSaves();
   try { optValues = await invoke('options_get'); launchChoices = await invoke('launch_get'); overlay = await invoke('overlay_get'); keyValues = await invoke('keys_get'); } catch { optValues = {}; }
-  if (st.lang === 'en' || st.lang === 'fr') lang = st.lang;
+  if (LANGS.some(([code]) => code === st.lang)) lang = st.lang;
   render();
 }
 
@@ -526,8 +581,14 @@ async function pick(kind) {
 }
 
 document.querySelectorAll('button.tab').forEach((el) => el.addEventListener('click', () => { view = el.dataset.view; render(); if (view === 'mp') loadMp(); }));
-$('fr').addEventListener('click', () => { lang = 'fr'; invoke('set_lang', { lang }); render(); });
-$('en').addEventListener('click', () => { lang = 'en'; invoke('set_lang', { lang }); render(); });
+for (const [code, name] of LANGS) {
+  const b = document.createElement('button'); b.dataset.lang = code; b.textContent = name; b.setAttribute('role', 'menuitemradio');
+  b.addEventListener('click', () => { lang = code; $('langMenu').hidden = true; invoke('set_lang', { lang }); render(); });
+  $('langMenu').append(b);
+}
+$('langNow').addEventListener('click', (e) => { e.stopPropagation(); $('langMenu').hidden = !$('langMenu').hidden; $('langNow').setAttribute('aria-expanded', !$('langMenu').hidden); });
+document.addEventListener('click', () => { $('langMenu').hidden = true; });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') $('langMenu').hidden = true; });
 $('min').addEventListener('click', () => invoke('window_action', { action: 'minimize' }));
 $('close').addEventListener('click', () => invoke('window_action', { action: 'close' }));
 $('play').addEventListener('click', play);

@@ -35,7 +35,7 @@
 <button class="tab" data-view="settings" data-t="navSettings"></button>
 </nav>
 <div class="right">
-<div class="lang" role="group" aria-label="Langue"><button id="fr">FR</button><button id="en">EN</button></div>
+<div class="lang"><button id="langNow" aria-haspopup="menu" aria-expanded="false" data-aria="language"></button><div id="langMenu" role="menu" hidden></div></div>
 <button class="win" id="min" data-aria="minimize"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
 <button class="win" id="close" data-aria="close"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 </div>
@@ -140,6 +140,8 @@
 <div class="set" id="engineRow"><div><div class="k" data-t="ownTitle"></div><div class="v wrap" data-t="ownText"></div></div><button class="ghost" id="engineToggle"></button></div>
 <div class="set"><div><div class="k" data-t="accTitle"></div><div class="v wrap" id="accText"></div></div><button class="ghost" id="accOut" data-t="accOut"></button></div>
 <div class="set"><div><div class="k" data-t="mirTitle"></div><div class="v wrap" id="mirText"></div></div><button class="ghost" id="mirCheck" data-t="updCheck"></button></div>
+<div class="set"><div><div class="k" data-t="cleanTitle"></div><div class="v wrap" id="cleanText"></div></div><button class="ghost" id="cleanScan" data-t="cleanScan"></button></div>
+<div id="cleanBox" hidden><div id="cleanList"></div><div class="cleanfoot"><span id="cleanSum"></span><button class="ghost" id="cleanCancel" data-t="cleanCancel" hidden></button><button class="ghost danger" id="cleanGo" disabled></button></div></div>
 <div class="set"><div><div class="k" data-t="logsTitle"></div><div class="v wrap" data-t="logsText"></div></div><button class="ghost" id="logsToggle"></button></div>
 <p class="error" id="setError" role="alert"></p>
 <div class="grow"></div>
@@ -170,6 +172,17 @@
 </div>
 <script src="options.js"></script>
 <script src="controls.js"></script>
+<script>window.LOCALES = {};</script>
+<script src="locales/de.js"></script>
+<script src="locales/es.js"></script>
+<script src="locales/it.js"></script>
+<script src="locales/pl.js"></script>
+<script src="locales/pt-BR.js"></script>
+<script src="locales/ru.js"></script>
+<script src="locales/tr.js"></script>
+<script src="locales/cs.js"></script>
+<script src="locales/zh-CN.js"></script>
+<script src="locales/zh-TW.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
