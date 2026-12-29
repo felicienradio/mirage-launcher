@@ -129,7 +129,7 @@ LOCALES['it'] = {
     stepWait: "Avvio del motore Mirage",
     stepOf: " di ",
     logsTitle: "Log tecnici",
-    logsText: "Mirage invia al suo pannello ciò che fa (apertura, motore, avvio, errori) per trovare i guasti. Nessun nome né cartella, solo un identificativo casuale.",
+    logsText: "Mirage invia al suo pannello ciò che fa (apertura, motore, avvio, errori) per trovare i guasti. Nessun nome né cartella, solo un identificativo casuale. Indica anche quando è aperto o in gioco, per contare i giocatori.",
     logsOn: "Invio attivo",
     logsOff: "Invio disattivato",
     err_no_party: "Questa partita non c’è più.",

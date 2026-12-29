@@ -49,7 +49,7 @@ SITE['cs'] = {
   q3: "Windows zobrazuje varování?",
   a3: "Může se to stát: instalátor není podepsaný. Stahuj ho jen odtud nebo z naší stránky na GitHubu, kde je uveden jeho otisk SHA-256.",
   q4: "Odesílá Mirage data?",
-  a4: "Technický záznam bez tvého jména a složek, aby se našly závady. Vypneš ho v Nastavení.",
+  a4: "Technický záznam bez tvého jména a složek, aby se našly závady. Mirage také hlásí, kdy je otevřený nebo ve hře, aby se spočítali hráči. Tohle všechno vypneš v Nastavení. Hlášení chyby odejde, jen když ho odešleš.",
   endT: "Chceš vyzkoušet betu?",
   foot: "Mirage Launcher je nezávislý projekt bez vazby na vydavatele hry. Nešíří žádné soubory hry. Kód pod licencí GPL-3.0."
 };

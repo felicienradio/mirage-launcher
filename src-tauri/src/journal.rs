@@ -79,12 +79,33 @@ fn flush() {
     }
 }
 
+/// Dit au panel que Mirage est ouvert ou en jeu, pour ses compteurs : l'identifiant au hasard, la version et la langue.
+/// Rien si le joueur garde ses journaux chez lui. Sans nouvelle depuis deux minutes et demie, le panel ne le compte plus.
+fn presence() {
+    use std::sync::atomic::Ordering::SeqCst;
+    let id = crate::bug::vi_id(&install_id());
+    let cfg = crate::load_config();
+    if cfg.keep_logs_here {
+        return;
+    }
+    let state = if crate::RUNNING.load(SeqCst) && crate::IN_GAME.load(SeqCst) { "game" } else { "launcher" };
+    let body = serde_json::json!({ "id": id, "state": state, "version": env!("CARGO_PKG_VERSION"), "lang": cfg.lang });
+    let Ok(c) = crate::engine::client() else { return };
+    let post = c.post(format!("{PANEL}/v1/presence")).header("content-type", "application/json");
+    let post = if cfg.account_token.is_empty() { post } else { post.bearer_auth(cfg.account_token) };
+    let _ = post.timeout(Duration::from_secs(20)).body(body.to_string()).send();
+}
+
 /// Note l'ouverture, puis envoie ce qui s'est écrit toutes les 15 secondes.
 pub fn start() {
     log("info", &format!("ouverture: Mirage {} sur {}", env!("CARGO_PKG_VERSION"), std::env::consts::OS));
     std::thread::spawn(|| loop {
         std::thread::sleep(Duration::from_secs(15));
         flush();
+    });
+    std::thread::spawn(|| loop {
+        presence();
+        std::thread::sleep(Duration::from_secs(60));
     });
 }
 

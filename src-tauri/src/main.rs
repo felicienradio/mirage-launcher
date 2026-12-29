@@ -40,6 +40,8 @@ const DISCORD_APP_ID: &str = "";
 const CREATE_NO_WINDOW: u32 = 0x0800_0000;
 
 static RUNNING: AtomicBool = AtomicBool::new(false);
+/// Le jeu est à l'écran (`RUNNING` compte aussi la préparation).
+static IN_GAME: AtomicBool = AtomicBool::new(false);
 /// Le multijoueur est fermé pour l'instant ; l'interface le dit aussi (`MP_OPEN` dans ui/app.js).
 const MP_OPEN: bool = false;
 static ENGINE: Mutex<()> = Mutex::new(());
@@ -710,6 +712,7 @@ fn play(app: AppHandle) -> Result<(), String> {
     if RUNNING.swap(true, Ordering::SeqCst) {
         return Err("running".into());
     }
+    IN_GAME.store(false, Ordering::SeqCst);
     journal::log("info", "jeu: moteur Mirage");
     let home = root.join("home");
     let mods = root.parent().map(|p| p.join("mods")).unwrap_or_else(|| root.join("mods"));
@@ -810,6 +813,7 @@ fn play(app: AppHandle) -> Result<(), String> {
             seen = shown.clone();
             if game && began.is_none() && still >= 2 {
                 // Le jeu est ouvert : Mirage se range dans la zone de notification.
+                IN_GAME.store(true, Ordering::SeqCst);
                 let _ = app.emit("launch", Launch { stage: "playing", ..Launch::default() });
                 if let Some(w) = app.get_webview_window("main") {
                     let _ = w.hide();
@@ -994,6 +998,7 @@ fn mp_join(app: AppHandle, address: String, password: String, name: String) -> R
     if RUNNING.swap(true, Ordering::SeqCst) {
         return Err("running".into());
     }
+    IN_GAME.store(false, Ordering::SeqCst);
     let free = |e: String| {
         RUNNING.store(false, Ordering::SeqCst);
         e
@@ -1137,6 +1142,7 @@ fn mp_join(app: AppHandle, address: String, password: String, name: String) -> R
             still = if shown == seen { still + 1 } else { 0 };
             seen = shown.clone();
             if game && began.is_none() && still >= 2 {
+                IN_GAME.store(true, Ordering::SeqCst);
                 let _ = app.emit("launch", Launch { stage: "playing", ..Launch::default() });
                 if let Some(w) = app.get_webview_window("main") {
                     let _ = w.hide();

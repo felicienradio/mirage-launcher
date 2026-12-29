@@ -49,7 +49,7 @@ Mirage lance le jeu avec le moteur Mirage : Suspect Native (GPL-3.0-or-later) av
 
 ## Journaux
 
-Mirage note ce qu'il fait (ouverture, moteur, lancement du jeu, erreurs) dans `%LOCALAPPDATA%\\Mirage\\mirage.log` et l'envoie au panel du projet pour trouver les pannes. Il n'y a ni nom ni dossier du joueur dedans, seulement un identifiant au hasard de l'installation. L'envoi se coupe dans Réglages.
+Mirage note ce qu'il fait (ouverture, moteur, lancement du jeu, erreurs) dans `%LOCALAPPDATA%\\Mirage\\mirage.log` et l'envoie au panel du projet pour trouver les pannes. Il n'y a ni nom ni dossier du joueur dedans, seulement un identifiant au hasard de l'installation. L'envoi se coupe dans Réglages. Mirage dit aussi, une fois par minute, s’il est ouvert ou en jeu (identifiant au hasard, version, langue, et compte Discord si on est connecté), pour compter les joueurs. Le même bouton coupe les deux.
 
 ## Compiler
 

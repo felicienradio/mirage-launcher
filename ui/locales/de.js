@@ -36,7 +36,7 @@ LOCALES['de'] = {
     optFind: "Einstellung suchen", optNone: "Keine Einstellung mit diesem Namen.", optResetPage: "Seite zurücksetzen",
     playNow: "Jetzt spielen", stepPrograms: "Spiel wird vorbereitet", stepPipelines: "Pipelines werden kompiliert", stepWait: "Mirage-Engine startet", stepOf: " von ",
     logsTitle: "Technische Protokolle",
-    logsText: "Mirage sendet an sein Panel, was es tut (Öffnen, Engine, Start, Fehler), um Probleme zu finden. Keine Namen oder Ordner, nur eine zufällige Kennung.",
+    logsText: "Mirage sendet an sein Panel, was es tut (Öffnen, Engine, Start, Fehler), um Probleme zu finden. Keine Namen oder Ordner, nur eine zufällige Kennung. Es meldet auch, wenn es offen oder im Spiel ist, um die Spieler zu zählen.",
     logsOn: "Senden an", logsOff: "Senden aus",
     err_no_party: "Diesen Spielstand gibt es nicht mehr.", err_engine: "Die Mirage-Engine fehlt. Installiere Mirage neu und versuch es erneut.",
     gameOk: "Ordner gefunden", gameBad: "Ordner wählen", never: "Keine", minutes: " min", play: "Spielen", setup: "Einstellungen öffnen", launching: "Startet",

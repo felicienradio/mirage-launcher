@@ -129,7 +129,7 @@ LOCALES['zh-TW'] = {
   stepWait: "正在啟動 Mirage 引擎",
   stepOf: ' / ',
   logsTitle: '技術記錄檔',
-  logsText: 'Mirage 會將其運作情形(開啟、引擎、啟動、錯誤)傳送到管理面板,用於找出故障。不含任何姓名或資料夾資訊,只有一組隨機識別碼。',
+  它也會告知何時開啟或正在遊戲，用於統計玩家人數。,
   logsOn: '傳送已開啟',
   logsOff: '傳送已關閉',
   err_no_party: '該存檔已不存在。',

@@ -129,7 +129,7 @@ LOCALES['pl'] = {
     stepWait: "Uruchamianie silnika Mirage",
     stepOf: ' z ',
     logsTitle: 'Logi techniczne',
-    logsText: 'Mirage wysyła do swojego panelu to, co robi (otwarcie, silnik, uruchomienie, błędy), by wykrywać usterki. Bez nazw i folderów, tylko losowy identyfikator.',
+    logsText: 'Mirage wysyła do swojego panelu to, co robi (otwarcie, silnik, uruchomienie, błędy), by wykrywać usterki. Bez nazw i folderów, tylko losowy identyfikator. Informuje też, kiedy jest otwarty lub w grze, aby policzyć graczy.',
     logsOn: 'Wysyłanie włączone',
     logsOff: 'Wysyłanie wyłączone',
     err_no_party: 'Tej gry już nie ma.',

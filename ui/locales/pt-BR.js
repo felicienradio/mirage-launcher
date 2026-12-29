@@ -129,7 +129,7 @@ LOCALES['pt-BR'] = {
     stepWait: "Iniciando o motor Mirage",
     stepOf: " de ",
     logsTitle: "Logs técnicos",
-    logsText: "O Mirage envia ao painel o que faz (abertura, motor, inicialização, erros) para achar falhas. Nenhum nome ou pasta, só um identificador aleatório.",
+    logsText: "O Mirage envia ao painel o que faz (abertura, motor, inicialização, erros) para achar falhas. Nenhum nome ou pasta, só um identificador aleatório. Ele também informa quando está aberto ou em jogo, para contar os jogadores.",
     logsOn: "Envio ativado",
     logsOff: "Envio desativado",
     err_no_party: "Esse save não existe mais.",

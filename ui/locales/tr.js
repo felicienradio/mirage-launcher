@@ -129,7 +129,7 @@ LOCALES['tr'] = {
     stepWait: "Mirage motoru başlatılıyor",
     stepOf: " / ",
     logsTitle: "Teknik günlükler",
-    logsText: "Mirage, hataları bulmak için yaptıklarını (açılış, motor, başlatma, hatalar) paneline gönderir. Ad veya klasör yok, yalnızca rastgele bir kimlik.",
+    logsText: "Mirage, hataları bulmak için yaptıklarını (açılış, motor, başlatma, hatalar) paneline gönderir. Ad veya klasör yok, yalnızca rastgele bir kimlik. Oyuncuları saymak için açık veya oyunda olduğunu da bildirir.",
     logsOn: "Gönderim açık",
     logsOff: "Gönderim kapalı",
     err_no_party: "O oyun artık yok.",

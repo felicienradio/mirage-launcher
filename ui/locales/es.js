@@ -36,7 +36,7 @@ LOCALES['es'] = {
     optFind: "Buscar un ajuste", optNone: "Ningún ajuste tiene ese nombre.", optResetPage: "Restablecer página",
     playNow: "Jugar ahora", stepPrograms: "Preparando el juego", stepPipelines: "Compilando pipelines", stepWait: "Iniciando el motor Mirage", stepOf: " de ",
     logsTitle: "Registros técnicos",
-    logsText: "Mirage envía a su panel lo que hace (apertura, motor, inicio, errores) para detectar fallos. Sin nombres ni carpetas, solo un identificador aleatorio.",
+    logsText: "Mirage envía a su panel lo que hace (apertura, motor, inicio, errores) para detectar fallos. Sin nombres ni carpetas, solo un identificador aleatorio. También indica cuándo está abierto o en partida, para contar a los jugadores.",
     logsOn: "Envío activado", logsOff: "Envío desactivado",
     err_no_party: "Esa partida ya no está.", err_engine: "Falta el motor Mirage. Reinstala Mirage y vuelve a intentarlo.",
     gameOk: "Carpeta encontrada", gameBad: "Elige la carpeta", never: "Ninguna", minutes: " min", play: "Jugar", setup: "Abrir ajustes", launching: "Iniciando",

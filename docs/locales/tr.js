@@ -49,7 +49,7 @@ SITE['tr'] = {
   q3: "Windows uyarı mı gösteriyor?",
   a3: "Olabilir: kurulum programı imzalı değil. Yalnızca buradan veya SHA-256 özetini gösteren GitHub sayfamızdan indir.",
   q4: "Mirage veri gönderiyor mu?",
-  a4: "Arızaları bulmak için, adın ve klasörlerin olmadan teknik bir günlük. Ayarlar’dan kapatılabilir.",
+  a4: "Arızaları bulmak için, adın ve klasörlerin olmadan teknik bir günlük. Mirage, oyuncuları saymak için açık veya oyunda olduğunu da bildirir. Bunların hepsi Ayarlar’dan kapatılabilir. Hata bildirimi yalnızca sen gönderirsen gider.",
   endT: "Betayı denemeye hazır mısın?",
   foot: "Mirage Launcher bağımsız bir projedir ve oyunun yayıncısıyla bağlantısı yoktur. Hiçbir oyun dosyası dağıtmaz. Kod GPL-3.0 lisanslıdır."
 };

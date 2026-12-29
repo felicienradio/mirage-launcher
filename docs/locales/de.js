@@ -49,7 +49,7 @@ SITE['de'] = {
   q3: "Windows zeigt eine Warnung?",
   a3: "Das kann passieren: Das Installationsprogramm ist nicht signiert. Lade es nur hier oder auf unserer GitHub-Seite herunter, die den SHA-256-Hash anzeigt.",
   q4: "Sendet Mirage Daten?",
-  a4: "Ein technisches Protokoll ohne deinen Namen und deine Ordner, um Fehler zu finden. Du kannst es in den Einstellungen abschalten.",
+  a4: "Ein technisches Protokoll ohne deinen Namen und deine Ordner, um Fehler zu finden. Mirage meldet auch, wenn es offen oder im Spiel ist, um die Spieler zu zählen. All das lässt sich in den Einstellungen abschalten. Ein Fehlerbericht geht nur raus, wenn du ihn sendest.",
   endT: "Bereit für die Beta?",
   foot: "Mirage Launcher ist ein unabhängiges Projekt ohne Verbindung zum Publisher des Spiels. Es verbreitet keine Spieldateien. Code unter GPL-3.0-Lizenz."
 };

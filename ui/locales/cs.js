@@ -129,7 +129,7 @@ LOCALES['cs'] = {
     stepWait: "Spouštění enginu Mirage",
     stepOf: ' z ',
     logsTitle: 'Technické záznamy',
-    logsText: 'Mirage posílá do svého panelu, co dělá (otevření, engine, spuštění, chyby), aby se našly závady. Žádná jména ani složky, jen náhodný identifikátor.',
+    logsText: 'Mirage posílá do svého panelu, co dělá (otevření, engine, spuštění, chyby), aby se našly závady. Žádná jména ani složky, jen náhodný identifikátor. Hlásí také, kdy je otevřený nebo ve hře, aby se spočítali hráči.',
     logsOn: 'Odesílání zapnuto',
     logsOff: 'Odesílání vypnuto',
     err_no_party: 'Tato hra už neexistuje.',

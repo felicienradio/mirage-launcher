@@ -25,7 +25,7 @@ SITE['en'] = {
   q1: "Do I need a Discord account?", a1: "Not for single player. Discord is only used for multiplayer.",
   q2: "Why “beta”?", a2: "Mirage is young. There may be bugs, and updates are frequent. They install by themselves.",
   q3: "Windows shows a warning?", a3: "It can happen: the installer is not signed. Only download it here or from our GitHub page, which shows its SHA-256 hash.",
-  q4: "Does Mirage send data?", a4: "A technical log, without your name or folders, to find faults. You can turn it off in Settings.",
+  q4: "Does Mirage send data?", a4: "A technical log, without your name or folders, to find faults. Mirage also says when it is open or in game, to count players. You can turn all of this off in Settings. A bug report is only sent when you send it.",
   endT: "Ready to try the beta?",
   foot: "Mirage Launcher is an independent project, not affiliated with the game’s publisher. It distributes no game files. Code under the GPL-3.0 licence."
 };

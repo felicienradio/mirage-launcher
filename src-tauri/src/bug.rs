@@ -11,7 +11,7 @@ use std::time::Duration;
 const LETTERS: &[u8; 32] = b"ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 
 /// L'identifiant de cette installation pour le panel, tiré de celui, au hasard, de ses journaux.
-fn vi_id(install: &str) -> String {
+pub fn vi_id(install: &str) -> String {
     let bytes = hex::decode(install).unwrap_or_default();
     let c: String = (0..8).map(|i| LETTERS[(bytes.get(i).copied().unwrap_or(0) % 32) as usize] as char).collect();
     format!("VI-{}-{}", &c[..4], &c[4..])

@@ -49,7 +49,7 @@ SITE['pl'] = {
   q3: "Windows pokazuje ostrzeżenie?",
   a3: "To możliwe: instalator nie jest podpisany. Pobieraj go tylko stąd lub z naszej strony GitHub, która pokazuje jego skrót SHA-256.",
   q4: "Czy Mirage wysyła dane?",
-  a4: "Dziennik techniczny, bez twojego imienia i folderów, aby znajdować usterki. Wyłączysz go w Ustawieniach.",
+  a4: "Dziennik techniczny, bez twojego imienia i folderów, aby znajdować usterki. Mirage informuje też, kiedy jest otwarty lub w grze, aby policzyć graczy. Wszystko to wyłączysz w Ustawieniach. Zgłoszenie błędu wychodzi tylko wtedy, gdy je wyślesz.",
   endT: "Gotowy wypróbować betę?",
   foot: "Mirage Launcher to niezależny projekt, niezwiązany z wydawcą gry. Nie rozpowszechnia żadnych plików gry. Kod na licencji GPL-3.0."
 };

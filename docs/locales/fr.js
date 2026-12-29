@@ -25,7 +25,7 @@ SITE['fr'] = {
   q1: "Faut-il un compte Discord ?", a1: "Non pour jouer en solo. Discord sert seulement au multijoueur.",
   q2: "Pourquoi « bêta » ?", a2: "Mirage est jeune. Il peut y avoir des bugs, et les mises à jour sont fréquentes. Elles s’installent toutes seules.",
   q3: "Windows affiche un avertissement ?", a3: "C’est possible : l’installateur n’est pas signé. Télécharge-le seulement ici ou sur notre page GitHub, qui affiche son empreinte SHA-256.",
-  q4: "Mirage envoie-t-il des données ?", a4: "Un journal technique, sans ton nom ni tes dossiers, pour trouver les pannes. Il se coupe dans Réglages.",
+  q4: "Mirage envoie-t-il des données ?", a4: "Un journal technique, sans ton nom ni tes dossiers, pour trouver les pannes. Mirage dit aussi quand il est ouvert ou en jeu, pour compter les joueurs. Tout cela se coupe dans Réglages. Un rapport de bug ne part que si tu l’envoies.",
   endT: "Prêt à essayer la bêta ?",
   foot: "Mirage Launcher est un projet indépendant, sans lien avec l’éditeur du jeu. Il ne distribue aucun fichier du jeu. Code sous licence GPL-3.0."
 };
