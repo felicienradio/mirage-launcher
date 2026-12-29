@@ -10,7 +10,7 @@ Site : <https://felicienradio.github.io/mirage-launcher/>
 
 ## Où en est le projet
 
-Mirage est en cours d'essai. Ce qui marche aujourd'hui :
+Mirage est en version bêta. Ce qui marche aujourd’hui :
 
 - **Solo** : Mirage installe son moteur, le garde à jour, prépare le jeu et le lance. S'il trouve une installation de Suspect sur le PC, il reprend son dossier (jeu déjà préparé, sauvegardes, réglages).
 - **Graphismes** et **Touches** : les réglages du moteur (`settings.ini`, `controls.ini`), avec des préréglages AZERTY et QWERTY.
