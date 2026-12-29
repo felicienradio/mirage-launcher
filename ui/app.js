@@ -36,7 +36,7 @@ const TEXT = {
     noGame: 'Mirage lance ta copie du jeu. Il ne fournit pas le jeu.',
     goTitleMp: 'Connexion au serveur', pipesDone: '{a} pipelines sur {b}', pipesLeft: 'il en reste {n}', left: 'encore environ {t}', leftSoon: 'moins d’une minute', presetAzerty: 'Tout régler · AZERTY', presetQwerty: 'Tout régler · QWERTY', lmb: 'Clic gauche sans arme', lmbOff: 'Gâchette (d’origine)', lmbX: 'Coup de poing', lmbB: 'S’accroupir', lmbBoth: 'Coup de poing + gâchette',
     mpHint: 'Tu rejoindras le serveur de Mirage.', mpDown: 'Le serveur de Mirage ne répond pas pour l’instant. Réessaie dans un moment.',
-    cpuLabel: 'Fluidité en ville', cpuQuality: 'Qualité', cpuBalanced: 'Équilibré', cpuSmooth: 'Fluide', cardLabel: "Carte graphique", cpuTiny: "Petite config", cpuAuto: "Automatique", cpuNote: 'Moins de passants, de trafic et de distance d’affichage : c’est ce qui soulage le plus le processeur en ville.',
+    cpuLabel: 'Fluidité en ville', cpuQuality: 'Qualité', cpuBalanced: 'Équilibré', cpuSmooth: 'Fluide', bug: "Signaler un bug", bugText: "Dis ce qui s’est passé. Ton message arrive directement à l’équipe de Mirage.", bugPh: "Exemple : le jeu se ferme quand j’entre dans une voiture.", bugGame: "Le jeu", bugLauncher: "Mirage", bugNote: "Mirage joint tes réglages, ton matériel et les derniers journaux. Ton nom Windows et le dossier du jeu sont masqués.", bugSend: "Envoyer", bugSending: "Envoi…", bugSent: "Merci ! Ton rapport n° {n} est bien arrivé.", bugTitle: "Signaler un bug", bugOpen: "Signaler", err_bug_empty: "Écris d’abord ce qui s’est passé.", err_bug_net: "Le rapport n’est pas parti. Vérifie ta connexion et réessaie.", err_bug_many: "Tu as envoyé beaucoup de rapports. Réessaie dans une heure.", mpClosed: "Le multijoueur n’est pas encore disponible.", cardLabel: "Carte graphique", cpuTiny: "Petite config", cpuAuto: "Automatique", cpuNote: 'Moins de passants, de trafic et de distance d’affichage : c’est ce qui soulage le plus le processeur en ville.',
 c_engine: "Moteur (essais)", tuOff: "Désactivé", tuOn: "Activé", tu_record_side: "Fils de rendu prioritaires", tua_record_side: "Le fil de rendu du jeu et ses fils d’enregistrement passent au niveau de ses fils de travail.", tuNote: "Essais du moteur, pas encore mesurés : allume-en un seul à la fois et regarde les ms sur l’overlay (F9). Si c’est pire ou instable, remets « Par défaut ».",
     language: 'Langue',
     cleanTitle: 'Nettoyage', cleanIdle: 'Cherche les anciens moteurs (VODKA, LARP, VIctory, Suspect…), leurs pipelines et leurs shaders pour libérer de la place. Mirage et son moteur ne sont jamais touchés.', cleanScan: 'Chercher', cleanBusy: 'Recherche en cours…', cleanNone: 'Rien à nettoyer : il n’y a que Mirage sur ce PC.', cleanFound: '{n} ancien(s) dossier(s) trouvé(s), {s} en tout. Coche ce que tu veux supprimer.', cleanSaves: 'Contient des sauvegardes : elles seront supprimées aussi.', cleanSum: '{s} à libérer', cleanGo: 'Supprimer', cleanSure: 'Confirmer : supprimer {s} pour de bon', cleanCancel: 'Annuler', cleanDoing: 'Suppression…', cleanDone: '{s} libérés.', cleanFail: 'Pas pu tout supprimer (un programme est peut-être ouvert) : ', err_busy: 'Ferme le jeu avant de nettoyer.',
@@ -85,7 +85,7 @@ c_engine: "Moteur (essais)", tuOff: "Désactivé", tuOn: "Activé", tu_record_si
     noGame: 'Mirage launches your copy of the game. It does not provide the game.',
     goTitleMp: 'Joining the server', pipesDone: '{a} of {b} pipelines', pipesLeft: '{n} left', left: 'about {t} left', leftSoon: 'less than a minute', presetAzerty: 'Set everything · AZERTY', presetQwerty: 'Set everything · QWERTY', lmb: 'Left click when unarmed', lmbOff: 'Trigger (original)', lmbX: 'Punch', lmbB: 'Crouch', lmbBoth: 'Punch + trigger',
     mpHint: 'You will join the Mirage server.', mpDown: 'The Mirage server is not answering right now. Try again in a moment.',
-    cpuLabel: 'Smoothness in town', cpuQuality: 'Quality', cpuBalanced: 'Balanced', cpuSmooth: 'Smooth', cardLabel: "Graphics card", cpuTiny: "Small PC", cpuAuto: "Automatic", cpuNote: 'Fewer pedestrians, less traffic and a shorter draw distance: what relieves the processor most in town.',
+    cpuLabel: 'Smoothness in town', cpuQuality: 'Quality', cpuBalanced: 'Balanced', cpuSmooth: 'Smooth', bug: "Report a bug", bugText: "Tell us what happened. Your message goes straight to the Mirage team.", bugPh: "Example: the game closes when I get into a car.", bugGame: "The game", bugLauncher: "Mirage", bugNote: "Mirage adds your settings, your hardware and the latest logs. Your Windows name and game folder are hidden.", bugSend: "Send", bugSending: "Sending…", bugSent: "Thank you! Your report no. {n} has arrived.", bugTitle: "Report a bug", bugOpen: "Report", err_bug_empty: "Write what happened first.", err_bug_net: "The report was not sent. Check your connection and try again.", err_bug_many: "You have sent many reports. Try again in an hour.", mpClosed: "Multiplayer is not available yet.", cardLabel: "Graphics card", cpuTiny: "Small PC", cpuAuto: "Automatic", cpuNote: 'Fewer pedestrians, less traffic and a shorter draw distance: what relieves the processor most in town.',
 c_engine: "Engine (trials)", tuOff: "Off", tuOn: "On", tu_record_side: "Render threads first", tua_record_side: "The game's render thread and recording threads run at the level of its job threads.", tuNote: "Engine trials, not measured yet: turn on one at a time and watch the ms on the overlay (F9). If it is worse or unstable, set it back to “Default”.",
     language: 'Language',
     cleanTitle: 'Clean up', cleanIdle: 'Looks for old engines (VODKA, LARP, VIctory, Suspect…), their pipelines and shaders to free space. Mirage and its engine are never touched.', cleanScan: 'Search', cleanBusy: 'Searching…', cleanNone: 'Nothing to clean: only Mirage is on this PC.', cleanFound: '{n} old folder(s) found, {s} in total. Tick what you want to delete.', cleanSaves: 'Contains saves: they will be deleted too.', cleanSum: '{s} to free', cleanGo: 'Delete', cleanSure: 'Confirm: delete {s} for good', cleanCancel: 'Cancel', cleanDoing: 'Deleting…', cleanDone: '{s} freed.', cleanFail: 'Could not delete everything (a program may be open): ', err_busy: 'Close the game before cleaning.',
@@ -140,7 +140,8 @@ function render() {
   $('langNow').textContent = lang.slice(0, 2).toUpperCase();
   document.querySelectorAll('#langMenu button').forEach((b) => { b.classList.toggle('on', b.dataset.lang === lang); b.setAttribute('aria-checked', b.dataset.lang === lang); });
   for (const [id, m] of [['modeSolo', 'solo'], ['modeMulti', 'multi']]) { $(id).classList.toggle('on', mode === m); $(id).setAttribute('aria-pressed', mode === m); }
-  $('modeHint').textContent = mode === 'multi' ? t('mpHint') : '';
+  $('modeHint').textContent = !MP_OPEN ? t('mpClosed') : mode === 'multi' ? t('mpHint') : '';
+  $('modeMulti').classList.toggle('off', !MP_OPEN); $('modeMulti').disabled = !MP_OPEN;
 document.querySelectorAll('button.tab').forEach((el) => el.classList.toggle('on', el.dataset.view === view));
   $('view-play').hidden = view !== 'play';
   $('view-settings').hidden = view !== 'settings';
@@ -623,6 +624,8 @@ $('gateQuit').addEventListener('click', () => { gateNext = null; $('gate').hidde
 $('accOut').addEventListener('click', async () => { if (!account.signed) { openGate(); return; } try { await invoke('account_logout'); } catch (error) { /* rien */ } account = { signed: false, name: '', avatar: '' }; renderAccount(); });
 
 let pcInfo = null;
+// Le multijoueur est fermé pour l'instant (voir aussi `MP_OPEN` dans main.rs).
+const MP_OPEN = false;
 async function refresh() {
   st = await invoke('status');
   if (!pcInfo) { try { pcInfo = await invoke('hardware'); } catch { pcInfo = null; } }
@@ -736,3 +739,23 @@ $('mirCheck').addEventListener('click', () => invoke('self_update'));
 refresh().then(() => { loadAccount(); invoke('engine_update'); invoke('self_update'); });
 invoke('home_images').then((list) => { if (Array.isArray(list) && list.every((u) => /^https:\/\/vi\.felicien\.xyz\/files\/slides\/[0-9]+\.(jpg|png)$/.test(u))) { images = list; render(); } }).catch(() => {});
 setTimeout(() => $('intro')?.remove(), 3300);
+
+// « Signaler un bug » : les mots du joueur et les derniers journaux partent au panel de Mirage (bug.rs).
+let bugKind = 'game';
+function bugPick(kind) { bugKind = kind; for (const [id, k] of [['bugGame', 'game'], ['bugLauncher', 'launcher']]) { const on = k === kind; $(id).classList.toggle('on', on); $(id).setAttribute('aria-pressed', on); } }
+function bugShow() { $('bugError').textContent = ''; $('bugDone').textContent = ''; $('bugForm').hidden = false; $('bugSend').hidden = false; $('bugBox').hidden = false; $('bugSaid').focus(); }
+$('bugHome').addEventListener('click', bugShow);
+$('bugOpen').addEventListener('click', bugShow);
+$('bugNo').addEventListener('click', () => { $('bugBox').hidden = true; });
+$('bugBox').addEventListener('keydown', (e) => { if (e.key === 'Escape') $('bugNo').click(); });
+$('bugGame').addEventListener('click', () => bugPick('game'));
+$('bugLauncher').addEventListener('click', () => bugPick('launcher'));
+$('bugSend').addEventListener('click', async () => {
+  $('bugError').textContent = ''; $('bugSend').disabled = true; $('bugSend').textContent = t('bugSending');
+  try {
+    const n = await invoke('bug_send', { said: $('bugSaid').value, kind: bugKind });
+    $('bugSaid').value = ''; $('bugForm').hidden = true; $('bugSend').hidden = true; $('bugDone').textContent = t('bugSent').replace('{n}', n); $('bugNo').focus();
+  } catch (error) { $('bugError').textContent = explain(error); }
+  $('bugSend').disabled = false; $('bugSend').textContent = t('bugSend');
+});
+bugPick('game');

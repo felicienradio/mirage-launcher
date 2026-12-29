@@ -275,3 +275,16 @@ button.tab[hidden]{display:none}
 @keyframes sink{0%,50%{transform:translateY(-100%) scaleY(-1)}76%,100%{transform:translateY(-14px) scaleY(-1)}}
 @keyframes shimmer{0%,52%{opacity:0;filter:blur(7px);transform:none}66%{opacity:.75;filter:blur(3px);transform:skewX(5deg)}76%{transform:skewX(-3.5deg)}86%{transform:skewX(2deg)}100%{opacity:.6;filter:blur(1.5px);transform:none}}
 @media (prefers-reduced-motion:reduce){.iup b,.idown,.idown b,.iline{animation:none}.idown b{transform:translateY(-14px) scaleY(-1)}}
+
+#bugBox{position:absolute;inset:0;z-index:58;display:grid;place-items:center;background:#05030acc;backdrop-filter:blur(6px)}
+#bugBox[hidden]{display:none}
+#bugBox .gatebox{width:560px;border-radius:26px;align-items:stretch;gap:12px}
+#bugBox .title{font-size:34px;letter-spacing:-.045em}
+#bugForm{display:flex;flex-direction:column;gap:14px}
+#bugForm[hidden]{display:none}
+#bugBox .seg button{height:42px;font-size:16px}
+#bugSaid{width:100%;height:150px;margin:0;padding:12px;resize:none;font-size:15.5px;font-weight:500;line-height:1.45}
+#bugSaid::placeholder{color:#a79cc0}
+#bugBox .note{font-size:13.5px}
+#bugDone{font-size:17px;color:#faf8ff}#bugDone:empty{display:none}
+.foot #bugHome{display:block;margin:7px auto 0;font-size:14px}

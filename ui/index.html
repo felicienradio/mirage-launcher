@@ -7,6 +7,7 @@
 </head>
 <body>
 <div id="app">
+<div id="bugBox" hidden><div class="gatebox glass" role="dialog" aria-modal="true" aria-labelledby="bugTitle"><h1 class="title" id="bugTitle" data-t="bugTitle"></h1><p id="bugDone" role="status"></p><div id="bugForm"><p data-t="bugText"></p><div class="seg" role="group"><button id="bugGame" data-t="bugGame"></button><button id="bugLauncher" data-t="bugLauncher"></button></div><textarea class="field" id="bugSaid" maxlength="2000" spellcheck="false" data-ph="bugPh" data-aria="bugPh"></textarea><p class="note" data-t="bugNote"></p></div><p class="error" id="bugError" role="alert"></p><button class="silver use" id="bugSend" data-t="bugSend"></button><button class="ghost" id="bugNo" data-t="close"></button></div></div>
 <div id="mpAsk" hidden><div class="gatebox glass" role="dialog" aria-modal="true" aria-labelledby="mpAskTitle"><h1 class="title" id="mpAskTitle" data-t="multi"></h1><p id="mpAskServer"></p><p id="mpAskName"></p><label class="lab" for="mpAskPass" id="mpAskPassLab" data-t="mpPass"></label><input class="field" id="mpAskPass" type="password" maxlength="64" autocomplete="off"><button class="silver use" id="mpAskGo" data-t="mpJoin"></button><button class="ghost" id="mpAskNo" data-t="cleanCancel"></button></div></div>
 <div id="gate" hidden><div class="gatebox glass"><svg aria-hidden="true" width="64" height="64" viewBox="0 0 400 400"><polygon points="40,340 40,60 118,60 200,190 282,60 360,60 360,340 284,340 284,196 200,326 116,196 116,340" fill="#faf8ff"/></svg><h1 class="title" data-t="gateTitle"></h1><p data-t="gateText"></p><button class="silver use" id="gateGo" data-t="gateGo"></button><p class="note" id="gateState" role="status"></p><p class="note" data-t="gateNote"></p><button class="ghost" id="gateQuit" data-t="gateQuit"></button></div></div>
 <div id="upBar" role="status" hidden></div>
@@ -57,7 +58,7 @@
 <div class="grow"></div>
 <p class="error" id="error" role="alert"></p>
 <button class="silver play" id="play"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="currentColor"><path d="M6 3.5l15 8.5-15 8.5z"/></svg><span id="playLabel"></span></button>
-<div class="foot" data-t="noGame"></div>
+<div class="foot"><span data-t="noGame"></span><button class="olink" id="bugHome" data-t="bug"></button></div>
 </section>
 <section class="glass after" id="after" hidden>
 <h2 class="title" id="goTitle"></h2>
@@ -145,6 +146,7 @@
 <div class="set"><div><div class="k" data-t="mirTitle"></div><div class="v wrap" id="mirText"></div></div><button class="ghost" id="mirCheck" data-t="updCheck"></button></div>
 <div class="set"><div><div class="k" data-t="cleanTitle"></div><div class="v wrap" id="cleanText"></div></div><button class="ghost" id="cleanScan" data-t="cleanScan"></button></div>
 <div id="cleanBox" hidden><div id="cleanList"></div><div class="cleanfoot"><span id="cleanSum"></span><button class="ghost" id="cleanCancel" data-t="cleanCancel" hidden></button><button class="ghost danger" id="cleanGo" disabled></button></div></div>
+<div class="set"><div><div class="k" data-t="bugTitle"></div><div class="v wrap" data-t="bugText"></div></div><button class="ghost" id="bugOpen" data-t="bugOpen"></button></div>
 <div class="set"><div><div class="k" data-t="logsTitle"></div><div class="v wrap" data-t="logsText"></div></div><button class="ghost" id="logsToggle"></button></div>
 <p class="error" id="setError" role="alert"></p>
 <div class="grow"></div>

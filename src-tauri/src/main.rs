@@ -8,6 +8,7 @@
 
 mod adopt;
 mod engine;
+mod bug;
 mod hardware;
 mod journal;
 mod account;
@@ -41,6 +42,8 @@ const CREATE_NO_WINDOW: u32 = 0x0800_0000;
 static RUNNING: AtomicBool = AtomicBool::new(false);
 /// Le moteur a été vérifié depuis l'ouverture de Mirage.
 static CHECKED: AtomicBool = AtomicBool::new(false);
+/// Le multijoueur est fermé pour l'instant ; l'interface le dit aussi (`MP_OPEN` dans ui/app.js).
+const MP_OPEN: bool = false;
 static ENGINE: Mutex<()> = Mutex::new(());
 
 #[derive(Serialize, Deserialize, Clone, Default)]
@@ -399,6 +402,11 @@ fn tune_env(cmd: &mut Command, cfg: &Config) {
 }
 
 /// Le PC du joueur, pour le choix automatique des réglages.
+#[tauri::command(async)]
+fn bug_send(said: String, kind: String) -> Result<u64, String> {
+    std::thread::spawn(move || bug::send(&said, &kind)).join().unwrap_or_else(|_| Err("bug_net".into()))
+}
+
 #[tauri::command]
 fn hardware() -> hardware::Hardware {
     hardware::read()
@@ -1041,6 +1049,9 @@ fn vimp_config(program: &Path, key: &str, value: &str) -> Result<(), String> {
 /// le temps de la partie : le multijoueur joue dans sa propre partie, « Multijoueur ».
 #[tauri::command(async)]
 fn mp_join(app: AppHandle, address: String, password: String, name: String) -> Result<(), String> {
+    if !MP_OPEN {
+        return Err("mp_closed".into());
+    }
     if !may_play() {
         return Err("login".into());
     }
@@ -1302,7 +1313,7 @@ fn main() {
             .build(app)?;
             Ok(())
         })
-        .invoke_handler(tauri::generate_handler![clean_scan, clean_delete, account_get, account_login, account_logout, self_update, play_now, mp_get, mp_servers, mp_join, status, set_lang, pick_folder, window_action, play, engine_update, saves_list, saves_change, set_send_logs, home_images, options_get, options_set, launch_get, launch_set, keys_get, keys_set, overlay_get, overlay_set, tune_get, tune_set, hardware, set_engine])
+        .invoke_handler(tauri::generate_handler![clean_scan, clean_delete, account_get, account_login, account_logout, self_update, play_now, mp_get, mp_servers, mp_join, status, set_lang, pick_folder, window_action, play, engine_update, saves_list, saves_change, set_send_logs, home_images, options_get, options_set, launch_get, launch_set, keys_get, keys_set, overlay_get, overlay_set, tune_get, tune_set, hardware, bug_send, set_engine])
         .run(tauri::generate_context!())
         .expect("Mirage n'a pas pu démarrer");
 }

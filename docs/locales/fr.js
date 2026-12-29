@@ -21,7 +21,7 @@ SITE['fr'] = {
   s4: "Sauvegardes", s4t: "Plusieurs parties séparées, à nommer, copier ou supprimer.",
   soon: "Bientôt", soonT: "Bientôt : ton profil et ton niveau", soonP: "Tu retrouveras ton profil sur ce site, avec un niveau qui monte quand tu joues en ligne. Ce n’est pas encore ouvert.",
   pName: "Ton profil", pEx: "Exemple", lvl: "Niveau",
-  mpT: "Le multijoueur est en essai", mpP: "Mirage rejoint un serveur avec <a href=\"https://github.com/VI-MP/VI-MP\">VI:MP</a>. L’accès se demande avec Discord.", mpA: "Demander l’accès au multijoueur",
+  mpT: "Le multijoueur n’est pas encore disponible", mpP: "Il arrivera dans une prochaine version de Mirage.",
   q1: "Faut-il un compte Discord ?", a1: "Non pour jouer en solo. Discord sert seulement au multijoueur.",
   q2: "Pourquoi « bêta » ?", a2: "Mirage est jeune. Il peut y avoir des bugs, et les mises à jour sont fréquentes. Elles s’installent toutes seules.",
   q3: "Windows affiche un avertissement ?", a3: "C’est possible : l’installateur n’est pas signé. Télécharge-le seulement ici ou sur notre page GitHub, qui affiche son empreinte SHA-256.",

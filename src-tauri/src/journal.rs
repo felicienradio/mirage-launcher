@@ -9,7 +9,7 @@ use std::io::Write;
 use std::sync::Mutex;
 use std::time::Duration;
 
-const PANEL: &str = "https://vi.felicien.xyz";
+pub const PANEL: &str = "https://vi.felicien.xyz";
 static LINES: Mutex<Vec<(String, String)>> = Mutex::new(Vec::new());
 
 /// Sans le dossier personnel ni le nom de la session Windows.
@@ -42,7 +42,7 @@ pub fn log(level: &str, msg: &str) {
     LINES.lock().unwrap_or_else(|e| e.into_inner()).push((level.to_string(), msg));
 }
 
-fn install_id() -> String {
+pub fn install_id() -> String {
     let mut cfg = crate::load_config();
     if cfg.install_id.len() != 32 {
         let seed = format!("{:?}{}{:?}", std::time::SystemTime::now(), std::process::id(), std::thread::current().id());

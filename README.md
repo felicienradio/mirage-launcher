@@ -15,7 +15,7 @@ Mirage est en version bêta. Ce qui marche aujourd’hui :
 - **Solo** : Mirage installe son moteur, le garde à jour, prépare le jeu et le lance. S'il trouve une installation de Suspect sur le PC, il reprend son dossier (jeu déjà préparé, sauvegardes, réglages).
 - **Graphismes** et **Touches** : les réglages du moteur (`settings.ini`, `controls.ini`), avec des préréglages AZERTY et QWERTY.
 - **Sauvegardes** : plusieurs parties séparées, à nommer, copier ou supprimer.
-- **Multijoueur** (essai) : Mirage télécharge le client [VI:MP](https://github.com/VI-MP/VI-MP) depuis sa page de versions, le vérifie, et lui fait lancer le jeu vers un serveur.
+- **Multijoueur** (pas encore disponible, fermé dans le launcher) : Mirage télécharge le client [VI:MP](https://github.com/VI-MP/VI-MP) depuis sa page de versions, le vérifie, et lui fait lancer le jeu vers un serveur.
 - **Mises à jour automatiques** : à chaque ouverture, Mirage regarde la dernière version publiée ici, télécharge son installateur, contrôle sa taille et son empreinte SHA-256, l'installe et se rouvre. Le moteur Mirage est dans l'installateur : il suit.
 
 | Écran | Maquette | Capture |
