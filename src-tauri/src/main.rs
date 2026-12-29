@@ -1006,7 +1006,9 @@ fn mp_join(app: AppHandle, address: String, password: String, name: String) -> R
         return Err("login".into());
     }
     use std::os::windows::process::CommandExt;
-    let (address, name) = (address.trim().to_owned(), name.trim().to_owned());
+    // Le nom en jeu est celui du compte Discord ; sans compte (Discord en panne), celui que l'interface donne.
+    let account_name = load_config().account_name;
+    let (address, name) = (address.trim().to_owned(), if account_name.is_empty() { mp::name_from(&name) } else { mp::name_from(&account_name) });
     if !mp::address_ok(&address) {
         return Err("mp_address".into());
     }

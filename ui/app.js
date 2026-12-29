@@ -574,17 +574,18 @@ async function askMp() {
   mpTarget = Array.isArray(list) && list.length ? list[0] : null;
   if (!mpTarget) { $('error').textContent = t('mpDown'); return; }
   $('mpAskServer').textContent = mpTarget.name;
-  if (!$('mpAskName').value) $('mpAskName').value = me.name || account.name || '';
+  $('mpAskName').textContent = account.name || '';
+  if (!mpTarget.password) return joinMp();
   $('mpAskPass').value = ''; $('mpAskPass').hidden = !mpTarget.password; $('mpAskPassLab').hidden = !mpTarget.password;
   $('mpAsk').hidden = false;
-  (mpTarget.password && $('mpAskName').value ? $('mpAskPass') : $('mpAskName')).focus();
+  $('mpAskPass').focus();
 }
 async function joinMp() {
   if (!mpTarget || busy) return;
   $('mpAsk').hidden = true; $('error').textContent = '';
   busy = true; mpGoing = true; launch = null; pace = null; view = 'play'; setGo(true); render(); renderLaunch();
   try {
-    await invoke('mp_join', { address: mpTarget.address, password: $('mpAskPass').value, name: $('mpAskName').value });
+    await invoke('mp_join', { address: mpTarget.address, password: $('mpAskPass').value, name: account.name || '' });
   } catch (error) {
     busy = false; mpGoing = false; launch = null; setGo(false); render();
     $('error').textContent = explain(error);

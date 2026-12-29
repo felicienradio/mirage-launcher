@@ -54,6 +54,13 @@ pub fn name_ok(name: &str) -> bool {
     (2..=24).contains(&n) && name.chars().all(|c| c.is_alphanumeric() || " _-.".contains(c)) && name.trim() == name
 }
 
+/// Le nom Discord du joueur, rendu acceptable comme nom en jeu : les signes refusés partent, 24 caractères au plus.
+pub fn name_from(account: &str) -> String {
+    let kept: String = account.chars().filter(|c| c.is_alphanumeric() || " _-.".contains(*c)).take(24).collect();
+    let kept = kept.trim().to_owned();
+    if name_ok(&kept) { kept } else { "Joueur".into() }
+}
+
 /// Met dans `dir` la dernière version de VI:MP, si elle n'y est pas déjà. Sans réseau, celle en place sert.
 pub fn ensure(dir: &Path, progress: &dyn Fn(u64, u64)) -> Result<String, String> {
     use std::os::windows::process::CommandExt;

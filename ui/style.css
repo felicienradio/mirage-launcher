@@ -230,3 +230,5 @@ button.tab[hidden]{display:none}
 #mpAsk .lab{text-align:left;margin-top:8px}
 #mpAsk .field{width:100%;box-sizing:border-box}
 #mpAsk .use{margin-top:16px}
+#mpAskName{text-align:center;font-weight:700;color:#faf8ff}
+#mpAskServer{text-align:center}
