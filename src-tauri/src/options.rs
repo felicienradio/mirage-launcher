@@ -63,7 +63,7 @@ pub fn set(path: &Path, key: &str, value: &str) -> Result<(), String> {
 /// Écrit plusieurs valeurs d'un coup, toutes ou aucune.
 pub fn set_all(path: &Path, values: &[(String, String)], section: &str) -> Result<(), String> {
     let fine = |s: &str, extra: &str, most: usize| !s.is_empty() && s.len() <= most && s.chars().all(|c| c.is_ascii_alphanumeric() || extra.contains(c));
-    if values.is_empty() || values.len() > 200 || values.iter().any(|(key, value)| !fine(key, "_", 40) || !fine(value, " .,%°/-_", 80)) {
+    if values.is_empty() || values.len() > 200 || values.iter().any(|(key, value)| !fine(key, "_", 40) || !fine(value, " .,%°/-_+:", 80)) {
         return Err("bad_value".into());
     }
     let before = std::fs::read_to_string(path).unwrap_or_default();
@@ -80,4 +80,19 @@ pub fn set_all(path: &Path, values: &[(String, String)], section: &str) -> Resul
         let _ = std::fs::remove_file(&part);
         e.to_string()
     })
+}
+
+#[cfg(test)]
+mod tests {
+    #[test]
+    fn a_preset_replaces_its_keys_and_keeps_the_rest() {
+        let file = std::env::temp_dir().join(format!("mirage-reglages-{}.ini", std::process::id()));
+        std::fs::write(&file, "; à moi\r\n[picture]\r\nray_tracing = hardware\r\nframe_rate = 120\r\n[hud]\r\nx = 1\r\n").unwrap();
+        let values = [("ray_tracing", "off"), ("exposure", "+0.25")].map(|(k, v)| (k.to_string(), v.to_string()));
+        super::set_all(&file, &values, "picture").unwrap();
+        let text = std::fs::read_to_string(&file).unwrap();
+        assert!(super::set_all(&file, &[("ray_tracing".into(), "off\nx = 2".into())], "picture").is_err());
+        std::fs::remove_file(&file).unwrap();
+        assert_eq!(text, "; à moi\r\n[picture]\r\nray_tracing = off\r\nframe_rate = 120\r\nexposure = +0.25\r\n[hud]\r\nx = 1\r\n");
+    }
 }

@@ -178,7 +178,7 @@ button.tab:hover{background:#e7ddff1a;color:#faf8ff}
 .onm{flex:1;min-width:0;font-size:15.5px;font-weight:650}
 .ohn{flex:none;font-size:12.5px;color:#a79cc0}
 .oseg{display:flex;gap:6px}
-.oseg button{flex:1;min-width:0;height:40px;padding:0 6px;border-radius:10px;font-size:14.5px;font-weight:600;color:#faf8ff;background:#e7ddff12;box-shadow:inset 0 0 0 1px #e6dcff30;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.oseg button{flex:1 1 auto;min-width:0;height:40px;padding:0 6px;border-radius:10px;font-size:14.5px;font-weight:600;color:#faf8ff;background:#e7ddff12;box-shadow:inset 0 0 0 1px #e6dcff30;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .oseg button:hover{box-shadow:inset 0 0 0 1px #e6dcff80}
 .oseg button.on{color:#140a26;background:linear-gradient(175deg,#fff,#f1ecfb 50%,#cdc3e6);box-shadow:inset 0 1px 2px #fff}
 .ocard .pick{width:100%}

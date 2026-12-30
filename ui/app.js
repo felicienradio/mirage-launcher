@@ -27,7 +27,7 @@ const TEXT = {
     mirTitle: 'Mises à jour', mirHave: 'Mirage {v} est à jour. Il vérifie à chaque ouverture, pour lui et pour son moteur.', mirBusy: 'Recherche en cours…', mirGet: 'Téléchargement de Mirage {v} · {p} %', mirWait: 'Mirage {v} est prêt : il s’installera à la fermeture du jeu.', mirInstall: 'Installation de Mirage {v} : il va se rouvrir.', mirFail: 'La recherche a échoué. Vérifie ta connexion.',
     updCheck: 'Chercher les mises à jour',
     g_picture: 'Image', g_scale: 'Mise à l’échelle', g_frames: 'Fluidité', g_world: 'Monde', g_game: 'Jeu et interface',
-    c_picture: 'Image', c_scale: 'DLSS et FSR', c_frames: 'Performance', c_world: 'Monde', c_game: 'Jeu', c_overlay: 'Overlays', c_launch: 'Lancement', optFind: 'Chercher un réglage', optNone: 'Aucun réglage ne porte ce nom.', optResetPage: 'Réinitialiser cette page',
+    c_effects: 'Effets', c_memory: 'Mémoire', c_rays: 'Ray tracing', c_shadows: 'Ombres', c_textures: 'Textures', c_water: 'Eau', optAv: 'avancé', c_picture: 'Image', c_scale: 'DLSS et FSR', c_frames: 'Performance', c_world: 'Monde', c_game: 'Jeu', c_overlay: 'Overlays', c_launch: 'Lancement', optFind: 'Chercher un réglage', optNone: 'Aucun réglage ne porte ce nom.', optResetPage: 'Réinitialiser cette page',
     playNow: 'Jouer maintenant',
     stepPrograms: 'Préparation du jeu', stepPipelines: 'Compilation des pipelines', stepWait: "Démarrage du moteur Mirage", stepOf: ' sur ',
     logsTitle: 'Journaux techniques', logsText: 'Mirage envoie à son panel ce qu’il fait (ouverture, moteur, lancement, erreurs) pour trouver les pannes. Aucun nom ni dossier, seulement un identifiant au hasard. Il dit aussi quand il est ouvert ou en jeu, pour compter les joueurs.', logsOn: 'Envoi activé', logsOff: 'Envoi coupé',
@@ -36,7 +36,7 @@ const TEXT = {
     noGame: 'Mirage lance ta copie du jeu. Il ne fournit pas le jeu.',
     goTitleMp: 'Connexion au serveur', pipesDone: '{a} pipelines sur {b}', pipesLeft: 'il en reste {n}', left: 'encore environ {t}', leftSoon: 'moins d’une minute', presetAzerty: 'Tout régler · AZERTY', presetQwerty: 'Tout régler · QWERTY', lmb: 'Clic gauche sans arme', lmbOff: 'Gâchette (d’origine)', lmbX: 'Coup de poing', lmbB: 'S’accroupir', lmbBoth: 'Coup de poing + gâchette',
     mpHint: 'Tu rejoindras le serveur de Mirage.', mpDown: 'Le serveur de Mirage ne répond pas pour l’instant. Réessaie dans un moment.',
-    cpuLabel: 'Fluidité en ville', cpuQuality: 'Qualité', cpuBalanced: 'Équilibré', cpuSmooth: 'Fluide', bug: "Signaler un bug", bugText: "Dis ce qui s’est passé. Ton message arrive directement à l’équipe de Mirage.", bugPh: "Exemple : le jeu se ferme quand j’entre dans une voiture.", bugGame: "Le jeu", bugLauncher: "Mirage", bugNote: "Mirage joint tes réglages, ton matériel et les derniers journaux. Ton nom Windows et le dossier du jeu sont masqués.", bugSend: "Envoyer", bugSending: "Envoi…", bugSent: "Merci ! Ton rapport n° {n} est bien arrivé.", bugTitle: "Signaler un bug", bugOpen: "Signaler", err_bug_empty: "Écris d’abord ce qui s’est passé.", err_bug_net: "Le rapport n’est pas parti. Vérifie ta connexion et réessaie.", err_bug_many: "Tu as envoyé beaucoup de rapports. Réessaie dans une heure.", mpClosed: "Le multijoueur n’est pas encore disponible.", cardLabel: "Carte graphique", cpuTiny: "Petite config", cpuAuto: "Automatique", cpuNote: 'Moins de passants, de trafic et de distance d’affichage : c’est ce qui soulage le plus le processeur en ville.',
+    cpuLabel: 'Préréglages', cpuQuality: 'Qualité', cpuBalanced: 'Équilibré', cpuSmooth: 'Fluide', bug: "Signaler un bug", bugText: "Dis ce qui s’est passé. Ton message arrive directement à l’équipe de Mirage.", bugPh: "Exemple : le jeu se ferme quand j’entre dans une voiture.", bugGame: "Le jeu", bugLauncher: "Mirage", bugNote: "Mirage joint tes réglages, ton matériel et les derniers journaux. Ton nom Windows et le dossier du jeu sont masqués.", bugSend: "Envoyer", bugSending: "Envoi…", bugSent: "Merci ! Ton rapport n° {n} est bien arrivé.", bugTitle: "Signaler un bug", bugOpen: "Signaler", err_bug_empty: "Écris d’abord ce qui s’est passé.", err_bug_net: "Le rapport n’est pas parti. Vérifie ta connexion et réessaie.", err_bug_many: "Tu as envoyé beaucoup de rapports. Réessaie dans une heure.", mpClosed: "Le multijoueur n’est pas encore disponible.", cardLabel: "Carte graphique", cpuTiny: "Petite config", cpuAuto: "Automatique", cpuNote: 'Tout d’un coup : ray tracing, DLSS, textures, foule, trafic et distance. « Fluide » et « Petite config » coupent le ray tracing. Compte au prochain lancement.',
 c_engine: "Moteur (essais)", tuOff: "Désactivé", tuOn: "Activé", tu_fast_simulation: "Simulation rapide", tua_fast_simulation: "Les passants, voitures et objets loin ou cachés sont calculés moins souvent : environ 4 % d’images en plus en ville. Allumée par défaut ; coupe-la si des gens bougent bizarrement au loin.", tu_record_side: "Fils de rendu prioritaires", tua_record_side: "Le fil de rendu du jeu et ses fils d’enregistrement passent au niveau de ses fils de travail.", tuNote: "Essais du moteur, pas encore mesurés : allume-en un seul à la fois et regarde les ms sur l’overlay (F9). Si c’est pire ou instable, remets « Par défaut ».",
     language: 'Langue',
     cleanTitle: 'Nettoyage', cleanIdle: 'Cherche les anciens moteurs (VODKA, LARP, VIctory, Suspect…), leurs pipelines et leurs shaders pour libérer de la place. Mirage et son moteur ne sont jamais touchés.', cleanScan: 'Chercher', cleanBusy: 'Recherche en cours…', cleanNone: 'Rien à nettoyer : il n’y a que Mirage sur ce PC.', cleanFound: '{n} ancien(s) dossier(s) trouvé(s), {s} en tout. Coche ce que tu veux supprimer.', cleanSaves: 'Contient des sauvegardes : elles seront supprimées aussi.', cleanSum: '{s} à libérer', cleanGo: 'Supprimer', cleanSure: 'Confirmer : supprimer {s} pour de bon', cleanCancel: 'Annuler', cleanDoing: 'Suppression…', cleanDone: '{s} libérés.', cleanFail: 'Pas pu tout supprimer (un programme est peut-être ouvert) : ', err_busy: 'Ferme le jeu avant de nettoyer.',
@@ -75,7 +75,7 @@ c_engine: "Moteur (essais)", tuOff: "Désactivé", tuOn: "Activé", tu_fast_simu
     mirTitle: 'Updates', mirHave: 'Mirage {v} is up to date. It checks at every start, for itself and its engine.', mirBusy: 'Checking…', mirGet: 'Downloading Mirage {v} · {p} %', mirWait: 'Mirage {v} is ready: it will install when the game closes.', mirInstall: 'Installing Mirage {v}: it will reopen.', mirFail: 'The check failed. Check your connection.',
     updCheck: 'Check for updates',
     g_picture: 'Picture', g_scale: 'Upscaling', g_frames: 'Smoothness', g_world: 'World', g_game: 'Game and interface',
-    c_picture: 'Picture', c_scale: 'DLSS and FSR', c_frames: 'Performance', c_world: 'World', c_game: 'Game', c_overlay: 'Overlays', c_launch: 'Launch', optFind: 'Search a setting', optNone: 'No setting has this name.', optResetPage: 'Reset this page',
+    c_effects: 'Effects', c_memory: 'Memory', c_rays: 'Ray tracing', c_shadows: 'Shadows', c_textures: 'Textures', c_water: 'Water', optAv: 'advanced', c_picture: 'Picture', c_scale: 'DLSS and FSR', c_frames: 'Performance', c_world: 'World', c_game: 'Game', c_overlay: 'Overlays', c_launch: 'Launch', optFind: 'Search a setting', optNone: 'No setting has this name.', optResetPage: 'Reset this page',
     playNow: 'Play now',
     stepPrograms: 'Preparing the game', stepPipelines: 'Compiling pipelines', stepWait: "Starting the Mirage engine", stepOf: ' of ',
     logsTitle: 'Technical logs', logsText: 'Mirage sends its panel what it does (opening, engine, launch, errors) to find faults. No name or folder, only a random identifier. It also says when it is open or in game, to count players.', logsOn: 'Sending on', logsOff: 'Sending off',
@@ -84,7 +84,7 @@ c_engine: "Moteur (essais)", tuOff: "Désactivé", tuOn: "Activé", tu_fast_simu
     noGame: 'Mirage launches your copy of the game. It does not provide the game.',
     goTitleMp: 'Joining the server', pipesDone: '{a} of {b} pipelines', pipesLeft: '{n} left', left: 'about {t} left', leftSoon: 'less than a minute', presetAzerty: 'Set everything · AZERTY', presetQwerty: 'Set everything · QWERTY', lmb: 'Left click when unarmed', lmbOff: 'Trigger (original)', lmbX: 'Punch', lmbB: 'Crouch', lmbBoth: 'Punch + trigger',
     mpHint: 'You will join the Mirage server.', mpDown: 'The Mirage server is not answering right now. Try again in a moment.',
-    cpuLabel: 'Smoothness in town', cpuQuality: 'Quality', cpuBalanced: 'Balanced', cpuSmooth: 'Smooth', bug: "Report a bug", bugText: "Tell us what happened. Your message goes straight to the Mirage team.", bugPh: "Example: the game closes when I get into a car.", bugGame: "The game", bugLauncher: "Mirage", bugNote: "Mirage adds your settings, your hardware and the latest logs. Your Windows name and game folder are hidden.", bugSend: "Send", bugSending: "Sending…", bugSent: "Thank you! Your report no. {n} has arrived.", bugTitle: "Report a bug", bugOpen: "Report", err_bug_empty: "Write what happened first.", err_bug_net: "The report was not sent. Check your connection and try again.", err_bug_many: "You have sent many reports. Try again in an hour.", mpClosed: "Multiplayer is not available yet.", cardLabel: "Graphics card", cpuTiny: "Small PC", cpuAuto: "Automatic", cpuNote: 'Fewer pedestrians, less traffic and a shorter draw distance: what relieves the processor most in town.',
+    cpuLabel: 'Presets', cpuQuality: 'Quality', cpuBalanced: 'Balanced', cpuSmooth: 'Smooth', bug: "Report a bug", bugText: "Tell us what happened. Your message goes straight to the Mirage team.", bugPh: "Example: the game closes when I get into a car.", bugGame: "The game", bugLauncher: "Mirage", bugNote: "Mirage adds your settings, your hardware and the latest logs. Your Windows name and game folder are hidden.", bugSend: "Send", bugSending: "Sending…", bugSent: "Thank you! Your report no. {n} has arrived.", bugTitle: "Report a bug", bugOpen: "Report", err_bug_empty: "Write what happened first.", err_bug_net: "The report was not sent. Check your connection and try again.", err_bug_many: "You have sent many reports. Try again in an hour.", mpClosed: "Multiplayer is not available yet.", cardLabel: "Graphics card", cpuTiny: "Small PC", cpuAuto: "Automatic", cpuNote: 'All at once: ray tracing, DLSS, textures, crowd, traffic and distance. “Smooth” and “Small PC” turn ray tracing off. Counts at the next launch.',
 c_engine: "Engine (trials)", tuOff: "Off", tuOn: "On", tu_fast_simulation: "Fast simulation", tua_fast_simulation: "People, cars and objects that are far away or out of sight are worked out less often: about 4% more frames in the city. On by default; turn it off if people move oddly in the distance.", tu_record_side: "Render threads first", tua_record_side: "The game's render thread and recording threads run at the level of its job threads.", tuNote: "Engine trials, not measured yet: turn on one at a time and watch the ms on the overlay (F9). If it is worse or unstable, set it back to “Default”.",
     language: 'Language',
     cleanTitle: 'Clean up', cleanIdle: 'Looks for old engines (VODKA, LARP, VIctory, Suspect…), their pipelines and shaders to free space. Mirage and its engine are never touched.', cleanScan: 'Search', cleanBusy: 'Searching…', cleanNone: 'Nothing to clean: only Mirage is on this PC.', cleanFound: '{n} old folder(s) found, {s} in total. Tick what you want to delete.', cleanSaves: 'Contains saves: they will be deleted too.', cleanSum: '{s} to free', cleanGo: 'Delete', cleanSure: 'Confirm: delete {s} for good', cleanCancel: 'Cancel', cleanDoing: 'Deleting…', cleanDone: '{s} freed.', cleanFail: 'Could not delete everything (a program may be open): ', err_busy: 'Close the game before cleaning.',
@@ -271,7 +271,7 @@ function optCard(id, name, about, hint, choices, value, change) {
   top.append(nm, hn); card.append(top);
   const parts = choices.filter((c) => c[0] !== 'default');
   if (parts.length > 4 && parts.every((c) => /^\d+ ?%$/.test(c[1]))) { const s = slider(id, parts, value, change); s.firstChild.setAttribute('aria-label', name); card.append(s); return card; }
-  const short = choices.length <= 4 && choices.every((c) => String(c[1]).length <= 14);
+  const short = choices.length <= 5 && choices.every((c) => String(c[1]).length <= 14) && choices.reduce((n, c) => n + String(c[1]).length, 0) <= 38;
   if (!short) { card.append(picker(id, choices, value, change)); return card; }
   const seg = document.createElement('div'); seg.className = 'oseg'; seg.id = id; seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', name);
   for (const [v, text] of choices) {
@@ -286,34 +286,56 @@ function optCard(id, name, about, hint, choices, value, change) {
   return card;
 }
 
-// Fluidité en ville : trois réglages du moteur d'un coup (passants, trafic, distance d'affichage).
-const CPU = { quality: ['default', 'default', 'default'], balanced: ['75%', '75%', '90%'], smooth: ['50%', '50%', '80%'], tiny: ['25%', '25%', '30%'] };
-const CPU_KEYS = ['crowd_density', 'traffic_density', 'draw_distance'];
+// Un réglage du moteur dans la langue du joueur : son nom, son aide, le mot d'un choix, et ce qu'il vaut.
+const mots = () => REGLAGES[lang] || REGLAGES.en;
+const optName = (o) => (mots().n[o.key] || [o.key])[0];
+const optAbout = (o) => (mots().n[o.key] || ['', ''])[1];
+const optWord = (o, c) => {
+  const w = mots().w;
+  if (o.key === 'ray_tracing') return c === 'off' ? w.off : w.on;
+  if (o.tune && o.choices.every((x) => x === '0' || x === '1')) return c === '1' ? w.on : w.off;
+  if (o.key === 'aniso') return c === '0' ? w.off : c + 'x';
+  if (/_budget$/.test(o.key)) return c + (lang === 'fr' ? ' Mo' : ' MB');
+  return w[c] ?? c;
+};
+const optIs = (o) => { let v = (o.tune ? tune : optValues)[o.key] ?? 'default'; if (o.key === 'ray_tracing' && v === 'software') v = 'hardware'; return v === 'default' ? o.def ?? 'default' : v; };
+const OPT = Object.fromEntries(OPTIONS.map((o) => [o.key, o]));
+
+// Les préréglages : une part pour le processeur (passants, trafic, distance), une pour la carte graphique (ray tracing, DLSS, textures).
+// Sans ray tracing, la lumière et les reflets sont estimés, comme dans les préréglages du moteur.
+const CPU = {
+  quality: { crowd_density: '100%', traffic_density: '100%', draw_distance: '100%' }, balanced: { crowd_density: '75%', traffic_density: '75%', draw_distance: '90%' },
+  smooth: { crowd_density: '50%', traffic_density: '50%', draw_distance: '80%' }, tiny: { crowd_density: '25%', traffic_density: '25%', draw_distance: '30%' },
+};
+const LUM = { light_estimate: '0.8', reflection_estimate: 'on', fog_cap: '1' };
+const GPU = {
+  quality: { ray_tracing: 'hardware', upscaler_mode: 'quality', texture_detail: 'full', ...LUM }, balanced: { ray_tracing: 'hardware', upscaler_mode: 'balanced', texture_detail: 'full', ...LUM },
+  smooth: { ray_tracing: 'off', ray_reconstruction: 'off', upscaler_mode: 'performance', texture_detail: '1 level down', ...LUM }, tiny: { ray_tracing: 'off', ray_reconstruction: 'off', upscaler_mode: 'ultra performance', texture_detail: '2 levels down', ...LUM },
+};
 function renderCpu() {
-  const now = CPU_KEYS.map((k) => optValues[k] || 'default');
-  document.querySelectorAll('#cpuSeg button').forEach((b) => { const on = CPU[b.dataset.cpu].every((v, i) => v === now[i] || (v === 'default' && now[i] === '100%')); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+  document.querySelectorAll('#cpuSeg button').forEach((b) => { const on = Object.entries({ ...CPU[b.dataset.cpu], ...GPU[b.dataset.cpu] }).every(([k, v]) => optIs(OPT[k]) === v); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
 }
-async function pickCpu(name) {
+async function pickAll(values) {
   $('optError').textContent = '';
-  for (let i = 0; i < 3; i++) { try { await invoke('options_set', { key: CPU_KEYS[i], value: CPU[name][i] }); optValues[CPU_KEYS[i]] = CPU[name][i]; } catch (error) { $('optError').textContent = explain(error); render(); return false; } }
+  try { await invoke('options_set_all', { values }); Object.assign(optValues, values); } catch (error) { $('optError').textContent = explain(error); render(); return false; }
   render();
   return true;
 }
-document.querySelectorAll('#cpuSeg button').forEach((b) => b.addEventListener('click', () => { $('cpuNote').textContent = t('cpuNote'); pickCpu(b.dataset.cpu); }));
-// Automatique : l'image d'abord. « Petite config » abîme trop le lointain pour être prise seule au-dessus de 4 fils (mesures : moteur/PLAN-OPTIMISATION.md).
+document.querySelectorAll('#cpuSeg button').forEach((b) => b.addEventListener('click', () => { const n = b.dataset.cpu; $('cpuNote').textContent = t('cpuNote'); pickAll({ ...CPU[n], ...GPU[n] }); }));
+// Automatique : le processeur et la carte sont jugés chacun de leur côté. « Petite config » abîme trop le lointain pour être prise seule au-dessus de 4 fils.
 const cpuFor = (threads) => (threads <= 4 ? 'tiny' : threads <= 12 ? 'smooth' : threads <= 16 ? 'balanced' : 'quality');
-// Les textures descendent quand la carte a peu de mémoire ; à partir de 8 Go, le moteur garde les siennes.
-const textureFor = (gb) => (gb > 0 && gb <= 4 ? '2 levels down' : gb > 0 && gb <= 6 ? '1 level down' : 'default');
+const gpuFor = (gb) => (gb > 0 && gb <= 4 ? 'tiny' : gb > 0 && gb <= 6 ? 'smooth' : gb > 0 && gb <= 8 ? 'balanced' : 'quality');
 $('cpuAuto').addEventListener('click', async () => {
   try {
-    const pc = await invoke('hardware'), name = cpuFor(pc.threads), texture = textureFor(pc.card_gb), unit = lang === 'fr' ? ' Go' : ' GB';
-    if (!(await pickCpu(name))) return;
-    await invoke('options_set', { key: 'texture_detail', value: texture }); optValues.texture_detail = texture; render();
-    const seen = ['CPU ×' + pc.threads, pc.ram_gb ? 'RAM ' + pc.ram_gb + unit : '', pc.card ? pc.card + ' ' + pc.card_gb + unit : ''].filter(Boolean).join(' · ');
-    $('cpuNote').textContent = seen + ' → ' + t('cpu' + name[0].toUpperCase() + name.slice(1));
+    const pc = await invoke('hardware'), c = cpuFor(pc.threads), g = gpuFor(pc.card_gb), unit = lang === 'fr' ? ' Go' : ' GB', of = (n) => t('cpu' + n[0].toUpperCase() + n.slice(1));
+    if (!(await pickAll({ ...CPU[c], ...GPU[g], ...(pc.card_gb > 6 && pc.card_gb <= 8 ? { texture_detail: '1 level down' } : {}) }))) return;
+    $('cpuNote').textContent = ['CPU ×' + pc.threads + ' → ' + of(c), pc.card ? pc.card + ' ' + pc.card_gb + unit + ' → ' + of(g) : ''].filter(Boolean).join(' · ');
   } catch (error) { $('optError').textContent = explain(error); }
 });
 
+async function setOpt(o, v) {
+  if (o.tune) { const to = v === o.def ? 'default' : v; await invoke('tune_set', { key: o.key, value: to }); if (to === 'default') delete tune[o.key]; else tune[o.key] = to; } else { await invoke('options_set', { key: o.key, value: v }); optValues[o.key] = v; }
+}
 function renderOptions() {
   renderCpu();
   document.querySelector('.ofoot .note').textContent = optCat === 'engine' && !optFind ? t('tuNote') : t('optNote');
@@ -342,13 +364,13 @@ function renderOptions() {
     }) });
   }
   for (const o of OPTIONS) {
-    const name = named('options', o);
-    all.push({ cat: o.group, name, key: o.key, make: () => optCard('o_' + o.key, name, o.about, o.when === 'Now' ? '' : o.when === 'Start' ? t('optStart') : t('optReset'), [['default', t('optDefault')], ...o.choices.map((c) => [c, c === 'off' ? t('tuOff') : c === 'on' ? t('tuOn') : c])], optValues[o.key] ?? 'default', async (v) => {
+    const name = optName(o), hint = [o.av ? t('optAv') : '', o.when === 'Start' ? t('optStart') : o.when === 'Reset' ? t('optReset') : ''].filter(Boolean).join(' · ');
+    all.push({ cat: o.group, name, key: o.key, make: () => optCard('o_' + o.key, name, optAbout(o), hint, [...(o.def ? [] : [['default', t('optDefault')]]), ...o.choices.map((c) => [c, optWord(o, c)])], optIs(o), async (v) => {
       $('optError').textContent = '';
-      try { await invoke('options_set', { key: o.key, value: v }); optValues[o.key] = v; keep(); return true; } catch (error) { return fail(error); }
+      try { await setOpt(o, v); keep(); renderCpu(); return true; } catch (error) { return fail(error); }
     }) });
   }
-  const cats = ['picture', 'scale', 'frames', 'world', 'game', 'engine', 'overlay', 'launch'];
+  const cats = ['picture', 'scale', 'rays', 'shadows', 'effects', 'textures', 'world', 'water', 'frames', 'memory', 'game', 'engine', 'overlay', 'launch'];
   nav.replaceChildren(...cats.map((c) => {
     const b = document.createElement('button'); b.type = 'button'; b.className = !optFind && c === optCat ? 'ocat on' : 'ocat';
     const nm = document.createElement('span'); nm.textContent = t('c_' + c);
@@ -360,11 +382,11 @@ function renderOptions() {
   const find = optFind.trim().toLowerCase();
   const shown = all.filter((x) => (find ? x.name.toLowerCase().includes(find) : x.cat === optCat));
   if (!shown.length) { const none = document.createElement('p'); none.className = 'note onone'; none.textContent = t('optNone'); box.replaceChildren(none); } else box.replaceChildren(...shown.map((x) => x.make()));
-  const keys = find ? [] : shown.filter((x) => x.key && (optValues[x.key] ?? 'default') !== 'default').map((x) => x.key);
+  const keys = find ? [] : shown.filter((x) => x.key && ((OPT[x.key].tune ? tune : optValues)[x.key] ?? 'default') !== 'default').map((x) => x.key);
   $('optReset').hidden = !keys.length;
   $('optReset').onclick = async () => {
     $('optError').textContent = '';
-    for (const key of keys) { try { await invoke('options_set', { key, value: 'default' }); optValues[key] = 'default'; } catch (error) { fail(error); break; } }
+    for (const key of keys) { try { await setOpt(OPT[key], 'default'); } catch (error) { fail(error); break; } }
     renderOptions();
   };
 }

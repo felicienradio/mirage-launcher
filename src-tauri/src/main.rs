@@ -328,6 +328,17 @@ fn options_set(key: String, value: String) -> Result<(), String> {
     options::set(&settings_file(&load_config()), &key, &value)
 }
 
+/// Plusieurs réglages d'un coup (un préréglage) : tous écrits, ou aucun.
+#[tauri::command]
+fn options_set_all(values: std::collections::BTreeMap<String, String>) -> Result<(), String> {
+    if RUNNING.load(Ordering::SeqCst) {
+        return Err("running".into());
+    }
+    let values: Vec<_> = values.into_iter().collect();
+    journal::log("info", &format!("préréglage: {}", values.iter().map(|(k, v)| format!("{k} = {v}")).collect::<Vec<_>>().join(", ")));
+    options::set_all(&settings_file(&load_config()), &values, "picture")
+}
+
 #[derive(Serialize)]
 struct LaunchChoices {
     console: String,
@@ -375,13 +386,28 @@ fn overlay_of(cfg: &Config) -> std::collections::BTreeMap<String, String> {
 
 /// Les essais de vitesse du moteur : le nom du choix, la variable du moteur, ses valeurs. Rien de choisi : la variable n'est pas posée.
 /// La simulation rapide est allumée dans le moteur : le seul choix est de la couper.
-const TUNE: [(&str, &str, &[&str]); 2] =
-    [("fast_simulation", "SUSPECT_NATIVE_FAST_SIMULATION", &["0"]), ("record_side", "SUSPECT_NATIVE_RECORD_SIDE", &["1"])];
+const TUNE: &[(&str, &str, &[&str])] = &[
+    ("fast_simulation", "SUSPECT_NATIVE_FAST_SIMULATION", &["0"]),
+    ("record_side", "SUSPECT_NATIVE_RECORD_SIDE", &["1"]),
+    // Les lignes du menu du moteur que `settings.ini` n'a pas (ui/options.js, `tune`).
+    ("aniso", "SUSPECT_NATIVE_ANISO", &["8", "4", "2", "0"]),
+    ("tearing", "SUSPECT_NATIVE_NO_TEARING", &["0"]),
+    ("card_budget", "SUSPECT_NATIVE_CARD_BUDGET_MB", &["4096", "6144", "8192", "10240", "12288", "16384", "20480"]),
+    ("rrb", "SUSPECT_NATIVE_RRB", &["1"]),
+    ("stream_budget", "SUSPECT_NATIVE_STREAM_BUDGET_MB", &["2000", "2200", "2500", "3000", "4000", "5000", "6000"]),
+    ("ram_trim", "SUSPECT_NATIVE_RAM_TRIM", &["soft", "whole", "off"]),
+    ("pipeline_release", "SUSPECT_NATIVE_PIPELINE_RELEASE", &["0"]),
+    ("audio_heap_lock", "SUSPECT_NATIVE_AUDIO_HEAP_LOCK", &["1"]),
+    ("water_filter", "SUSPECT_NATIVE_WATER_FILTER", &["1"]),
+    ("fog_filter", "SUSPECT_NATIVE_FOG_FILTER", &["1"]),
+    ("adapter", "SUSPECT_NATIVE_ADAPTER", &["#1", "#2", "#3", "#4"]),
+];
 
 fn tune_env(cmd: &mut Command, cfg: &Config) {
     for (key, variable, values) in TUNE {
-        if let Some(v) = cfg.tune.get(key).filter(|v| values.contains(&v.as_str())) {
-            cmd.env(variable, v);
+        if let Some(v) = cfg.tune.get(*key).filter(|v| values.contains(&v.as_str())) {
+            // (Celle-ci dit l'inverse de la ligne du menu.)
+            cmd.env(variable, if *key == "tearing" { "1" } else { v.as_str() });
             journal::log("info", &format!("essai moteur: {variable}={v}"));
         }
     }
@@ -1120,6 +1146,9 @@ fn mp_join(app: AppHandle, address: String, password: String, name: String) -> R
         .env("SUSPECT_NATIVE_CACHE_DIR", home.join("cache-next"))
         .env("SUSPECT_NATIVE_UPDATE_CHECK", "0")
         // Mirage montre lui-même la préparation.
+        // Les pages « appuie pour continuer » attendent un clic : au multijoueur, on entre tout de suite.
+        .env("SUSPECT_NATIVE_SKIP_START", "1")
+        .env("SUSPECT_NATIVE_SKIP_INTRO", "1")
         .env("SUSPECT_NATIVE_PRELOAD_WINDOW", "0")
         // Le menu pause du jeu reste celui du jeu : pas d'entrée « Menu Suspect ».
         .env("SUSPECT_NATIVE_PAUSE_ENTRIES", "0")
@@ -1264,7 +1293,7 @@ fn main() {
             .build(app)?;
             Ok(())
         })
-        .invoke_handler(tauri::generate_handler![clean_scan, clean_delete, account_get, account_login, account_logout, self_update, play_now, mp_get, mp_servers, mp_join, status, set_lang, pick_folder, window_action, play, engine_update, saves_list, saves_change, set_send_logs, home_images, options_get, options_set, launch_get, launch_set, keys_get, keys_set, overlay_get, overlay_set, tune_get, tune_set, hardware, bug_send])
+        .invoke_handler(tauri::generate_handler![options_set_all, clean_scan, clean_delete, account_get, account_login, account_logout, self_update, play_now, mp_get, mp_servers, mp_join, status, set_lang, pick_folder, window_action, play, engine_update, saves_list, saves_change, set_send_logs, home_images, options_get, options_set, launch_get, launch_set, keys_get, keys_set, overlay_get, overlay_set, tune_get, tune_set, hardware, bug_send])
         .run(tauri::generate_context!())
         .expect("Mirage n'a pas pu démarrer");
 }

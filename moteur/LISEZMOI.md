@@ -31,3 +31,8 @@ MIRAGE_ENGINE=$PWD/moteur-src/target/x86_64-pc-windows-msvc/release/suspect-nati
 L'installateur met alors le moteur dans `moteur\mirage-native.exe`. Au lancement du jeu, le launcher le copie dans son dossier de travail : c'est le seul moteur utilisé.
 
 À chaque nouvelle version de Suspect Native : reprendre son code, relancer `mirage.py` (il s'arrête si un endroit a changé), recompiler.
+
+## Les réglages du launcher
+
+`reglages.pl` fait `ui/options.js` et `ui/reglages/<langue>.js` depuis les sources du moteur : tous ses réglages, leurs choix et leurs
+traductions. À refaire quand le moteur change : `perl moteur/reglages.pl <dossier du moteur> ui`.
