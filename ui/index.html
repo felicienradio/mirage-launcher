@@ -72,7 +72,8 @@
 
 <main id="view-saves" hidden>
 <section class="glass panel wide">
-<div class="head"><h1 class="title" data-t="navSaves"></h1><button class="ghost" id="newParty" data-t="newParty"></button></div>
+<div class="head"><h1 class="title" data-t="navSaves"></h1><button class="ghost" id="impOpen" data-t="impTitle"></button><button class="ghost" id="newParty" data-t="newParty"></button></div>
+<div id="impBox" hidden><p id="impText"></p><p class="error" id="impError" role="alert"></p><div id="impList"></div><button class="ghost" id="impPick" data-t="impPick"></button></div>
 <div class="cols">
 <div class="grid" id="parties"></div>
 <aside class="detail">
@@ -84,6 +85,7 @@
 <div class="drow"><span data-t="slots"></span><b id="dSlots"></b></div>
 <div class="drow"><span data-t="size"></span><b id="dSize"></b></div>
 <div class="grow"></div>
+<p class="impsaid" id="impSaid" role="status"></p>
 <p class="error" id="savesError" role="alert"></p>
 <button class="silver use" id="dUse"></button>
 <div class="pair"><button class="ghost dup" id="dDup" data-t="duplicate"></button><button class="ghost dup del" id="dDel"></button></div>

@@ -41,6 +41,7 @@ LOCALES['tr'] = {
     slotWord: " yuva",
     slotsWord: " yuva",
     empty: "Yeni oyun",
+    impTitle: "Kayıt içe aktar", impIntro: "Mirage diğer launcherlarındaki kayıtları arar ve kopyalar. Asıl kayıt da şu anki oyunun da değişmez.", impBusy: "Aranıyor…", impNone: "Otomatik olarak kayıt bulunamadı. Diğer launcherın klasörünü ya da 7952987A adlı klasörü seç.", impPick: "Klasör seç…", impGo: "İçe aktar", impDone: "Kayıt içe aktarıldı. Oynamak için “{b}” düğmesine tıkla.", err_no_save: "Bu klasörde oyuna ait kayıt yok. Diğer launcherın klasörünü ya da 7952987A adlı klasörü seç.", err_save_ours: "Bu Mirage’ın kendi klasörü: kayıtları zaten listede.", err_save_odd: "Bu klasör bir oyun kaydına benzemiyor: hiçbir şey içe aktarılmadı.",
     savesNote: "Oyun değiştirmek hiçbir şeyi silmez: Mirage önce yüklü olanı kopyalar. Oynama süresini Mirage sayar; her oyunun ilerlemesi ve görseli sonra gelecek.",
     beta: "BETA",
     optDefault: "Varsayılan",

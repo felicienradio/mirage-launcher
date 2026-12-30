@@ -41,7 +41,7 @@ LOCALES['it'] = {
     slotWord: " slot",
     slotsWord: " slot",
     empty: "Partita nuova",
-    savesNote: "Cambiare partita non cancella nulla: Mirage copia prima quella in uso. Il tempo di gioco è contato da Mirage; i progressi e un’immagine per ogni partita arriveranno più avanti.",
+    impTitle: "Importa un salvataggio", impIntro: "Mirage cerca i salvataggi degli altri launcher e ne fa una copia. L’originale non cambia, e nemmeno la partita attuale.", impBusy: "Ricerca…", impNone: "Nessun salvataggio trovato automaticamente. Scegli la cartella dell’altro launcher o quella chiamata 7952987A.", impPick: "Scegli una cartella…", impGo: "Importa", impDone: "Salvataggio importato. Clicca su «{b}» per giocarci.", err_no_save: "Nessun salvataggio del gioco in questa cartella. Scegli la cartella dell’altro launcher o quella chiamata 7952987A.", err_save_ours: "Questa è la cartella di Mirage: i suoi salvataggi sono già nell’elenco.", err_save_odd: "Questa cartella non sembra un salvataggio del gioco: non è stato importato nulla.", savesNote: "Cambiare partita non cancella nulla: Mirage copia prima quella in uso. Il tempo di gioco è contato da Mirage; i progressi e un’immagine per ogni partita arriveranno più avanti.",
     beta: "BETA",
     optDefault: "Predefinito",
     optNote: "Sono le impostazioni del motore Mirage. «Predefinito» lascia scegliere al motore. Modificale a gioco chiuso.",

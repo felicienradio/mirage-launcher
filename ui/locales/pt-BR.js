@@ -41,6 +41,7 @@ LOCALES['pt-BR'] = {
     slotWord: " slot",
     slotsWord: " slots",
     empty: "Jogo novo",
+    impTitle: "Importar um save", impIntro: "O Mirage procura os saves dos seus outros launchers e faz uma cópia. O original não muda, nem o seu jogo atual.", impBusy: "Procurando…", impNone: "Nenhum save encontrado automaticamente. Escolha a pasta do outro launcher ou a que se chama 7952987A.", impPick: "Escolher uma pasta…", impGo: "Importar", impDone: "Save importado. Clique em “{b}” para jogar com ele.", err_no_save: "Não há save do jogo nesta pasta. Escolha a pasta do outro launcher ou a que se chama 7952987A.", err_save_ours: "Esta é a pasta do Mirage: os saves dela já estão na lista.", err_save_odd: "Esta pasta não parece um save do jogo: nada foi importado.",
     savesNote: "Trocar de save não apaga nada: o Mirage copia antes o que está em uso. O tempo de jogo é contado pelo Mirage; o progresso e uma imagem de cada save virão depois.",
     beta: "BETA",
     optDefault: "Padrão",

@@ -41,7 +41,7 @@ LOCALES['zh-CN'] = {
   slotWord: ' 个存档位',
   slotsWord: ' 个存档位',
   empty: '全新存档',
-  savesNote: '切换存档不会删除任何内容:Mirage 会先复制当前存档。游戏时长由 Mirage 统计;各存档的进度和封面图将在以后加入。',
+  impTitle: "导入存档", impIntro: "Mirage 会查找其他启动器的存档并复制一份。原存档和当前存档都不会改变。", impBusy: "正在查找…", impNone: "没有自动找到存档。请选择另一个启动器的文件夹，或名为 7952987A 的文件夹。", impPick: "选择文件夹…", impGo: "导入", impDone: "存档已导入。点击“{b}”即可使用。", err_no_save: "此文件夹中没有游戏存档。请选择另一个启动器的文件夹，或名为 7952987A 的文件夹。", err_save_ours: "这是 Mirage 自己的文件夹：其中的存档已在列表中。", err_save_odd: "此文件夹不像游戏存档：未导入任何内容。", savesNote: '切换存档不会删除任何内容:Mirage 会先复制当前存档。游戏时长由 Mirage 统计;各存档的进度和封面图将在以后加入。',
   beta: '测试版',
   optDefault: '默认',
   optNote: "这些是 Mirage 引擎的设置。“默认”表示由引擎决定。请在游戏关闭时修改。",

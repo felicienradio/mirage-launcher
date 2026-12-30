@@ -41,7 +41,7 @@ LOCALES['zh-TW'] = {
   slotWord: ' 個存檔欄位',
   slotsWord: ' 個存檔欄位',
   empty: '全新存檔',
-  savesNote: '切換存檔不會刪除任何資料:Mirage 會先複製目前的存檔。遊玩時間由 Mirage 計算;各存檔的進度和縮圖將於日後加入。',
+  impTitle: "匯入存檔", impIntro: "Mirage 會尋找其他啟動器的存檔並複製一份。原存檔和目前的存檔都不會改變。", impBusy: "正在尋找…", impNone: "沒有自動找到存檔。請選擇另一個啟動器的資料夾，或名為 7952987A 的資料夾。", impPick: "選擇資料夾…", impGo: "匯入", impDone: "存檔已匯入。點擊「{b}」即可使用。", err_no_save: "此資料夾中沒有遊戲存檔。請選擇另一個啟動器的資料夾，或名為 7952987A 的資料夾。", err_save_ours: "這是 Mirage 自己的資料夾：其中的存檔已在清單中。", err_save_odd: "此資料夾不像遊戲存檔：未匯入任何內容。", savesNote: '切換存檔不會刪除任何資料:Mirage 會先複製目前的存檔。遊玩時間由 Mirage 計算;各存檔的進度和縮圖將於日後加入。',
   beta: '測試版',
   optDefault: '預設',
   optNote: "這些是 Mirage 引擎的設定。「預設」表示由引擎決定。請在遊戲關閉時變更。",

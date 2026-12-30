@@ -10,6 +10,7 @@ LOCALES['es'] = {
     slots: "Ranuras en el juego", size: "Tamaño", duplicate: "Duplicar", active: "ACTIVA", del: "Eliminar", delSure: "¿Seguro?",
     party_active: "Esta partida está puesta en el juego: juega antes con otra para poder eliminarla.",
     useThis: "Jugar esta partida", isActive: "Partida en uso", hours: " h ", slotWord: " ranura", slotsWord: " ranuras", empty: "Partida nueva",
+    impTitle: "Importar una partida", impIntro: "Mirage busca las partidas guardadas de tus otros launchers y hace una copia. El original no cambia, ni tampoco tu partida actual.", impBusy: "Buscando…", impNone: "No se encontró ninguna partida automáticamente. Elige la carpeta del otro launcher o la que se llama 7952987A.", impPick: "Elegir una carpeta…", impGo: "Importar", impDone: "Partida importada. Haz clic en «{b}» para jugarla.", err_no_save: "No hay ninguna partida del juego en esta carpeta. Elige la carpeta del otro launcher o la que se llama 7952987A.", err_save_ours: "Esta es la carpeta de Mirage: sus partidas ya están en la lista.", err_save_odd: "Esta carpeta no parece una partida del juego: no se importó nada.",
     savesNote: "Cambiar de partida no borra nada: Mirage copia antes la que está puesta. El tiempo lo cuenta Mirage; el progreso y una imagen de cada partida llegarán después.",
     beta: "BETA", optDefault: "Por defecto",
     optNote: "Son los ajustes del motor Mirage. «Por defecto» deja que elija el motor. Cámbialos con el juego cerrado.",

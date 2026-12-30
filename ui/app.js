@@ -15,6 +15,7 @@ const TEXT = {
     party: 'Sauvegarde', newParty: 'Nouvelle partie', newName: 'Nouvelle partie', partyName: 'Nom de la partie', playTime: 'Temps de jeu avec Mirage', slots: 'Emplacements dans le jeu', size: 'Taille', duplicate: 'Dupliquer', active: 'ACTIVE',
     del: 'Supprimer', delSure: 'Confirmer ?', party_active: 'Cette partie est en place dans le jeu : joue d’abord avec une autre pour pouvoir la supprimer.',
     useThis: 'Jouer avec cette partie', isActive: 'Partie en place', hours: ' h ', slotWord: ' emplacement', slotsWord: ' emplacements', empty: 'Partie neuve',
+    impTitle: 'Importer une sauvegarde', impIntro: 'Mirage cherche les sauvegardes de tes autres launchers et en fait une copie. L’original ne change pas, ta partie en place non plus.', impBusy: 'Recherche…', impNone: 'Aucune sauvegarde trouvée toute seule. Choisis le dossier de l’autre launcher, ou celui qui s’appelle 7952987A.', impPick: 'Choisir un dossier…', impGo: 'Importer', impDone: 'Sauvegarde importée. Clique sur « {b} » pour y jouer.', err_no_save: 'Aucune sauvegarde du jeu dans ce dossier. Choisis le dossier de l’autre launcher, ou celui qui s’appelle 7952987A.', err_save_ours: 'Ce dossier est celui de Mirage : ses sauvegardes sont déjà dans la liste.', err_save_odd: 'Ce dossier ne ressemble pas à une sauvegarde du jeu : rien n’a été importé.',
     savesNote: 'Changer de partie ne supprime rien : Mirage copie d’abord celle en place. Le temps de jeu est compté par Mirage ; la progression et l’image de chaque partie viendront ensuite.',
     beta: 'BÊTA', optDefault: 'Par défaut', optNote: "Ce sont les réglages du moteur Mirage. « Par défaut » laisse le moteur choisir. Se change jeu fermé.", optStart: 'au prochain lancement', optReset: 'au prochain chargement',
     g_overlay: 'Overlays en jeu (F9)', ov_show: 'Affichage au lancement', ov_size: 'Taille des overlays', ov_corner: 'Position', ov_color: 'Couleur du fond', ov_opacity: 'Opacité du fond',
@@ -63,6 +64,7 @@ c_engine: "Moteur (essais)", tuOff: "Désactivé", tuOn: "Activé", tu_fast_simu
     party: 'Save', newParty: 'New game', newName: 'New game', partyName: 'Name of this game', playTime: 'Play time with Mirage', slots: 'Slots in the game', size: 'Size', duplicate: 'Duplicate', active: 'ACTIVE',
     del: 'Delete', delSure: 'Confirm?', party_active: 'This game is in place in the game: play with another one first to delete it.',
     useThis: 'Play with this game', isActive: 'Game in place', hours: ' h ', slotWord: ' slot', slotsWord: ' slots', empty: 'New game',
+    impTitle: 'Import a save', impIntro: 'Mirage looks for the saves of your other launchers and makes a copy. The original does not change, nor does your current game.', impBusy: 'Searching…', impNone: 'No save was found automatically. Choose the other launcher’s folder, or the one named 7952987A.', impPick: 'Choose a folder…', impGo: 'Import', impDone: 'Save imported. Click “{b}” to play it.', err_no_save: 'No save of the game in this folder. Choose the other launcher’s folder, or the one named 7952987A.', err_save_ours: 'This is Mirage’s own folder: its saves are already in the list.', err_save_odd: 'This folder does not look like a save of the game: nothing was imported.',
     savesNote: 'Switching games deletes nothing: Mirage first copies the one in place. Play time is counted by Mirage; progress and a picture for each game will come later.',
     beta: 'BETA', optDefault: 'Default', optNote: "These are the settings of the Mirage engine. “Default” lets the engine choose. Change them with the game closed.", optStart: 'at next launch', optReset: 'at next load',
     g_overlay: 'In-game overlays (F9)', ov_show: 'Shown at launch', ov_size: 'Overlay size', ov_corner: 'Position', ov_color: 'Background colour', ov_opacity: 'Background opacity',
@@ -152,6 +154,7 @@ document.querySelectorAll('button.tab').forEach((el) => el.classList.toggle('on'
   renderKeys();
   renderLaunch();
   renderSaves();
+  renderImport();
   $('mark').style.display = view === 'play' ? '' : 'none';
   if (!st) return;
   const ready = st.game_ok;
@@ -517,12 +520,43 @@ async function loadSaves() {
 }
 
 async function savesChange(what, id, name) {
+  $('impSaid').textContent = '';
   $('savesError').textContent = '';
   try { await invoke('saves_change', { what, id, name }); } catch (error) { $('savesError').textContent = explain(error); }
   await loadSaves();
   if (what === 'new') picked = (parties.find((p) => p.active) || { id: picked }).id;
   render();
 }
+
+// Venir d'un autre launcher : `importing` est nul (fermé), 'busy', ou la liste trouvée.
+let importing = null;
+function renderImport() {
+  $('impBox').hidden = importing === null;
+  document.querySelector('#view-saves .cols').hidden = importing !== null;
+  if (importing === null) return;
+  const busyNow = importing === 'busy', list = busyNow ? [] : importing;
+  $('impText').textContent = busyNow ? t('impBusy') : list.length ? t('impIntro') : t('impNone');
+  $('impPick').disabled = busyNow;
+  $('impList').replaceChildren(...list.map((s, i) => {
+    const row = document.createElement('div'), what = document.createElement('span'), nm = document.createElement('b'), sub = document.createElement('small'), go = document.createElement('button');
+    row.className = 'improw'; what.className = 'impwhat'; nm.textContent = s.name;
+    sub.textContent = [slotsText(s.slots), s.last ? day(s.last) : ''].filter(Boolean).join(' · '); what.title = s.path;
+    what.append(nm, sub); go.className = 'ghost'; go.textContent = t('impGo'); go.addEventListener('click', () => importSave(i));
+    row.append(what, go); return row;
+  }));
+}
+async function findSaves(command) {
+  const before = importing; importing = 'busy'; $('impError').textContent = ''; $('impSaid').textContent = ''; renderImport();
+  try { const found = await invoke(command); importing = found === null ? before : found; } catch (error) { importing = Array.isArray(before) ? before : []; $('impError').textContent = explain(error); }
+  renderImport();
+}
+async function importSave(i) {
+  importing = 'busy'; $('impError').textContent = ''; renderImport();
+  try { const id = await invoke('saves_import', { n: i }); importing = null; await loadSaves(); picked = id; $('impSaid').textContent = t('impDone').replace('{b}', t('useThis')); } catch (error) { importing = []; $('impError').textContent = explain(error); }
+  render();
+}
+$('impOpen').addEventListener('click', () => { if (importing === null) findSaves('saves_find'); else { importing = null; $('impError').textContent = ''; renderImport(); } });
+$('impPick').addEventListener('click', () => findSaves('saves_pick'));
 
 // ---------------------------------------------------------------- multijoueur
 function renderMp() {

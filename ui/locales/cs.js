@@ -41,7 +41,7 @@ LOCALES['cs'] = {
     slotWord: ' slot',
     slotsWord: ' slotů',
     empty: 'Čistá hra',
-    savesNote: 'Přepnutí hry nic nemaže: Mirage nejdřív zkopíruje tu současnou. Herní čas počítá Mirage; postup a obrázek každé hry přibudou později.',
+    impTitle: "Importovat uloženou hru", impIntro: "Mirage hledá uložené hry tvých ostatních launcherů a udělá jejich kopii. Originál ani tvoje současná hra se nezmění.", impBusy: "Hledání…", impNone: "Žádná uložená hra nebyla nalezena automaticky. Vyber složku druhého launcheru nebo složku s názvem 7952987A.", impPick: "Vybrat složku…", impGo: "Importovat", impDone: "Uložená hra importována. Klikni na „{b}“ a hraj.", err_no_save: "V této složce není žádná uložená hra. Vyber složku druhého launcheru nebo složku s názvem 7952987A.", err_save_ours: "Toto je složka Mirage: její uložené hry už jsou v seznamu.", err_save_odd: "Tato složka nevypadá jako uložená hra: nic se neimportovalo.", savesNote: 'Přepnutí hry nic nemaže: Mirage nejdřív zkopíruje tu současnou. Herní čas počítá Mirage; postup a obrázek každé hry přibudou později.',
     beta: 'BETA',
     optDefault: 'Výchozí',
     optNote: "Tohle jsou nastavení enginu Mirage. „Výchozí“ nechá rozhodnout engine. Měň je při zavřené hře.",

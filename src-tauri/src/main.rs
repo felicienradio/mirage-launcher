@@ -680,6 +680,58 @@ fn saves_change(what: String, id: String, name: String) -> Result<(), String> {
     save_config(&cfg)
 }
 
+/// Les sauvegardes d'ailleurs montrées au joueur : l'interface n'en rend que le numéro, jamais un chemin.
+static ELSEWHERE: Mutex<Vec<saves::Source>> = Mutex::new(Vec::new());
+
+#[derive(Serialize)]
+struct SaveFound {
+    name: String,
+    path: String,
+    slots: usize,
+    last: u64,
+}
+
+fn show_found(found: Vec<saves::Source>) -> Vec<SaveFound> {
+    let shown = found.iter().map(|s| SaveFound { name: s.name.clone(), path: s.dir.display().to_string(), slots: s.slots, last: s.last }).collect();
+    *ELSEWHERE.lock().unwrap_or_else(|e| e.into_inner()) = found;
+    shown
+}
+
+/// Les dossiers de Mirage : leurs sauvegardes sont déjà dans la liste des parties.
+fn saves_kept() -> Vec<PathBuf> {
+    vec![config_path().parent().map(Path::to_path_buf).unwrap_or_default(), native_dir(&load_config())].into_iter().filter(|p| !p.as_os_str().is_empty()).collect()
+}
+
+/// Cherche les sauvegardes des autres launchers à leur place habituelle.
+#[tauri::command(async)]
+fn saves_find() -> Vec<SaveFound> {
+    let roots: Vec<PathBuf> = [dirs::config_dir(), dirs::data_local_dir()].into_iter().flatten().collect();
+    let found = saves::elsewhere(&roots, &saves_kept());
+    journal::log("info", &format!("sauvegardes d'ailleurs: {} trouvée(s)", found.len()));
+    show_found(found)
+}
+
+/// Fait choisir un dossier et y cherche des sauvegardes. Rien si le joueur annule.
+#[tauri::command]
+async fn saves_pick(app: AppHandle) -> Result<Option<Vec<SaveFound>>, String> {
+    let Some(picked) = app.dialog().file().blocking_pick_folder() else { return Ok(None) };
+    let picked = picked.into_path().map_err(|e| e.to_string())?;
+    Ok(Some(show_found(saves::chosen(&picked, &saves_kept())?)))
+}
+
+/// Copie la sauvegarde numéro `n` dans une partie neuve. Celle en place ne change pas.
+#[tauri::command(async)]
+fn saves_import(n: usize) -> Result<String, String> {
+    let from = ELSEWHERE.lock().unwrap_or_else(|e| e.into_inner()).get(n).cloned().ok_or("no_save")?;
+    let mut cfg = load_config();
+    let p = places(&cfg);
+    // (La partie en place doit déjà avoir la sienne : sinon l'importée serait prise pour elle.)
+    active_party(&mut cfg, &p)?;
+    let done = saves::import(&p, &from, engine::now());
+    journal::log(if done.is_ok() { "info" } else { "error" }, &format!("sauvegarde importée de {}: {}", from.name, done.as_ref().map_or_else(|e| e.as_str(), |_| "oui")));
+    done
+}
+
 fn discord_start() -> Option<DiscordIpcClient> {
     if DISCORD_APP_ID.is_empty() {
         return None;
@@ -1293,7 +1345,7 @@ fn main() {
             .build(app)?;
             Ok(())
         })
-        .invoke_handler(tauri::generate_handler![options_set_all, clean_scan, clean_delete, account_get, account_login, account_logout, self_update, play_now, mp_get, mp_servers, mp_join, status, set_lang, pick_folder, window_action, play, engine_update, saves_list, saves_change, set_send_logs, home_images, options_get, options_set, launch_get, launch_set, keys_get, keys_set, overlay_get, overlay_set, tune_get, tune_set, hardware, bug_send])
+        .invoke_handler(tauri::generate_handler![options_set_all, clean_scan, clean_delete, account_get, account_login, account_logout, self_update, play_now, mp_get, mp_servers, mp_join, status, set_lang, pick_folder, window_action, play, engine_update, saves_list, saves_change, saves_find, saves_pick, saves_import, set_send_logs, home_images, options_get, options_set, launch_get, launch_set, keys_get, keys_set, overlay_get, overlay_set, tune_get, tune_set, hardware, bug_send])
         .run(tauri::generate_context!())
         .expect("Mirage n'a pas pu démarrer");
 }

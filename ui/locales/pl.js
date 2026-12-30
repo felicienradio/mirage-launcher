@@ -41,7 +41,7 @@ LOCALES['pl'] = {
     slotWord: ' slot',
     slotsWord: ' slotów',
     empty: 'Świeża gra',
-    savesNote: 'Zmiana gry niczego nie usuwa: Mirage najpierw kopiuje bieżącą. Czas gry liczy Mirage; postęp i obrazek każdej gry pojawią się później.',
+    impTitle: "Importuj zapis", impIntro: "Mirage szuka zapisów z innych launcherów i robi ich kopię. Oryginał ani obecna gra się nie zmieniają.", impBusy: "Szukanie…", impNone: "Nie znaleziono zapisu automatycznie. Wybierz folder innego launchera albo folder o nazwie 7952987A.", impPick: "Wybierz folder…", impGo: "Importuj", impDone: "Zapis zaimportowany. Kliknij „{b}”, aby w niego zagrać.", err_no_save: "W tym folderze nie ma zapisu gry. Wybierz folder innego launchera albo folder o nazwie 7952987A.", err_save_ours: "To folder Mirage: jego zapisy są już na liście.", err_save_odd: "Ten folder nie wygląda na zapis gry: nic nie zaimportowano.", savesNote: 'Zmiana gry niczego nie usuwa: Mirage najpierw kopiuje bieżącą. Czas gry liczy Mirage; postęp i obrazek każdej gry pojawią się później.',
     beta: 'BETA',
     optDefault: 'Domyślnie',
     optNote: "To ustawienia silnika Mirage. „Domyślnie” zostawia wybór silnikowi. Zmieniaj przy zamkniętej grze.",
