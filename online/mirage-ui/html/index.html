@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Mirage</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <defs>
+    <linearGradient id="mg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#b9a4e6"/></linearGradient>
+    <mask id="mm" maskUnits="userSpaceOnUse" x="-50" y="-50" width="500" height="520"><rect x="-50" y="-50" width="500" height="520" fill="#fff"/><path d="M-50 282.75L450 135.25" stroke="#000" stroke-width="16"/></mask>
+    <symbol id="m" viewBox="30 50 340 300"><g mask="url(#mm)"><polygon points="40,340 40,60 118,60 200,190 282,60 360,60 360,340 284,340 284,196 200,326 116,196 116,340" fill="url(#mg)"/></g></symbol>
+    <symbol id="i-sante" viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11.2A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.8C20 16 12 21 12 21z"/></symbol>
+    <symbol id="i-armure" viewBox="0 0 24 24"><path d="M12 2l8 3.2v5.6c0 5-3.4 9.2-8 11.2-4.6-2-8-6.2-8-11.2V5.2z"/></symbol>
+    <symbol id="i-faim" viewBox="0 0 24 24"><path d="M3.5 10.5a8.5 7 0 0 1 17 0zM3 12.500h18v2.500H3zM4.500 17h15a2.500 2.500 0 0 1-2.500 3h-10a2.500 2.500 0 0 1-2.500-3z"/></symbol>
+    <symbol id="i-soif" viewBox="0 0 24 24"><path d="M12 2.500s6.500 7 6.500 12a6.500 6.500 0 0 1-13 0c0-5 6.500-12 6.500-12z"/></symbol>
+    <symbol id="i-micro" viewBox="0 0 24 24"><rect x="8.5" y="2" width="7" height="12.5" rx="3.5"/><path d="M5 10.5v1a7 7 0 0 0 6 6.9V22h2v-3.6a7 7 0 0 0 6-6.900v-1h-2v1a5 5 0 0 1-10 0v-1z"/></symbol>
+    <symbol id="i-etoile" viewBox="0 0 24 24"><path d="M12 2l3 6.700 7.300.8-5.400 5 1.500 7.200L12 18l-6.400 3.700 1.500-7.200-5.400-5L9 8.700z"/></symbol>
+    <symbol id="i-voiture" viewBox="0 0 24 24"><path d="M5.500 6h13l2.500 6v7h-3v-2H6v2H3v-7zM7 8l-1.500 4h13L17 8zM6.500 13.500a1.300 1.300 0 1 0 0 2.600 1.300 1.300 0 0 0 0-2.600zm11 0a1.300 1.300 0 1 0 0 2.600 1.300 1.300 0 0 0 0-2.600z"/></symbol>
+    <symbol id="i-soin" viewBox="0 0 24 24"><path d="M9.500 3h5v6.500H21v5h-6.500V21h-5v-6.500H3v-5h6.500z"/></symbol>
+    <symbol id="i-gilet" viewBox="0 0 24 24"><path d="M6 2h3a3 3 0 0 0 6 0h3v5.500l2 2.500v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V10l2-2.500z"/></symbol>
+    <symbol id="i-reparer" viewBox="0 0 24 24"><path d="M21 6.500l-3.500 3.500-3-.5-.5-3L17.500 3A6 6 0 0 0 10 10.500L3 17.500a2.500 2.500 0 0 0 3.500 3.500l7-7A6 6 0 0 0 21 6.500z"/></symbol>
+  </defs>
+</svg>
+
+<div id="hud">
+  <div class="ombre haut-gauche"></div><div class="ombre haut-droite"></div>
+
+  <section id="chat" class="sh">
+    <div id="lignes"></div>
+    <form id="saisie" hidden autocomplete="off"><b id="canal">Dire</b><input id="texte" maxlength="150" spellcheck="false" aria-label="Message"><small>Entrée pour envoyer</small></form>
+    <div id="aides" hidden></div>
+  </section>
+
+  <section id="haut" class="sh">
+    <div id="voix">
+      <span class="portee"><small id="voix-nom">VOIX</small><span class="barres"><i></i><i></i><i></i></span></span>
+      <span class="orbe"><i class="o2"></i><i class="o1"></i><i class="fond"></i><svg><use href="#i-micro"/></svg></span>
+    </div>
+    <div id="horloge"><span><b id="heure">--:--</b><small id="jour"></small></span><i id="astre"></i></div>
+  </section>
+  <section id="compte" class="sh">
+    <div id="argent"></div>
+    <div id="metier"></div>
+    <div id="etoiles"></div>
+  </section>
+  <section id="parleurs" class="sh"></section>
+  <section id="notes"></section>
+
+  <section id="jauges"></section>
+
+  <section id="course" class="verre" hidden><small>LIVRAISON</small><b id="course-m"></b><span id="course-p"></span></section>
+  <section id="invite" class="verre" hidden><kbd class="au-clavier">F1</kbd><kbd class="a-la-manette">Garde ⧉</kbd><span><b id="invite-nom"></b><small id="invite-aide"></small></span></section>
+
+  <section id="compteur" class="sh" hidden>
+    <svg viewBox="0 0 220 220"><path class="piste" d="M44.900 175.100A92 92 0 1 1 175.100 175.100" pathLength="100"/><path class="plein" id="aiguille" d="M44.900 175.100A92 92 0 1 1 175.100 175.100" pathLength="100" stroke-dasharray="0 200"/></svg>
+    <div class="vitesse"><b id="kmh">0</b><small>KM/H</small></div>
+    <div class="moteur"><svg><use href="#i-reparer"/></svg><i><em id="etat-moteur"></em></i></div>
+  </section>
+</div>
+
+<div id="mort" hidden><div><svg class="logo"><use href="#m"/></svg><h1>À terre</h1><p id="mort-par"></p><small>Retour à l’hôpital dans un instant</small></div></div>
+
+<div id="joueurs" hidden><div class="verre panneau">
+  <header><h1 class="titre">Joueurs</h1><span class="pastille" id="joueurs-n"></span></header>
+  <div class="tete"><span>N°</span><span>JOUEUR</span><span>MÉTIER</span><span>DISTANCE</span><span>PING</span></div>
+  <div id="joueurs-liste" class="defile"></div>
+</div></div>
+
+<div id="menu" hidden><div class="verre panneau">
+  <header><svg class="logo"><use href="#m"/></svg><b class="marque">Mirage</b><nav id="onglets"></nav><span class="solde" id="menu-argent"></span></header>
+  <div id="vue" class="defile"></div>
+  <footer class="au-clavier"><span><kbd>↑</kbd><kbd>↓</kbd> Choisir</span><span><kbd>←</kbd><kbd>→</kbd> Onglet</span><span><kbd>Entrée</kbd> Valider</span><span><kbd>Échap</kbd> Fermer</span></footer><footer class="a-la-manette"><span><kbd>✚</kbd> Choisir</span><span><kbd>LB</kbd><kbd>RB</kbd> Onglet</span><span><kbd class="a">A</kbd> Valider</span><span><kbd class="b">B</kbd> Retour</span></footer>
+</div></div>
+
+<div id="pause" hidden>
+  <div class="colonne"><h1 class="titre">Mirage</h1><p id="pause-serveur"></p><nav id="pause-choix"></nav></div>
+  <svg class="grand" viewBox="30 50 340 300"><use href="#m" x="30" y="50" width="340" height="300"/></svg>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

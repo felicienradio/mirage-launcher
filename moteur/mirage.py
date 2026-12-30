@@ -72,7 +72,7 @@ change(panels / "overlay/stats.rs", [
 change(panels / "page.rs", [('"SUSPECT NATIVE", How::of(QUIET)', '"MIRAGE", How::of(QUIET)')])
 change(panels / "f1/look.rs", [('        title: "SUSPECT NATIVE".to_owned(),', '        title: "MIRAGE".to_owned(),')])
 change(panels / "f1/studio.rs", [('format!("SUSPECT NATIVE \\u{b7} {}"', 'format!("MIRAGE \\u{b7} {}"')])
-change(panels / "awards.rs", [('p.text("SUSPECT NATIVE", 1573.0', 'p.text("MIRAGE", 1573.0')])
+change(panels / "awards.rs", [('p.text("SUSPECT NATIVE", 1573.0', 'p.text("MIRAGE", 1573.0'), ('p.text(&v.title, 100.0, 25.0,', 'p.text(&v.title, 108.0, 25.0,')])
 change(root / "native/crates/suspect-pc/src/system/window.rs", [('const TITLE: &std::ffi::CStr = c"SUSPECT NATIVE";', 'const TITLE: &std::ffi::CStr = c"MIRAGE";')])
 
 
@@ -310,3 +310,200 @@ change(pc / "screenshot.rs", [
     ('panels::notice("Screenshot", format!("not taken: {why}"));', 'panels::notice(panels::fr("Screenshot", "Capture d’écran"), if panels::fr("", "fr").is_empty() { format!("not taken: {why}") } else { format!("pas prise : {why}") });'),
     ('panels::notice("Screenshot", path.file_name()', 'panels::notice(panels::fr("Screenshot", "Capture d’écran"), path.file_name()'),
 ])
+
+# La simulation rapide (code de PengVIn, GPL-3.0-or-later) : ce qui est loin ou caché est calculé moins souvent.
+engine = pc / "engine"
+own = pathlib.Path(__file__).resolve().parent / "simulation_rapide"
+for piece in sorted(own.rglob("*.rs")):
+    place = engine / piece.relative_to(own)
+    place.parent.mkdir(parents=True, exist_ok=True)
+    place.write_bytes(piece.read_bytes().replace(b"\r\n", b"\n"))
+    print("ajouté :", place.relative_to(root))
+change(engine / "mod.rs", [
+    ("mod event_pool;\n", "mod event_pool;\nmod fast_simulation;\n"),
+    ("        object_room::install(base)?;\n", "        object_room::install(base)?;\n        fast_simulation::install(base)?;\n"),
+])
+
+# Les interfaces du moteur au style Mirage : le M du launcher à la place du S de Suspect, partout où il est dessiné.
+M = [(40, 340), (40, 60), (118, 60), (200, 190), (282, 60), (360, 60), (360, 340), (284, 340), (284, 196), (200, 326), (116, 196), (116, 340)]
+
+
+def half(above):
+    """Le M coupé par le trait du logo : ce qui est au-dessus, ou au-dessous. Dans une boîte de 48 sur 42."""
+    # (Le trait va de (-50, 282,75) à (450, 135,25) ; il est large de 16, un peu plus ici pour rester visible en petit.)
+    def side(p):
+        d = p[1] - (268 - 0.295 * p[0]) + (11 if above else -11)
+        return -d if above else d
+
+    out = []
+    for a, b in zip(M, M[1:] + M[:1]):
+        da, db = side(a), side(b)
+        if da >= 0:
+            out.append(a)
+        if (da >= 0) != (db >= 0):
+            t = da / (da - db)
+            out.append((a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t))
+    return [((x - 40) * 0.15, (y - 60) * 0.15) for x, y in out]
+
+
+def points(of):
+    return "[" + ", ".join(f"({x:.3f}, {y:.3f})" for x, y in of) + "]"
+
+
+UPPER, LOWER = half(True), half(False)
+dfont = panels / "f1/overlay/dfont.rs"
+between(dfont, "/// The S as the launcher draws it", "/// How wide the S is when it is so high.", f"""/// (Mirage) Le M du launcher, dans une boîte de 48 sur 42 : ce qui est au-dessus de son trait, et ce qui est dessous.
+const SIGNATURE_BOX: (f32, f32) = (48.0, 42.0);
+#[rustfmt::skip]
+const SIGNATURE_UPPER: [(f32, f32); {len(UPPER)}] = {points(UPPER)};
+#[rustfmt::skip]
+const SIGNATURE_LOWER: [(f32, f32); {len(LOWER)}] = {points(LOWER)};
+
+""")
+change(dfont, [
+    ("let lower = SIGNATURE_UPPER.map(|(x, y)| (x0 + (SIGNATURE_BOX.0 - x) * scale, y0 + (SIGNATURE_BOX.1 - y) * scale));",
+     "let lower = SIGNATURE_LOWER.map(|(x, y)| (x0 + x * scale, y0 + y * scale));"),
+    ("for piece in [&upper, &lower] {", "for piece in [&upper[..], &lower[..]] {"),
+])
+between(dfont, "    fn the_signature_is_the_launchers_s() {\n", "    #[test]\n    fn a_frame_of_glass_goes_around_a_panel_and_leaves_its_middle() {", """    fn the_signature_is_the_launchers_s() {
+        // (Mirage) Le M : quatre fois sa boîte. Ses deux jambes, vides entre elles en bas, et le trait qui le coupe.
+        let black = (0, 0, 0);
+        assert_eq!(signature_width(168.0), 192.0);
+        let mut canvas = Canvas::new(200, 176).unwrap();
+        canvas.clear(black);
+        canvas.signature((4.0, 4.0), 168.0, Some((255, 255, 255)));
+        let white = (255, 255, 255);
+        assert_eq!([canvas.pixel(20, 30), canvas.pixel(180, 30), canvas.pixel(20, 160), canvas.pixel(180, 160)], [white; 4]);
+        assert_eq!([canvas.pixel(100, 10), canvas.pixel(80, 165), canvas.pixel(1, 1), canvas.pixel(26, 115)], [black; 4]);
+    }
+
+""")
+change(panels / "theme.rs", [
+    ("[(0xFF, 0xFF, 0xFF), (0xC1, 0xD5, 0xEF), (0xF8, 0xFA, 0xFF)];", "[(0xFF, 0xFF, 0xFF), (0xE4, 0xD9, 0xF8), (0xB9, 0xA4, 0xE6)];"),
+])
+change(panels / "page.rs", [
+    ("const S: [f32; 2] = [1.26, 1.38];", "const S: [f32; 2] = [1.58, 1.38];"),
+    # (Une fenêtre part du violet du menu, pas du noir.)
+    ("round: 1.0, ground: ([INK, GROUND], 1.0)", "round: 1.0, ground: ([super::theme::rgb(super::theme::GLASS_TOP), GROUND], 1.0)"),
+])
+
+change(panels / "paint.rs", [("assert!((at(w / 2, 3) & 255) < (at(w / 2, h - 3) & 255), \"deep black at its top, the night's blue below\");", "assert!((at(w / 2, 3) & 255) > (at(w / 2, h - 3) & 255), \"the menu's violet at its top, the night below\");")])
+
+# « Préparation des shaders », avant le jeu : le même panneau que le menu Mirage (en-tête au M, grand titre, carte, bouton argent).
+between(panels / "waiting.rs", "    page.signed([MARGIN, 1.25]);\n", "/// How long the rest takes, as it was worked out;", """    page.shape([MARGIN, 1.15], [2.2, 1.93], Shape::Signature);
+    page.words([MARGIN + 2.95, 0.95], [16.0, 2.3], "Mirage", How::of(TEXT).em(1.45).bold());
+    if over == Spot::Close {
+        page.shape(CLOSE[0], CLOSE[1], Shape::Round(0.7, TEXT, 0.15));
+    }
+    page.words(CLOSE[0], CLOSE[1], "\\u{d7}", How::of(if over == Spot::Close { TEXT } else { QUIET }).em(1.35).at(Side::Middle));
+    page.shape([0.1, 4.2], [SIZE_OF[0] - 0.2, 0.1], Shape::Line);
+    let title = i18n::text("preload.title");
+    let em = (ROOM / super::paint::width(title, true)).clamp(0.9, 1.9);
+    page.words([MARGIN, 5.1], [ROOM, 2.6], title, How::of(TEXT).em(em).bold());
+    page.words([MARGIN, 7.9], [ROOM, 2.7], i18n::text("preload.description"), How::of(QUIET).em(0.94).wrap());
+    // (La carte : un bord fin, un fond violet nuit, une lueur en haut à droite.)
+    const CARD: [[f32; 2]; 2] = [[MARGIN, 11.2], [ROOM, 4.9]];
+    const IN: f32 = 1.3;
+    let [[x, y], [w, h]] = CARD;
+    page.shape([x, y], [w, h], Shape::Round(0.95, [0x4D, 0x40, 0x6B], 1.0));
+    page.shape([x + 0.07, y + 0.07], [w - 0.14, h - 0.14], Shape::Round(0.9, [0x10, 0x08, 0x20], 1.0));
+    let part = if now.begins { 1.0 } else { now.part };
+    page.shape([x + IN, y + 3.3], [w - 2.0 * IN, 0.6], Shape::Progress(part));
+    if now.begins {
+        page.words([x + IN, y + 0.8], [w - 2.0 * IN, 2.2], i18n::text("profiles.launching"), How::of(TEXT).em(1.4).bold());
+        return page;
+    }
+    page.words([x + IN, y + 0.6], [w / 2.0 - IN, 2.5], format!("{} %", (part * 100.0) as u32), How::of(TEXT).em(1.9).bold());
+    page.words([x + w / 2.0, y + 1.3], [w / 2.0 - IN, 1.5], how_long(now.left), How::of(QUIET).at(Side::Right));
+    let [[x, y], [w, h]] = BUTTON;
+    if over == Spot::Button {
+        page.shape([x - 0.16, y - 0.16], [w + 0.32, h + 0.32], Shape::Round(0.9, ACCENT, 1.0));
+    }
+    page.shape([x, y], [w, h], Shape::Round(0.75, [0xF1, 0xEC, 0xFB], 1.0));
+    page.words([x + 0.8, y], [w - 1.6, h], i18n::text("preload.play_now"), How::of(INK).bold().at(Side::Middle));
+    page.words([MARGIN, y - 0.35], [ROOM - w - 1.6, 3.15], i18n::text("preload.play_now_description"), How::of(FAINT).em(0.82).wrap());
+    page
+}
+
+""")
+change(panels / "waiting.rs", [
+    ("const SIZE_OF: [f32; 2] = [36.0, 18.0];", "const SIZE_OF: [f32; 2] = [36.0, 21.0];"),
+    ("if now.begins { 14.6 }", "if now.begins { 18.3 }"),
+    ("- MARGIN - 11.5, 13.95], [11.5, 2.25]];", "- MARGIN - 11.5, 17.2], [11.5, 2.5]];"),
+    ("(at(28.0, 15.0), at(28.0, 13.0), at(5.0, 15.0),", "(at(28.0, 18.0), at(28.0, 16.0), at(5.0, 18.0),"),
+    ("spot([560.0, 300.0], 20.0, true)", "spot([560.0, 360.0], 20.0, true)"),
+    ("at(18.0, 9.0) >> 24 == 255", "at(18.0, 13.0) >> 24 == 255"),
+    ('for part in ["SUSPECT NATIVE", "43 %"', 'for part in ["Mirage", "43 %"'),
+    ('wide("SUSPECT NATIVE"));', 'wide("MIRAGE"));'),
+])
+
+# La carte « création des shaders » pendant le jeu : le M, et une barre violette à gauche comme les lignes du chat.
+change(panels / "building.rs", [
+    ("    const LEFT: f32 = MARGIN + 2.15;", "    const LEFT: f32 = MARGIN + 3.6;"),
+    ("    page.shape([MARGIN, 1.3], [1.26, 1.38], Shape::Signature);", "    page.shape([MARGIN, 1.35], [2.4, 2.1], Shape::Signature);"),
+    ("const SIZE_OF: [f32; 2] = [34.0, 7.9];", "const SIZE_OF: [f32; 2] = [36.0, 7.7];"),
+])
+
+# Les messages à l'écran : une barre de couleur à gauche, comme les lignes du chat de Mirage, au lieu du point.
+change(panels / "notice.rs", [
+    ("        p.shape([MARGIN, y], [DOT, 1.25], dot);\n", "        let colour = if notice.stays == LASTS { WARN } else { ACCENT };\n        p.shape([MARGIN, y + 0.1], [0.2, 2.6], Shape::Round(0.1, colour, 1.0));\n"),
+    ("if let Mark::Shape { shape: Shape::Dot(colour), .. } = m { Some(*colour) }", "if let Mark::Shape { shape: Shape::Dot(colour) | Shape::Round(_, colour, _), .. } = m { Some(*colour) }"),
+])
+
+# La fenêtre du programme lui-même (préparation des fichiers, erreurs), son choix de profil, et son icône.
+suspect = root / "apps/suspect"
+change(suspect / "src/preload_ui.rs", [
+    ("        ink: (2, 3, 7),", "        ink: (5, 3, 10),"),
+    ("        night: (9, 23, 39),", "        night: (18, 11, 34),"),
+    ("        line: (42, 60, 85),", "        line: (58, 46, 85),"),
+    ("        track: (58, 77, 104),", "        track: (74, 61, 104),"),
+    ("        rim: (111, 139, 168),", "        rim: (143, 127, 176),"),
+    ("        ring: (19, 47, 82),", "        ring: (46, 27, 85),"),
+    ("        accent: (154, 226, 255),", "        accent: (201, 168, 255),"),
+    ("        white: (248, 250, 255),", "        white: (250, 248, 255),"),
+    ("        text: (195, 209, 228),", "        text: (207, 198, 228),"),
+    ("        dim: (147, 163, 187),", "        dim: (167, 156, 192),"),
+    ("(204, 221, 243)],", "(224, 212, 248)],"),
+    ("        on_silver: (2, 3, 7),", "        on_silver: (20, 10, 38),"),
+    ('const NAME: &str = "SUSPECT NATIVE";', 'const NAME: &str = "MIRAGE";'),
+    ('format!("SUSPECT NATIVE {}", crate::header::build_name())', 'format!("Mirage {}", crate::header::build_name())'),
+])
+between(suspect / "src/preload_ui.rs", "    /// The upper of the two pieces of Suspect's S,", "    /// `colour` over the pixel `under`,", "")
+between(suspect / "src/preload_ui.rs", "            const STEPS: usize = 12;\n", "            let (w, h) = (self.w, self.h);\n            let pixels = self.pixels();\n            let (x0, x1) = ((l.floor()", f"""            const ROWS: usize = 4;
+            // (Mirage) Le M du launcher, ses deux morceaux, dans une boîte de 48 sur 42.
+            const PIECES: [&[(f32, f32)]; 2] = [&{points(UPPER)}, &{points(LOWER)}];
+            let [l, t, r, b] = at;
+            let t = b - (r - l) * 42.0 / 48.0 - (b - t - (r - l) * 42.0 / 48.0) / 2.0;
+            let b = t + (r - l) * 42.0 / 48.0;
+            let place = |(x, y): (f32, f32)| (l + x / 48.0 * (r - l), t + y / 42.0 * (b - t));
+            let mut sides = Vec::new();
+            for piece in PIECES {{
+                for (i, &from) in piece.iter().enumerate() {{
+                    sides.push((place(from), place(piece[(i + 1) % piece.len()])));
+                }}
+            }}
+""")
+change(suspect / "src/profile_pick.rs", [
+    ('text(c, "SUSPECT NATIVE", name,', 'text(c, "MIRAGE", name,'),
+    ('let title = wide("SUSPECT NATIVE");', 'let title = wide("Mirage");'),
+])
+change(suspect / "src/sdk_offer.rs", [('wide("SUSPECT NATIVE"));', 'wide("Mirage"));')])
+(suspect / "victory-suspect.ico").write_bytes((pathlib.Path(__file__).resolve().parent / "interface/mirage.ico").read_bytes())
+print("changé : icône du programme")
+
+# Le nom des captures d'écran, et « Suspect » dans les textes de toutes les langues (jamais les étoiles « suspect » du jeu).
+change(pc / "screenshot.rs", [
+    ('format!("Suspect_{time}.png") } else { format!("Suspect_{time}_{n}.png") }', 'format!("Mirage_{time}.png") } else { format!("Mirage_{time}_{n}.png") }'),
+    ('"Suspect_2026-12-17_16-35-12.png"', '"Mirage_2026-12-17_16-35-12.png"'),
+    ('"Suspect_2026-12-17_16-35-12_1.png"', '"Mirage_2026-12-17_16-35-12_1.png"'),
+])
+for path in sorted((root / "locales").glob("*.json")):
+    lines = path.read_text(encoding="utf-8").split("\n")
+    for i, line in enumerate(lines):
+        name, sep, value = line.partition('": "')
+        if sep:
+            if "achievements.pause_menu_entry" in name:
+                value = value.replace("Suspect", "Mirage")
+            lines[i] = name + sep + value.replace("SUSPECT NATIVE", "Mirage")
+    path.write_text(encoding="utf-8", data="\n".join(lines))
+    print("changé :", path.relative_to(root))

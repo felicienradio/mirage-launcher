@@ -76,8 +76,8 @@ Les réglages qui gagnent doivent finir dans Mirage : soit comme valeur par déf
 
 ## Ce qui a été regardé ailleurs
 
-- PengVIn : un moteur pour Linux et cartes AMD seulement. Aucune optimisation du processeur documentée, et son auteur
-  dit qu'il n'y aura pas de version Windows. Les « PengVIn pour Windows » qu'on trouve sont des faux : n'en lance aucun.
+- PengVIn : un moteur pour Linux et cartes AMD, sans version Windows prévue. Son option « Fast simulation » (GPL-3.0, comme
+  nous) est portée dans `simulation_rapide/` : résultats plus bas. Les « PengVIn pour Windows » sont des faux : n'en lance aucun.
 - D'autres projets annoncent des gains (mémoire sans copie, shaders tous préparés avant de jouer, mode pour
   processeurs à 4 cœurs, un fork annoncé « jusqu'à +60 % » au prix de défauts d'image). Aucun ne publie de mesure
   vérifiable ; leur code peut donner des idées s'il est sous une licence compatible avec la GPL-3.0, à vérifier au cas
@@ -112,3 +112,18 @@ Pas mesurés sur trois passages : `PC_JOB_ORDER`, `PC_RENDER_LEARN`, `RECORD_SID
 
 Sept des huit choix de la page « Moteur (essais) » ne sont lus nulle part dans le moteur natif, donc sans effet : `REBAR_POOLS`,
 `COPIES_AHEAD`, `TIGHT_COPIES`, `TEXTURE_AT_CACHE`, `COPY_MEMO`, `SAFECOPY_AVX2`, `WAIT_SPIN_US`. Seul `RECORD_SIDE` est lu.
+
+### Simulation rapide (idée et code de PengVIn), moteur 3.1.1
+
+`simulation_rapide/` (posé par `mirage.py`) porte les passants, les conducteurs, les pièces de voitures et
+d'objets et les effets de voitures (pas le son, les textures ni les tris de scène). Allumée d'office à `0.5` ; `SUSPECT_NATIVE_FAST_SIMULATION=0` la coupe.
+Trois endroits de la ville, réglages de base du banc, trois passages alternés par configuration :
+
+| Configuration | ms par image | Images/s | Moyennes des trois passages |
+|---|---|---|---|
+| Sans | 40,7 | 24,6 | 40,6 / 40,3 / 41,3 |
+| `1` : cadences de PengVIn | 38,8 | 25,7 | 36,2 / 40,3 / 40,1 |
+| **`0.5` : cadences divisées par deux** | **39,0** | **25,7** | 38,7 / 38,8 / 39,4 |
+
+Gain : environ 4,5 %, plus régulier avec `0.5`. Environ 60 passants sur 100 sont au repos, aucun plantage. Pas encore essayé : en
+conduisant, en mission, en combat, avec 4 fils.

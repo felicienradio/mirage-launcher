@@ -1,0 +1,25 @@
+<!doctype html><meta charset="utf-8"><title>Aperçu de l’interface online</title>
+<style>html,body{margin:0;height:100%;background:#333 center/cover}iframe{position:absolute;inset:0;width:100%;height:100%;border:0}</style>
+<!-- Montre une scène sans le jeu : apercu.html#hud, #voiture, #chat, #accueil, #boutique, #metiers, #joueurs, #joueur, #liste, #reglages, #admin, #pause, #mort. Image de fond : apercu-fond.png (facultative). -->
+<iframe id="p" src="mirage-ui/html/index.html"></iframe>
+<script>
+const J=[{id:1,nom:'Camille',metier:'Policier',etoiles:0,ping:21,moi:true},{id:2,nom:'Nour',metier:'Livreur',etoiles:0,ping:34,m:18,parle:true},{id:4,nom:'Sacha',metier:'Civil',etoiles:3,ping:58,m:642},{id:7,nom:'Un pseudo vraiment très très long',metier:'Civil',etoiles:0,ping:112}];
+const D={nom:'Camille',serveur:'Mirage Online',max:32,argent:12450,metier:'police',metier_nom:'Policier',salaire:400,etoiles:0,salaire_dans:6,admin:true,points:3,joueurs:J,course:false,
+ pres:{boutique:{ici:true,m:4},metiers:{ici:false,m:240},depot:{ici:false,m:1320}},reglages:{portee:2,compteur:true,horloge:true,chat:true},
+ articles:[{cle:'soin',nom:'Soin complet',texte:'Toute ta santé, tout de suite',prix:150,quoi:'soin'},{cle:'reparation',nom:'Réparation du véhicule',texte:'Celui où tu es assis',prix:250,quoi:'reparer'},{cle:'gilet',nom:'Gilet pare-balles',texte:'Armure pleine',prix:400,quoi:'gilet'},{cle:'buggy',nom:'Dominator Buggy',texte:'Livré devant toi',prix:500,quoi:'voiture'},{cle:'montagne',nom:'Vapid Montagne',texte:'Livré devant toi',prix:1200,quoi:'voiture'}],
+ metiers:[{cle:'civil',nom:'Civil',texte:'Pas de métier : le salaire de base.',salaire:250},{cle:'livreur',nom:'Livreur',texte:'Tes livraisons paient 25 % de plus. Pars d’un dépôt.',salaire:250},{cle:'police',nom:'Policier',texte:'Arrête les joueurs recherchés : 300 $ par étoile.',salaire:400}]};
+const f=document.getElementById('p'),dit=(type,m={})=>f.contentWindow.postMessage({type,...m},'*');
+document.body.style.backgroundImage='url(apercu-fond.png)';
+f.onload=()=>{const s=location.hash.slice(1).split('+')[0]||'hud';
+ dit('donnees',{donnees:D});
+ dit('etat',{sante:82,armure:45,heure:16,minute:41,jour:4,voix:{parle:true,son:.09,portee:2},parleurs:['Nour'],argent:12450,metier:'Policier',etoiles:2,course:false,point:false});
+ if(['hud','voiture','chat'].includes(s)){[['systeme','','Nour arrive en ville'],['dire','Nour','quelqu’un au port ?'],['action','Camille','regarde autour de lui'],['dire','Sacha','<b>j’arrive</b> dans 2 min'],['annonce','','Redémarrage du serveur dans 10 minutes'],['systeme','','Sacha a renversé Nour']].forEach(([genre,nom,texte])=>dit('ligne',{genre,nom,texte}))}
+ if(s==='hud'){dit('etat',{point:{nom:'Boutique du départ',aide:'Ouvrir la boutique'}});setTimeout(()=>dit('etat',{argent:12850}),200);dit('note',{texte:'Salaire de Policier : +400 $.'})}
+ if(s==='voiture'){dit('voiture',{voiture:{vitesse:38.4,max:62,moteur:780}});dit('etat',{course:{m:1240,prime:744}});dit('note',{texte:'Livraison : 1240 m, 744 $ à l’arrivée. Suis le repère jaune.'})}
+ if(s==='chat'){dit('chat');setTimeout(()=>{const d=f.contentDocument;if(d){const t=d.getElementById('texte');t.value='/me';t.dispatchEvent(new Event('input'))}},100)}
+ if(['accueil','boutique','metiers','livraison','joueurs','joueur','reglages','admin'].includes(s))dit('ouvrir',{quoi:'menu',vue:s==='joueur'?'joueurs':s});
+ if(s==='joueur')setTimeout(()=>f.contentDocument.querySelector('#vue .rang').click(),150);
+ if(location.hash.includes('+manette'))dit('en_main',{manette:true});
+ if(s==='liste')dit('joueurs',{liste:J}); if(s==='pause')dit('ouvrir',{quoi:'pause'}); if(s==='mort'){dit('mort',{oui:true});dit('tueur',{par:'Sacha'})}
+};
+</script>

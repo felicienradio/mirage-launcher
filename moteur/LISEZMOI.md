@@ -7,7 +7,9 @@ Les changements sont dans `mirage.py`, qui les applique au code de Suspect Nativ
 - les panneaux en jeu prennent le violet nuit de Mirage au lieu du bleu glace ;
 - le petit overlay dit « Mirage », sans le S de Suspect ;
 - le menu en jeu du moteur ne s'ouvre plus (F1, F10, manette) : ses réglages sont dans le launcher, et le menu pause du jeu n'a plus l'entrée « Menu Suspect » ;
-- les overlays sont ceux des maquettes de Mirage.
+- les overlays sont ceux des maquettes de Mirage ;
+- la préparation des shaders, les cartes, les messages, les succès et les fenêtres du programme ont le M et le style du menu Mirage ;
+- la simulation rapide (`simulation_rapide/`) : les passants, voitures et objets loin ou cachés sont calculés moins souvent. L'idée et le code viennent de [PengVIn](https://radicle.network/nodes/oak.radicle.garden/rad%3Az2K8fticzSEZb5PF9YDFk2GHY3V3b) (commit 868b0c8, GPL-3.0-or-later), adaptés par Mirage. `SUSPECT_NATIVE_FAST_SIMULATION=0` la coupe.
 
 Version de départ actuelle : Suspect Native 3.1.1.
 
@@ -26,6 +28,6 @@ cp moteur-src/native/target/x86_64-pc-windows-msvc/release/suspect_native.dll mo
 MIRAGE_ENGINE=$PWD/moteur-src/target/x86_64-pc-windows-msvc/release/suspect-native.exe sh installer/build.sh
 ```
 
-L'installateur met alors le moteur dans `moteur\mirage-native.exe`. Au lancement du jeu, le launcher le copie à côté de celui de Suspect, dans le même dossier, pour retrouver le jeu déjà préparé ; celui de Suspect n'est pas touché et reste disponible dans Réglages.
+L'installateur met alors le moteur dans `moteur\mirage-native.exe`. Au lancement du jeu, le launcher le copie dans son dossier de travail : c'est le seul moteur utilisé.
 
 À chaque nouvelle version de Suspect Native : reprendre son code, relancer `mirage.py` (il s'arrête si un endroit a changé), recompiler.

@@ -58,7 +58,7 @@ struct Config {
     /// Le profil de console du jeu : `series-x`, `series-s` ; vide : celui du menu du jeu.
     #[serde(default)]
     console: String,
-    /// Avec quoi on joue : `keys` (clavier et souris, par défaut), `pad` (manette) ou `auto` (le moteur choisit).
+    /// Avec quoi on joue : `auto` (clavier, souris et manette, par défaut), `keys` (clavier et souris) ou `pad` (manette).
     #[serde(default)]
     input: String,
     /// Les overlays du moteur en jeu (`show`, `size`, `corner`, `color`, `opacity`) ; ce qui manque est le choix de Mirage.
@@ -337,8 +337,9 @@ struct LaunchChoices {
 fn input_of(cfg: &Config) -> &str {
     match cfg.input.as_str() {
         "pad" => "pad",
-        "auto" => "auto",
-        _ => "keys",
+        "keys" => "keys",
+        // Jamais choisi : les deux, sinon une manette branchée ne répond pas (signalé sur la 1.0.2).
+        _ => "auto",
     }
 }
 
@@ -373,7 +374,9 @@ fn overlay_of(cfg: &Config) -> std::collections::BTreeMap<String, String> {
 }
 
 /// Les essais de vitesse du moteur : le nom du choix, la variable du moteur, ses valeurs. Rien de choisi : la variable n'est pas posée.
-const TUNE: [(&str, &str, &[&str]); 1] = [("record_side", "SUSPECT_NATIVE_RECORD_SIDE", &["1"])];
+/// La simulation rapide est allumée dans le moteur : le seul choix est de la couper.
+const TUNE: [(&str, &str, &[&str]); 2] =
+    [("fast_simulation", "SUSPECT_NATIVE_FAST_SIMULATION", &["0"]), ("record_side", "SUSPECT_NATIVE_RECORD_SIDE", &["1"])];
 
 fn tune_env(cmd: &mut Command, cfg: &Config) {
     for (key, variable, values) in TUNE {
@@ -696,6 +699,41 @@ struct Ended {
     played: bool,
 }
 
+/// Un dossier de mods à côté du moteur : « mods » pour le solo, « mods-en-ligne » pour le multijoueur.
+fn mods_dir(root: &Path, name: &str) -> PathBuf {
+    root.parent().map(|p| p.join(name)).unwrap_or_else(|| root.join(name))
+}
+
+/// Le multijoueur posait VI:MP dans les mods du solo, où il se chargeait ensuite : ses fichiers vont dans le dossier du
+/// multijoueur. Rien n'est supprimé, et les mods du joueur restent ; ViceHook aussi, s'il sert à un autre mod.
+fn online_mods_out(solo: &Path, online: &Path) {
+    let names = |dir: &Path| -> Vec<String> { fs::read_dir(dir).into_iter().flatten().flatten().filter(|e| e.path().is_file()).map(|e| e.file_name().to_string_lossy().into_owned()).collect() };
+    let of_vimp = |name: &str| {
+        let name = name.to_ascii_lowercase();
+        ["vimp.", "vimp-", "vimp_"].iter().any(|p| name.starts_with(p))
+    };
+    let there = names(solo);
+    if !there.iter().any(|name| of_vimp(name)) {
+        return;
+    }
+    let others = there.iter().any(|name| {
+        let low = name.to_ascii_lowercase();
+        !of_vimp(name) && low != "vicehook.dll" && (low.ends_with(".asi") || low.ends_with(".dll"))
+    });
+    if let Err(e) = fs::create_dir_all(online) {
+        return journal::log("error", &format!("mods: dossier du multijoueur: {e}"));
+    }
+    for name in &there {
+        let hook = ["vicehook.dll", "vicehook.log", "viceconsole.log"].contains(&name.to_ascii_lowercase().as_str());
+        if of_vimp(name) || (hook && !others) {
+            match fs::rename(solo.join(name), online.join(name)) {
+                Ok(()) => journal::log("info", &format!("mods: {name} rangé avec le multijoueur")),
+                Err(e) => journal::log("error", &format!("mods: {name} reste dans le solo: {e}")),
+            }
+        }
+    }
+}
+
 /// Lance le jeu du joueur avec Suspect Native, range Mirage dans la zone de notification et le rouvre à la fin.
 #[tauri::command(async)]
 fn play(app: AppHandle) -> Result<(), String> {
@@ -715,7 +753,8 @@ fn play(app: AppHandle) -> Result<(), String> {
     IN_GAME.store(false, Ordering::SeqCst);
     journal::log("info", "jeu: moteur Mirage");
     let home = root.join("home");
-    let mods = root.parent().map(|p| p.join("mods")).unwrap_or_else(|| root.join("mods"));
+    let mods = mods_dir(&root, "mods");
+    online_mods_out(&mods, &mods_dir(&root, "mods-en-ligne"));
     // Ce que Native dit va dans un fichier, pas dans des tuyaux : le jeu ne doit pas en hériter.
     let said = config_path().with_file_name("lancement.log");
     let out = fs::File::create(&said).map_err(|e| format!("start_failed: {e}"));
@@ -1014,7 +1053,7 @@ fn mp_join(app: AppHandle, address: String, password: String, name: String) -> R
     };
     journal::log("info", &format!("multijoueur: VI:MP {version}"));
     let program = mp::program(&mp_dir());
-    let mods = root.parent().map(|p| p.join("mods")).unwrap_or_else(|| root.join("mods"));
+    let mods = mods_dir(&root, "mods-en-ligne");
     fs::create_dir_all(&mods).map_err(|e| free(e.to_string()))?;
     let game = Path::new(&cfg.game_dir).join(GAME_EXE);
     let mut command = format!("\"{}\" run {{game}}", starter.display());
@@ -1105,6 +1144,8 @@ fn mp_join(app: AppHandle, address: String, password: String, name: String) -> R
         cmd.env(variable, &overlay[key]);
     }
     tune_env(&mut cmd, &cfg);
+    // Jamais essayée à plusieurs : coupée en ligne.
+    cmd.env("SUSPECT_NATIVE_FAST_SIMULATION", "0");
     let mut child = match cmd.spawn() {
         Ok(child) => child,
         Err(e) => {
@@ -1226,4 +1267,36 @@ fn main() {
         .invoke_handler(tauri::generate_handler![clean_scan, clean_delete, account_get, account_login, account_logout, self_update, play_now, mp_get, mp_servers, mp_join, status, set_lang, pick_folder, window_action, play, engine_update, saves_list, saves_change, set_send_logs, home_images, options_get, options_set, launch_get, launch_set, keys_get, keys_set, overlay_get, overlay_set, tune_get, tune_set, hardware, bug_send])
         .run(tauri::generate_context!())
         .expect("Mirage n'a pas pu démarrer");
+}
+
+#[cfg(test)]
+mod mods_tests {
+    use super::*;
+
+    #[test]
+    fn vimp_leaves_the_solo_and_other_mods_stay() {
+        let base = std::env::temp_dir().join(format!("mirage-mods-{}", std::process::id()));
+        for (other, hook_stays) in [(false, false), (true, true)] {
+            let _ = fs::remove_dir_all(&base);
+            let (solo, online) = (base.join("mods"), base.join("mods-en-ligne"));
+            fs::create_dir_all(&solo).unwrap();
+            for name in ["vimp.asi", "vimp.ini", "vimp_stream.dll", "vimp-joueur.log", "ViceHook.dll"] {
+                fs::write(solo.join(name), name).unwrap();
+            }
+            if other {
+                fs::write(solo.join("trainer.asi"), "t").unwrap();
+            }
+            online_mods_out(&solo, &online);
+            assert!(!solo.join("vimp.asi").exists() && !solo.join("vimp_stream.dll").exists());
+            assert!(online.join("vimp.asi").exists() && online.join("vimp.ini").exists());
+            assert_eq!((solo.join("ViceHook.dll").exists(), solo.join("trainer.asi").exists()), (hook_stays, other));
+        }
+        // Sans VI:MP, rien ne bouge.
+        let (solo, online) = (base.join("a"), base.join("b"));
+        fs::create_dir_all(&solo).unwrap();
+        fs::write(solo.join("ViceHook.dll"), "v").unwrap();
+        online_mods_out(&solo, &online);
+        assert!(solo.join("ViceHook.dll").exists() && !online.exists());
+        let _ = fs::remove_dir_all(&base);
+    }
 }
