@@ -1,0 +1,79 @@
+/* Le créateur de personnage, au style de mirage-ui. 1rem = 16 px sur un écran de 1080 lignes. */
+@font-face{font-family:Inter;src:url(fonts/Inter-Regular.ttf);font-weight:100 549}
+@font-face{font-family:Inter;src:url(fonts/Inter-SemiBold.ttf);font-weight:550 900}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:transparent;user-select:none}
+body{color:#faf8ff;font-family:Inter,"Segoe UI",sans-serif;font-size:1rem;letter-spacing:-.01em}
+body:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#05030ad9,#05030a80 32%,transparent 56%);pointer-events:none}
+[hidden]{display:none!important}
+button{font:inherit;letter-spacing:inherit;color:inherit;border:0;background:none;padding:0;text-align:left;cursor:pointer}
+h1,p{margin:0}svg{fill:currentColor}
+.verre{background:linear-gradient(145deg,#e6daff15,transparent 74%,#d6caff19),rgb(16 9 31/.9);border:.08rem solid #e6dcff4a;box-shadow:inset 0 .06rem .25rem #e9dcff38,inset 0 -.12rem .5rem #b79bff30,0 .5rem 2.2rem #0006}
+kbd{display:inline-grid;place-items:center;min-width:1.45rem;height:1.45rem;margin-right:.3rem;padding:0 .4rem;border-radius:.4rem;font:650 .75rem Inter;color:#140a26;background:linear-gradient(176deg,#fff,#cfc4e8)}
+main{position:absolute;left:4rem;top:50%;transform:translateY(-50%);width:37rem;height:52rem;display:flex;flex-direction:column;border-radius:1.7rem;overflow:hidden;animation:entre .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes entre{from{opacity:0;transform:translate(-2rem,-50%)}}
+header{display:flex;align-items:center;gap:1rem;padding:1.6rem 2rem .9rem}
+.logo{width:2.6rem;height:2.3rem;flex:none}
+h1{font-size:2.1rem;font-weight:700;letter-spacing:-.05em;line-height:1.15;background:linear-gradient(172deg,#fff 37%,#d9c8ff 82%,#a88be0);-webkit-background-clip:text;background-clip:text;color:transparent}
+#onglets{display:flex;gap:.25rem;margin:0 2rem 1rem;padding:.3rem;border-radius:.9rem;background:#e7ddff12;box-shadow:inset 0 0 0 .06rem #e6dcff30}
+#onglets:empty{display:none}
+#onglets button{flex:1;padding:.6rem 0;border-radius:.65rem;text-align:center;font-weight:550;color:#e9e2f7}
+#onglets button.ici{background:linear-gradient(176deg,#fff,#cfc4e8);color:#140a26;font-weight:650}
+#vue{flex:1;scroll-padding:.5rem 0 10.5rem;overflow-y:auto;padding:.1rem 2rem 1rem;display:flex;flex-direction:column;gap:.45rem}
+#vue::-webkit-scrollbar{width:.35rem}#vue::-webkit-scrollbar-thumb{border-radius:1rem;background:#c9a8ff80}#vue::-webkit-scrollbar-track{background:transparent}
+.rang{display:flex;align-items:center;gap:1rem;flex:none;width:100%;min-height:3.6rem;padding:.45rem 1.1rem;border-radius:.95rem;border:.06rem solid #e6dcff26;background:#0f081f80}
+.rang>span{flex:1;min-width:0}.rang b{display:block;font-weight:650;font-size:1.05rem}.rang small{font-size:.9rem;color:#cfc6e4}
+.rang:hover,.rang.vise{border-color:#faf8ff70;background:linear-gradient(120deg,#ece4ff30,#2e1b5580 60%,#c9a8ff26)}
+.pas{display:flex;align-items:center;gap:.5rem;flex:none}
+.pas button{width:2.2rem;height:2.2rem;border-radius:.65rem;border:.06rem solid #e6dcff4a;text-align:center;font-size:1.2rem;line-height:1}
+.pas button:hover{background:#e7ddff2b;border-color:#faf8ff}
+.pas em{min-width:6.6rem;font-style:normal;font-weight:600;text-align:center;font-variant-numeric:tabular-nums}
+.barre{display:block;width:6.6rem;height:.3rem;margin-top:.3rem;border-radius:.3rem;background:#ffffff24;overflow:hidden}.barre i{display:block;height:100%;background:linear-gradient(90deg,#8b5cff,#c9a8ff)}
+.oter{font-size:.85rem;color:#cfc6e4;border:0!important;width:auto!important;padding:0 .3rem}
+.case{display:flex;align-items:center;gap:1.2rem;flex:none;width:100%;min-height:6.4rem;padding:1rem 1.4rem;border-radius:1.2rem;border:.06rem solid #e6dcff2e;background:radial-gradient(ellipse at 100% 0,#8b5cff2e,transparent 65%),#0f081f80}
+.case i{flex:none;width:3.4rem;height:3.4rem;display:grid;place-items:center;border-radius:50%;font-style:normal;font-size:1.5rem;font-weight:700;background:#e7ddff1c;box-shadow:inset 0 0 0 .08rem #c9a8ff80}
+.case span{flex:1}.case b{display:block;font-size:1.45rem;font-weight:700;letter-spacing:-.03em}.case small{color:#cfc6e4;font-size:.95rem}
+.case.ici,.case.vise{border-color:#c9a8ff;background:linear-gradient(120deg,#ece4ff26,#2e1b55a0)}.case.ici i{background:linear-gradient(176deg,#fff,#cfc4e8);color:#140a26}
+.vide b{color:#cfc6e4;font-weight:600}
+.silver,.doux{flex:none;width:100%;min-height:3.5rem;margin-top:.35rem;padding:0 1.3rem;border-radius:.95rem;font-size:1.1rem;text-align:center;font-weight:650}
+.silver{color:#140a26;background:linear-gradient(175deg,#fff,#f1ecfb 50%,#cdc3e6)}.doux{border:.06rem solid #e6dcff4a;font-weight:600}
+.silver:hover,.silver.vise{box-shadow:0 0 0 .16rem #c9a8ff,0 0 1.6rem #8b5cff90}.doux:hover,.doux.vise{background:#e7ddff24;border-color:#faf8ff}
+.mal{color:#ffa3b1}.mal.vise,.mal:hover{border-color:#ffa3b1}
+.bas{position:sticky;bottom:-1rem;margin:auto -2rem 0;padding:1rem 2rem;background:linear-gradient(#1a103000,#1a1030 22%);display:flex;flex-direction:column}
+input{width:100%;height:3.6rem;padding:0 1.2rem;border-radius:.95rem;border:.06rem solid #e6dcff4a;outline:0;background:#05030a80;color:#faf8ff;font:600 1.2rem Inter;caret-color:#c9a8ff;flex:none}
+input:focus,input.vise{border-color:#c9a8ff;box-shadow:0 0 0 .13rem #c9a8ff50}
+label{font-size:.78rem;font-weight:700;letter-spacing:.14em;color:#cfc6e4;margin:.5rem 0 .1rem}
+.deux{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;flex:none}.deux .doux{margin:0}.deux .ici{background:linear-gradient(176deg,#fff,#cfc4e8);color:#140a26;font-weight:650}
+#message{min-height:1.3rem;margin:.2rem 2rem .5rem;color:#ffcf7a;font-size:.95rem}
+footer{display:flex;gap:1.3rem;align-items:center;height:3.3rem;padding:0 2rem;border-top:.06rem solid #e0d4ff2e;font-size:.88rem;color:#cfc6e4}
+#cadre{position:absolute;right:6rem;bottom:calc(3rem + var(--bande,0px));display:flex;gap:.35rem;padding:.4rem;border-radius:1.1rem;background:rgb(16 9 31/.85);border:.08rem solid #e6dcff4a}
+#cadre button{min-width:3rem;padding:.7rem 1.1rem;border-radius:.8rem;text-align:center;font-weight:550}#cadre button:hover{background:#e7ddff24}#cadre button.ici{background:linear-gradient(176deg,#fff,#cfc4e8);color:#140a26;font-weight:650}
+#attente{position:absolute;right:6rem;top:calc(4rem + var(--bande,0px));display:flex;align-items:center;gap:.8rem;padding:.8rem 1.4rem;border-radius:1rem;background:rgb(16 9 31/.85);border:.08rem solid #e6dcff4a;font-weight:600}
+#attente .m-plein{width:1.9rem;height:1.7rem}#attente .eau{animation:remplit 1.7s ease-in-out infinite}@keyframes remplit{0%{transform:translateY(285px)}70%,100%{transform:translateY(-20px)}}
+body:not(.manette) .a-la-manette,body.manette .au-clavier{display:none!important}body.manette{cursor:none}
+kbd.a,kbd.b{border-radius:50%;padding:0}kbd.a{background:#a8f0c6}kbd.b{background:#ffa3b1}
+.date{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:.6rem;flex:none}.date input{text-align:center;padding:0 .4rem}
+.aide{margin:.2rem .2rem .6rem;font-size:1rem;color:#cfc6e4}
+.fiche{padding:1.2rem 1.4rem;border-radius:1.1rem;border:.06rem solid #e6dcff4a;background:#05030a66}.fiche small{font-size:.85rem;font-weight:650;letter-spacing:.12em;color:#c9a8ff}.fiche b{display:block;margin:.4rem 0 .3rem;font-size:1.6rem}.fiche p{margin:.15rem 0;color:#e9e2f7}
+/* La séance photo, puis la carte remise */
+body.en-seance:before,body.en-seance main,body.en-seance #cadre,body.en-seance #attente{display:none!important}
+#viseur{position:absolute;left:50%;top:50%;width:min(80vh,60vw);aspect-ratio:4/5;height:92vh;width:auto;transform:translate(-50%,-50%);box-shadow:0 0 0 100vmax #0b0618b0;border-radius:1.6rem}
+#viseur i{position:absolute;width:4rem;height:4rem;border:.25rem solid #e6dbff;border-radius:1.6rem}
+#viseur i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0;border-radius:1.6rem 0 0}#viseur i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0;border-radius:0 1.6rem 0 0}
+#viseur i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0;border-radius:0 0 0 1.6rem}#viseur i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0;border-radius:0 0 1.6rem}
+#seance-dit{position:absolute;left:0;right:0;bottom:8vh;text-align:center;font-size:2rem;font-weight:700;text-shadow:0 .1rem .8rem #000}
+#eclair{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+#remise{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2rem;background:radial-gradient(circle,#2b1650d9,#0b0618f0)}
+#remise h2{margin:0;font-size:2.2rem;font-weight:700;letter-spacing:-.03em;animation:monte .5s .15s both}
+#la-carte{animation:remise 1.05s cubic-bezier(.16,.95,.25,1) both}#la-carte .carte-id{width:46rem;font-size:1.1rem}
+#remise .silver{display:flex;align-items:center;gap:.7rem;width:auto;padding:0 2.2rem;animation:monte .45s 1.1s both}
+@keyframes eclair{0%{opacity:.95}to{opacity:0}}
+@keyframes monte{from{opacity:0;transform:translateY(1.2rem)}}
+@keyframes remise{from{opacity:0;transform:perspective(80rem) translateY(18rem) rotateY(170deg) rotate(-10deg) scale(.55)}}
+/* Personne à l'écran, et le voile pendant qu'on change d'endroit */
+body.rien>*:not(#voile),body.rien:before{display:none!important}
+#voile{position:absolute;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.2rem;background:radial-gradient(circle at 50% 46%,#2b1658,#0b0618 62%,#05030a);opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s;pointer-events:none}#voile.la{opacity:1;visibility:visible;transition:opacity .4s}
+#voile .m-plein{width:13rem;height:11.6rem;filter:drop-shadow(0 0 2.6rem #8b5cff88)}#voile.la .m-plein{animation:respire 1.6s ease-in-out infinite alternate}
+#voile .eau{transform:translateY(var(--haut,285px))}#voile .eau path,#attente .eau path{animation:vague 1.5s linear infinite}@keyframes vague{to{transform:translateX(200px)}}
+#voile-dit{position:relative;font-size:1.45rem;font-weight:600;letter-spacing:-.02em;color:#e6def6}#voile-dit:after{content:"";position:absolute;left:100%;animation:points 1.2s steps(1) infinite}@keyframes points{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
+@keyframes respire{from{opacity:.55;transform:scale(.96)}}

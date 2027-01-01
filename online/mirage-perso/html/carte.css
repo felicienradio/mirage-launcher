@@ -1,0 +1,13 @@
+/* La carte d'identité : même fichier dans mirage-perso et mirage-ui. */
+.carte-id{position:relative;width:39rem;border-radius:1.5rem;overflow:hidden;text-align:left;color:#1b0f33;background:radial-gradient(circle at 88% 12%,#ffffffd0,transparent 42%),linear-gradient(135deg,#f3edff,#cbb8f3 55%,#e9e0ff);box-shadow:0 0 0 .08rem #ffffffb0,0 1.2rem 3.4rem #000a}
+.carte-id:before{content:"";position:absolute;inset:0;background:repeating-radial-gradient(circle at 105% 120%,transparent 0 .85rem,#6b3fd018 .85rem .95rem);pointer-events:none}
+.carte-id header{display:flex;align-items:center;gap:.8rem;padding:.9rem 1.4rem;color:#faf8ff;background:linear-gradient(100deg,#1a0f33,#4a26a0)}
+.carte-id header svg{width:2.1rem;height:2.1rem;fill:#e6dbff}.carte-id header span{flex:1}.carte-id header b{display:block;font-size:1.15rem;font-weight:700}.carte-id header small{font-size:.75rem;font-weight:650;letter-spacing:.16em;color:#d9c8ff}.carte-id header em{font:650 1.05rem Inter;letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.carte-id .corps{position:relative;display:flex;gap:1.5rem;padding:1.4rem}
+.carte-id .photo{flex:none;width:10.4rem;height:13rem;border-radius:.9rem;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;background:linear-gradient(#8b6bd8,#3b2070);box-shadow:0 0 0 .18rem #fff,0 .4rem 1rem #2b145060}
+.carte-id .photo img{width:100%;height:100%;object-fit:cover}.carte-id .photo svg{width:88%;height:88%;fill:#e9ddffd0}
+.carte-id .infos{flex:1;min-width:0;display:grid;grid-template-columns:1.25fr 1fr;gap:.65rem 1rem;align-content:center}
+.carte-id .infos small{display:block;font-size:.72rem;font-weight:700;letter-spacing:.12em;color:#6a4fae}.carte-id .infos b{display:block;font-size:1.05rem;font-weight:650;line-height:1.2;overflow-wrap:anywhere}.carte-id .infos .gros b{font-size:1.45rem;font-weight:750}
+.carte-id footer{display:block;padding:.6rem 1.4rem;border:0;font-weight:650;font-size:1rem;color:#1c5a3c;background:#bff0d4}.carte-id footer.mal{color:#fff;background:#b3264a}
+.carte-id .reflet{position:absolute;inset:-20% -60%;background:linear-gradient(105deg,transparent 44%,#ffffff90 50%,transparent 56%);transform:translateX(-70%);animation:reflet 1.5s .75s ease-out both;pointer-events:none}
+@keyframes reflet{to{transform:translateX(70%)}}

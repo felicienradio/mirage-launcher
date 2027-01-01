@@ -10,7 +10,10 @@ local TICK_MS = 200
 -- right after joining fades out and in again.
 local WORLD_SETTLE_MS = 1500
 -- The page fades out in this long (style.css, .screen.gone).
-local FADE_MS = 700
+local FADE_MS = 1300
+
+-- The language picked in the settings (mirage-ui), for the next visit; empty: the launcher's or Windows'.
+AddEventHandler('mirage:langue', function(l) if l ~= '' then SetResourceKvp('langue', l) else DeleteResourceKvp('langue') end end)
 
 -- A VI:MP that does not show loading screens (before they came) has no page for this resource: nothing to do.
 if not SendLoadingScreenMessage or not VimpIsLoadingScreenShown or not VimpIsLoadingScreenShown() then return end
@@ -34,7 +37,9 @@ local function close(why)
 	if closing then return end
 	closing = true
 	print(('vimp-loadscreen: closing (%s) after %.1f s'):format(why, (GetGameTimer() - startedAt) / 1000))
+	TriggerEvent('mirage:voile', true, 'Chargement de la ville') -- le M prend la suite sous la page : la ville ne se voit pas entre les deux
 	send({ type = 'hide' })
+	try(SetNuiFocus, false, false)
 	SetTimeout(FADE_MS, function()
 		ShutdownLoadingScreenNui()
 		TriggerEvent('vimp-loadscreen:closed', why)
@@ -49,7 +54,7 @@ RegisterNetEvent('vimp-loadscreen:info', function(i)
 	if type(i) ~= 'table' then return end
 	info = i
 	send({ type = 'info', hostname = i.hostname, desc = i.desc, tags = i.tags, players = i.players, max = i.max,
-		total = type(i.resources) == 'table' and #i.resources or 0 })
+		total = type(i.resources) == 'table' and #i.resources or 0, photos = i.photos, musiques = i.musiques })
 end)
 
 local function worldReady(now)
@@ -66,6 +71,7 @@ end
 CreateThread(function()
 	send({
 		type = 'setup',
+		langue = try(GetResourceKvpString, 'langue') or try(GetPlayerLanguage),
 		title = Config.Title,
 		tagline = Config.Tagline,
 		background = Config.Background,
@@ -78,6 +84,7 @@ CreateThread(function()
 		address = try(GetCurrentServerEndpoint),
 	})
 	send({ type = 'log', line = 'In: starting the server\'s resources' })
+	try(SetNuiFocus, true, true) -- Mirage : la souris et les touches pour le volume
 	TriggerServerEvent('vimp-loadscreen:hello')
 
 	local minMs = math.max(0, tonumber(Config.MinSeconds) or 4) * 1000

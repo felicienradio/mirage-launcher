@@ -1,7 +1,7 @@
 [package]
 name = "mirage-launcher"
-version = "1.0.5"
-description = "Launcher pour lancer ta propre copie du jeu avec Suspect Native"
+version = "2.0.0"
+description = "Launcher pour lancer ta propre copie du jeu avec Suspect Native (Windows) ou PengVIn (Linux)"
 license = "GPL-3.0-or-later"
 edition = "2021"
 
@@ -18,6 +18,8 @@ discord-rich-presence = "0.2"
 reqwest = { version = "0.12", default-features = false, features = ["blocking", "native-tls", "json"] }
 sha2 = "0.10"
 hex = "0.4"
+zip = { version = "2", default-features = false, features = ["deflate"] }
+windows = { version = "0.61", features = ["Win32_Foundation", "Win32_Graphics_Gdi", "Win32_Media_Audio", "Win32_System_Com", "Win32_System_Com_StructuredStorage", "Win32_System_Threading", "Win32_System_Variant", "Win32_UI_WindowsAndMessaging"] }
 
 [profile.release]
 opt-level = "s"

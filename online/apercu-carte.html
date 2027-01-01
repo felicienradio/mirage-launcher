@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><title>Aperçu de la carte d’identité</title>
+<style>html,body{margin:0;height:100%;background:#4a5670 center/cover}iframe{position:absolute;inset:0;width:100%;height:100%;border:0}</style>
+<!-- apercu-carte.html#remise, #pose, #controle, #question -->
+<iframe id="p"></iframe>
+<script>
+const s=location.hash.slice(1)||'remise',f=document.getElementById('p'),perso=['remise','pose'].includes(s),dit=(m)=>f.contentWindow.postMessage(m,'*');
+const c={prenom:'Camille',nom:'Moreau',ne:'1998-04-12',age:28,sexe:'f',nation:'française',parents:['Ana Moreau','Paul Moreau'],numero:'VC048213K',faite:'2026-12-30'};
+f.src=perso?'mirage-perso/html/index.html':'mirage-ui/html/index.html';
+f.onload=()=>{if(perso){dit({type:'montrer',vue:'choix',liste:[{nom:'Camille Moreau',profil:{sexe:'f'},carte:c},false,false],joue:false,n:1,zoom:'corps'});dit(s==='pose'?{type:'pose',texte:'Regarde l’objectif'}:{type:'remise',carte:c})}
+ else if(s==='controle')dit({type:'carte',c:{...c,etoiles:2}});else dit({type:'question',q:{n:1,titre:'Contrôle de police',texte:'Un policier te demande ta carte d’identité.',oui:'Montrer',non:'Refuser',duree:20}})};
+</script>

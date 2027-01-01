@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-//! Mirage Launcher : lance la copie du jeu du joueur avec Suspect Native.
+//! Mirage Launcher : lance la copie du jeu du joueur avec Suspect Native (Windows) ou PengVIn (Linux, `pengvin.rs`).
 //! Mirage ne contient, ne télécharge et ne partage aucun fichier du jeu.
 //!
 //! La façon de démarrer Suspect Native (arguments, variables, dossiers) suit le launcher de Suspect
 //! (github.com/DKSus17/Suspect, GPL-3.0, `launcher/src-tauri/src/native.rs`).
-#![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
+#![cfg_attr(all(windows, not(debug_assertions)), windows_subsystem = "windows")]
 
 mod adopt;
 mod engine;
@@ -13,9 +13,13 @@ mod hardware;
 mod journal;
 mod account;
 mod clean;
+mod couverture;
 mod mp;
 mod update;
 mod options;
+mod pengvin;
+mod plateforme;
+mod real;
 mod saves;
 
 use discord_rich_presence::{activity, DiscordIpc, DiscordIpcClient};
@@ -23,7 +27,7 @@ use serde::{Deserialize, Serialize};
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
-use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::Mutex;
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 use tauri::menu::{Menu, MenuItem};
@@ -37,13 +41,12 @@ const GAME_EXE: &str = "game_scarlett_master.exe";
 const STARTER: &str = engine::STARTER;
 /// Identifiant de l'application Discord de Mirage. Vide : pas de statut Discord.
 const DISCORD_APP_ID: &str = "";
-const CREATE_NO_WINDOW: u32 = 0x0800_0000;
 
 static RUNNING: AtomicBool = AtomicBool::new(false);
 /// Le jeu est à l'écran (`RUNNING` compte aussi la préparation).
 static IN_GAME: AtomicBool = AtomicBool::new(false);
-/// Le multijoueur est fermé pour l'instant ; l'interface le dit aussi (`MP_OPEN` dans ui/app.js).
-const MP_OPEN: bool = false;
+/// Le multijoueur est ouvert, pour les comptes de la whitelist (`mp_access`) ; `false` le ferme à tous, avec (`MP_OPEN` dans ui/app.js).
+const MP_OPEN: bool = true;
 static ENGINE: Mutex<()> = Mutex::new(());
 
 #[derive(Serialize, Deserialize, Clone, Default)]
@@ -88,6 +91,9 @@ struct Config {
     /// Le nom du joueur en multijoueur.
     #[serde(default)]
     mp_name: String,
+    /// Le rendu réaliste (KZIOX Real, donné par le joueur) est posé avant une partie solo.
+    #[serde(default)]
+    real: bool,
 }
 
 fn config_path() -> PathBuf {
@@ -163,6 +169,10 @@ struct Status {
     running: bool,
     discord: bool,
     send_logs: bool,
+    /// Sous Linux : les réglages et les touches que son moteur connaît. L'interface cache les autres.
+    linux: Option<pengvin::Known>,
+    /// Ce qui manque au PC pour jouer (une clé de message), dit avant de lancer.
+    missing: Option<&'static str>,
 }
 
 /// Ce que Mirage utilise et que le nettoyage ne touche jamais : son dossier, celui du moteur, celui du jeu.
@@ -171,6 +181,10 @@ fn clean_kept() -> Vec<PathBuf> {
     let mut kept = vec![config_path().parent().map(Path::to_path_buf).unwrap_or_default(), native_dir(&cfg)];
     if !cfg.game_dir.is_empty() {
         kept.push(PathBuf::from(&cfg.game_dir));
+    }
+    // (Le PengVIn du joueur, quand Mirage joue avec faute d'avoir le sien.)
+    if let Some(engine) = linux_engine(&native_dir(&cfg)).filter(|_| plateforme::LINUX) {
+        kept.push(engine);
     }
     kept
 }
@@ -243,9 +257,8 @@ fn account_get() -> Account {
 /// Ouvre la connexion Discord dans le navigateur et attend que le panel la confirme (cinq minutes au plus).
 #[tauri::command(async)]
 fn account_login() -> Result<Account, String> {
-    use std::os::windows::process::CommandExt;
     let (code, url) = account::start();
-    Command::new("rundll32").args(["url.dll,FileProtocolHandler", &url]).creation_flags(CREATE_NO_WINDOW).spawn().map_err(|e| format!("login_browser: {e}"))?;
+    plateforme::open_url(&url).map_err(|e| format!("login_browser: {e}"))?;
     journal::log("info", "compte: connexion Discord ouverte dans le navigateur");
     for _ in 0..150 {
         std::thread::sleep(Duration::from_secs(2));
@@ -291,13 +304,15 @@ fn status() -> Status {
         version: env!("CARGO_PKG_VERSION"),
         game_ok: game_ok(&cfg),
         game_dir: cfg.game_dir.clone(),
-        engine_ok: bundled_engine().is_some(),
+        engine_ok: bundled_engine().is_some() || (plateforme::LINUX && linux_engine(&native).is_some()),
         native_dir: native.display().to_string(),
         lang: cfg.lang.clone(),
         last_session_secs: cfg.last_session_secs,
         running: RUNNING.load(Ordering::SeqCst),
         discord: !DISCORD_APP_ID.is_empty(),
         send_logs: !cfg.keep_logs_here,
+        linux: plateforme::LINUX.then(pengvin::known),
+        missing: plateforme::missing(),
     }
 }
 
@@ -478,8 +493,9 @@ fn keys_set(values: std::collections::BTreeMap<String, String>) -> Result<(), St
     options::set_all(&controls_file(&load_config()), &values, "")
 }
 
-/// Le moteur Mirage : Suspect Native avec les changements de Mirage (`moteur/mirage.py`), livré avec le launcher.
-const MIRAGE_STARTER: &str = "mirage-native.exe";
+/// Le moteur Mirage, livré avec le launcher : Suspect Native avec les changements de Mirage (`moteur/mirage.py`), ou
+/// PengVIn avec les siens sous Linux (`moteur/pengvin.py`).
+const MIRAGE_STARTER: &str = plateforme::ENGINE_FILE;
 
 fn bundled_engine() -> Option<PathBuf> {
     let file = std::env::current_exe().ok()?.parent()?.join("moteur").join(MIRAGE_STARTER);
@@ -535,6 +551,11 @@ fn show_window(app: &AppHandle) {
     }
 }
 
+/// Range la fenêtre pendant le jeu : près de l'horloge sous Windows ; réduite sous Linux, où cette place n'existe pas partout.
+fn put_away(w: &tauri::WebviewWindow) {
+    let _ = if plateforme::LINUX { w.minimize() } else { w.hide() };
+}
+
 #[tauri::command]
 fn window_action(app: AppHandle, action: String) {
     let Some(w) = app.get_webview_window("main") else { return };
@@ -543,9 +564,7 @@ fn window_action(app: AppHandle, action: String) {
             let _ = w.minimize();
         }
         // Pendant le jeu, fermer la fenêtre la range dans la zone de notification.
-        "close" if RUNNING.load(Ordering::SeqCst) => {
-            let _ = w.hide();
-        }
+        "close" if RUNNING.load(Ordering::SeqCst) => put_away(&w),
         "close" => app.exit(0),
         _ => {}
     }
@@ -564,29 +583,40 @@ fn engine_busy(dir: &Path) -> bool {
     processes().iter().any(|(path, _)| path.starts_with(&root))
 }
 
-/// Les programmes de Native en cours : leur chemin en minuscules et leur ligne de commande.
+/// Les programmes du moteur en cours : leur chemin en minuscules et leur ligne de commande.
 fn processes() -> Vec<(String, String)> {
-    use std::os::windows::process::CommandExt;
-    let script = format!(
-        "Get-CimInstance Win32_Process -Filter \"Name='{STARTER}'\" | ForEach-Object {{ $_.ExecutablePath + '|' + $_.CommandLine }}"
-    );
-    let Ok(out) = Command::new("powershell")
-        .args(["-NoProfile", "-NonInteractive", "-Command", &script])
-        .stdin(Stdio::null())
-        .stderr(Stdio::null())
-        .creation_flags(CREATE_NO_WINDOW)
-        .output()
-    else {
-        return Vec::new();
-    };
-    String::from_utf8_lossy(&out.stdout)
-        .lines()
-        .map(|line| {
-            let (path, cmd) = line.split_once('|').unwrap_or((line, ""));
-            (path.trim().to_lowercase(), cmd.to_string())
-        })
-        .filter(|(path, _)| !path.is_empty())
+    if plateforme::LINUX {
+        // (« pengvin » : celui que le joueur a installé lui-même, si Mirage n'a pas le sien.)
+        return [plateforme::ENGINE_FILE, "pengvin"].into_iter().flat_map(plateforme::processes).collect();
+    }
+    plateforme::processes(STARTER)
+}
+
+/// Les numéros des programmes lancés depuis ce fichier (Linux).
+fn processes_ids(path: &str) -> Vec<String> {
+    let Ok(entries) = fs::read_dir("/proc") else { return Vec::new() };
+    entries
+        .flatten()
+        .filter(|e| fs::read_link(e.path().join("exe")).is_ok_and(|p| p.to_string_lossy().to_lowercase() == path))
+        .map(|e| e.file_name().to_string_lossy().into_owned())
         .collect()
+}
+
+/// Le programme qui tourne tant que le jeu est ouvert : celui que Native prépare, ou PengVIn lui-même.
+fn game_program(root: &Path) -> PathBuf {
+    if !plateforme::LINUX {
+        return root.join("native").join(STARTER);
+    }
+    linux_engine(root).map(|p| fs::canonicalize(&p).unwrap_or(p)).unwrap_or_else(|| root.join(plateforme::ENGINE_FILE))
+}
+
+/// Le moteur de Linux : celui de Mirage, ou à défaut le PengVIn déjà installé sur ce PC.
+fn linux_engine(root: &Path) -> Option<PathBuf> {
+    let ours = root.join(plateforme::ENGINE_FILE);
+    if bundled_engine().is_some() || ours.is_file() {
+        return Some(ours);
+    }
+    pengvin::installed(&dirs::data_dir()?, &dirs::home_dir()?)
 }
 
 #[derive(Serialize, Clone, Default)]
@@ -607,13 +637,15 @@ fn ensure_engine(app: &AppHandle) -> Result<PathBuf, String> {
 }
 
 fn place_engine(root: &Path) -> Result<PathBuf, String> {
-    let from = bundled_engine().ok_or("absent du launcher")?;
     let to = root.join(MIRAGE_STARTER);
+    let Some(from) = bundled_engine() else {
+        return linux_engine(root).filter(|_| plateforme::LINUX).ok_or_else(|| "absent du launcher".into());
+    };
     let wanted = sha256_of(&from).ok_or("illisible")?;
     if sha256_of(&to).as_ref() != Some(&wanted) {
         fs::create_dir_all(root).map_err(|e| e.to_string())?;
-        let part = to.with_extension("exe.part");
-        if let Err(e) = fs::copy(&from, &part).and_then(|_| fs::rename(&part, &to)) {
+        let part = root.join(format!("{MIRAGE_STARTER}.part"));
+        if let Err(e) = fs::copy(&from, &part).and_then(|_| plateforme::make_runnable(&part)).and_then(|_| fs::rename(&part, &to)) {
             let _ = fs::remove_file(&part);
             return Err(format!("copie impossible ({e})"));
         }
@@ -659,7 +691,7 @@ fn saves_list() -> Result<SavesView, String> {
 fn saves_change(what: String, id: String, name: String) -> Result<(), String> {
     let mut cfg = load_config();
     let p = places(&cfg);
-    if RUNNING.load(Ordering::SeqCst) || game_running(&native_dir(&cfg).join("native").join(STARTER)) {
+    if RUNNING.load(Ordering::SeqCst) || game_running(&game_program(&native_dir(&cfg))) {
         return Err("running".into());
     }
     let active = active_party(&mut cfg, &p)?;
@@ -775,6 +807,9 @@ struct Ended {
     secs: u64,
     /// Faux si le jeu ne s'est jamais ouvert.
     played: bool,
+    /// Pourquoi, quand le moteur l'a dit : une clé de message, et ses mots à lui.
+    why: Option<&'static str>,
+    said: String,
 }
 
 /// Un dossier de mods à côté du moteur : « mods » pour le solo, « mods-en-ligne » pour le multijoueur.
@@ -812,13 +847,298 @@ fn online_mods_out(solo: &Path, online: &Path) {
     }
 }
 
+/// Note la partie solo qui vient de finir.
+fn session_done(secs: u64) {
+    let mut cfg = load_config();
+    cfg.last_session_secs = secs;
+    let _ = save_config(&cfg);
+    let p = places(&cfg);
+    if let Ok(id) = active_party(&mut cfg, &p) {
+        saves::after_session(&p, &id, secs, engine::now());
+    }
+}
+
+/// Les derniers octets d'un journal, sans tout relire à chaque seconde. Commence à une ligne entière.
+fn tail(path: &Path, most: u64) -> String {
+    use std::io::{Read, Seek, SeekFrom};
+    let read = || -> std::io::Result<Vec<u8>> {
+        let mut file = fs::File::open(path)?;
+        let skip = file.metadata()?.len().saturating_sub(most);
+        file.seek(SeekFrom::Start(skip))?;
+        let mut bytes = Vec::new();
+        file.read_to_end(&mut bytes)?;
+        if skip > 0 {
+            bytes.drain(..bytes.iter().position(|b| *b == b'\n').map_or(bytes.len(), |n| n + 1));
+        }
+        Ok(bytes)
+    };
+    String::from_utf8_lossy(&read().unwrap_or_default()).into_owned()
+}
+
+/// « Jouer maintenant » sous Linux : la compilation est arrêtée proprement, puis le jeu ouvert sans l'attendre.
+static NOW: AtomicBool = AtomicBool::new(false);
+
+/// Lance le jeu avec PengVIn. Mirage lui donne ses réglages, suit ce qu'il raconte et montre lui-même la préparation.
+fn play_linux(app: AppHandle, cfg: &Config, root: &Path, engine: PathBuf) -> Result<(), String> {
+    let at = pengvin::Places::new(root);
+    let mods = mods_dir(root, "mods");
+    let failed = |e: std::io::Error| format!("start_failed: {e}");
+    fs::create_dir_all(&mods).map_err(failed)?;
+    let (settings, keys, overlay) = (options::read(&settings_file(cfg)), options::read(&controls_file(cfg)), overlay_of(cfg));
+    let choices = pengvin::Choices { settings: &settings, tune: &cfg.tune, overlay: &overlay, keys: &keys, console: &cfg.console, input: input_of(cfg), mods: &mods };
+    pengvin::write(&at, &choices).map_err(failed)?;
+    let (said, errors) = (config_path().with_file_name("lancement.log"), config_path().with_file_name("lancement-erreurs.log"));
+    let game = PathBuf::from(&cfg.game_dir);
+    let start = {
+        let (said, root) = (said.clone(), root.to_path_buf());
+        move |now: bool| -> std::io::Result<std::process::Child> {
+            // Ce que PengVIn raconte (une ligne JSON par étape) et ses messages vont dans deux fichiers.
+            let mut cmd = pengvin::command(&engine, &at, &game, now);
+            cmd.env("VISE_GAME_DIR", &game);
+            cmd.current_dir(&root).stdin(Stdio::null()).stdout(fs::File::create(&said)?).stderr(fs::File::create(&errors)?);
+            plateforme::hide(&mut cmd).spawn()
+        }
+    };
+    NOW.store(false, Ordering::SeqCst);
+    let mut child = start(false).map_err(failed)?;
+    journal::log("info", &format!("jeu: lancement avec PengVIn, console {:?}, commandes {}", cfg.console, input_of(cfg)));
+    std::thread::spawn(move || {
+        let mut discord = discord_start();
+        let (mut began, mut shown, mut open): (Option<Instant>, Launch, u32) = (None, Launch::default(), 0);
+        let mut told = pengvin::Told::default();
+        loop {
+            std::thread::sleep(Duration::from_secs(1));
+            let over = !matches!(child.try_wait(), Ok(None));
+            if began.is_none() || over {
+                told = pengvin::told(&tail(&said, 256 * 1024));
+            }
+            if over {
+                // (Arrêté par « Jouer maintenant » : le revoilà, sans la compilation.)
+                if NOW.swap(false, Ordering::SeqCst) && began.is_none() && told.stage != "playing" {
+                    match start(true) {
+                        Ok(again) => {
+                            child = again;
+                            continue;
+                        }
+                        Err(e) => journal::log("error", &format!("jeu: relance impossible: {e}")),
+                    }
+                }
+                break;
+            }
+            if began.is_none() && told.stage == "playing" {
+                // Le jeu s'ouvre : trois secondes pour que sa fenêtre arrive, puis Mirage se réduit.
+                open += 1;
+                if open >= 3 {
+                    IN_GAME.store(true, Ordering::SeqCst);
+                    let _ = app.emit("launch", Launch { stage: "playing", ..Launch::default() });
+                    if let Some(w) = app.get_webview_window("main") {
+                        put_away(&w);
+                    }
+                    journal::log("info", "jeu: ouvert");
+                    began = Some(Instant::now());
+                }
+            } else if began.is_none() && !told.stage.is_empty() {
+                let percent = if told.total > 0 { told.done as f64 * 100.0 / told.total as f64 } else { 0.0 };
+                let step = Launch { stage: told.stage, part: 1, parts: 1, percent, done: told.done, total: told.total };
+                if step != shown {
+                    shown = step.clone();
+                    let _ = app.emit("launch", step);
+                }
+            }
+        }
+        if let Some(client) = discord.as_mut() {
+            let _ = client.close();
+        }
+        let secs = began.map_or(0, |t| t.elapsed().as_secs());
+        let (why, words) = told.why.map_or((None, String::new()), |(why, words)| (Some(why), words));
+        if why.is_some() || began.is_none() {
+            journal::log("error", &format!("jeu: ouvert {}, {} {words}", began.is_some(), why.unwrap_or("sans explication")));
+        } else {
+            journal::log("info", &format!("jeu: fermé après {secs} s"));
+        }
+        if began.is_some() {
+            session_done(secs);
+        }
+        RUNNING.store(false, Ordering::SeqCst);
+        show_window(&app);
+        let _ = app.emit("game-ended", Ended { secs, played: began.is_some(), why, said: words.chars().take(300).collect() });
+    });
+    Ok(())
+}
+
+// ---------------------------------------------------------------- rendu réaliste (KZIOX Real, `real.rs`)
+static REAL_BUSY: Mutex<()> = Mutex::new(());
+
+fn real_places() -> real::Places {
+    real::Places::new(config_path().parent().unwrap_or(Path::new(".")))
+}
+
+fn real_target(root: &Path) -> real::Target {
+    if plateforme::LINUX { real::Target::Pengvin(mods_dir(root, "mods")) } else { real::Target::Runner(root.join("native")) }
+}
+
+/// Avant une partie, seul ou en ligne : Real est posé s'il est allumé, retiré sinon.
+fn real_ready(app: &AppHandle, cfg: &Config, root: &Path) -> Result<(), String> {
+    let _one = REAL_BUSY.lock().unwrap_or_else(|e| e.into_inner());
+    let p = real_places();
+    let mods = mods_dir(root, "mods");
+    if !cfg.real {
+        if real::withdraw(&p)? && plateforme::LINUX {
+            real::pengvin_vise(&mods, false)?;
+        }
+        return Ok(());
+    }
+    let say = |stage: &'static str, app: AppHandle| move |got: u64, all: u64| {
+        let _ = app.emit("launch", Launch { stage, part: 1, parts: 1, percent: got as f64 * 100.0 / all.max(1) as f64, ..Launch::default() });
+    };
+    if plateforme::LINUX {
+        real::pengvin_vise(&mods, true)?;
+    } else {
+        real::fetch_vise(&p, &say("real", app.clone()))?;
+    }
+    let files = real::apply(&p, &real_target(root), &say("real", app.clone()))?;
+    journal::log("info", &format!("rendu réaliste: {files} fichiers en place"));
+    Ok(())
+}
+
+#[derive(Serialize)]
+struct RealView {
+    on: bool,
+    info: Option<real::Info>,
+    vise: Option<String>,
+}
+
+#[tauri::command(async)]
+fn real_get() -> RealView {
+    let p = real_places();
+    RealView { on: load_config().real, info: real::info(&p), vise: real::vise(&p) }
+}
+
+/// Fait choisir le fichier de Real (`file`) ou son dossier déjà ouvert (`folder`), puis le range. Rien si le joueur annule.
+#[tauri::command]
+async fn real_pick(app: AppHandle, folder: bool) -> Result<bool, String> {
+    if RUNNING.load(Ordering::SeqCst) {
+        return Err("running".into());
+    }
+    let dialog = app.dialog().file();
+    let picked = if folder { dialog.blocking_pick_folder() } else { dialog.add_filter("KZIOX Real", &["zip"]).blocking_pick_file() };
+    let Some(picked) = picked else { return Ok(false) };
+    let from = picked.into_path().map_err(|e| e.to_string())?;
+    real_take(app, from).await
+}
+
+/// Le tour d'attente en cours ; un autre numéro l'arrête.
+static REAL_WAIT: AtomicU64 = AtomicU64::new(0);
+
+/// Le chemin court : ouvre la page de Kziox, attend que le joueur y ait téléchargé Real, puis le range tout seul.
+/// Un fichier déjà téléchargé est pris sans rien ouvrir. Faux si le joueur arrête d'attendre.
+#[tauri::command]
+async fn real_auto(app: AppHandle) -> Result<bool, String> {
+    if RUNNING.load(Ordering::SeqCst) {
+        return Err("running".into());
+    }
+    let turn = REAL_WAIT.fetch_add(1, Ordering::SeqCst) + 1;
+    let found = tauri::async_runtime::spawn_blocking(move || {
+        let dir = dirs::download_dir().ok_or_else(|| "real_wait".to_string())?;
+        if real::downloaded(&dir).is_none() {
+            plateforme::open_url(real::PAGE).map_err(|e| format!("login_browser: {e}"))?;
+        }
+        let mut last = None;
+        // Une heure : 808 Mo sur une petite connexion.
+        for _ in 0..1800 {
+            if REAL_WAIT.load(Ordering::SeqCst) != turn {
+                return Ok(None);
+            }
+            let now = real::downloaded(&dir);
+            // La même taille deux fois de suite, et lisible : le navigateur a fini.
+            if let Some((path, _)) = now.as_ref().filter(|_| now == last) {
+                if fs::File::open(path).is_ok() {
+                    return Ok(Some(path.clone()));
+                }
+            }
+            last = now;
+            std::thread::sleep(Duration::from_secs(2));
+        }
+        Err::<_, String>("real_wait".into())
+    })
+    .await
+    .map_err(|e| e.to_string())??;
+    let Some(from) = found else { return Ok(false) };
+    if RUNNING.load(Ordering::SeqCst) {
+        return Err("running".into());
+    }
+    let _ = app.emit("real", 0);
+    real_take(app, from).await
+}
+
+/// Arrête d'attendre le téléchargement.
+#[tauri::command]
+fn real_stop() {
+    REAL_WAIT.fetch_add(1, Ordering::SeqCst);
+}
+
+async fn real_take(app: AppHandle, from: PathBuf) -> Result<bool, String> {
+    let done = tauri::async_runtime::spawn_blocking(move || {
+        let _one = REAL_BUSY.lock().unwrap_or_else(|e| e.into_inner());
+        let last = std::cell::Cell::new(0);
+        real::import(&real_places(), &from, &|got, all| {
+            let percent = got * 100 / all.max(1);
+            if percent != last.replace(percent) {
+                let _ = app.emit("real", percent);
+            }
+        })
+    })
+    .await
+    .map_err(|e| e.to_string())?;
+    match &done {
+        Ok(i) => journal::log("info", &format!("rendu réaliste: rangé, {} fichiers, {} Mo, {} laissés, reconnu {}, {}", i.files, i.bytes >> 20, i.left_out, i.known, i.sha256)),
+        Err(e) => journal::log("error", &format!("rendu réaliste: {e}")),
+    }
+    let mut cfg = load_config();
+    done?;
+    cfg.real = true;
+    save_config(&cfg)?;
+    Ok(true)
+}
+
+/// Allume ou éteint Real ; il est posé ou retiré au prochain lancement.
+#[tauri::command]
+fn real_set(on: bool) -> Result<(), String> {
+    if on && real::info(&real_places()).is_none() {
+        return Err("real_missing".into());
+    }
+    let mut cfg = load_config();
+    cfg.real = on;
+    save_config(&cfg)
+}
+
+/// Enlève Real de Mirage, jeu fermé.
+#[tauri::command(async)]
+fn real_forget() -> Result<(), String> {
+    let mut cfg = load_config();
+    let root = native_dir(&cfg);
+    if RUNNING.load(Ordering::SeqCst) || game_running(&game_program(&root)) {
+        return Err("running".into());
+    }
+    let _one = REAL_BUSY.lock().unwrap_or_else(|e| e.into_inner());
+    real::forget(&real_places())?;
+    if plateforme::LINUX {
+        real::pengvin_vise(&mods_dir(&root, "mods"), false)?;
+    }
+    journal::log("info", "rendu réaliste: enlevé");
+    cfg.real = false;
+    save_config(&cfg)
+}
+
 /// Lance le jeu du joueur avec Suspect Native, range Mirage dans la zone de notification et le rouvre à la fin.
 #[tauri::command(async)]
 fn play(app: AppHandle) -> Result<(), String> {
-    use std::os::windows::process::CommandExt;
     let cfg = load_config();
     if !game_ok(&cfg) {
         return Err("no_game".into());
+    }
+    if let Some(why) = plateforme::missing() {
+        return Err(why.into());
     }
     let root = native_dir(&cfg);
     if RUNNING.load(Ordering::SeqCst) {
@@ -829,6 +1149,14 @@ fn play(app: AppHandle) -> Result<(), String> {
         return Err("running".into());
     }
     IN_GAME.store(false, Ordering::SeqCst);
+    if let Err(e) = real_ready(&app, &cfg, &root) {
+        RUNNING.store(false, Ordering::SeqCst);
+        journal::log("error", &format!("rendu réaliste: {e}"));
+        return Err(e);
+    }
+    if plateforme::LINUX {
+        return play_linux(app, &cfg, &root, starter).inspect_err(|_| RUNNING.store(false, Ordering::SeqCst));
+    }
     journal::log("info", "jeu: moteur Mirage");
     let home = root.join("home");
     let mods = mods_dir(&root, "mods");
@@ -866,8 +1194,12 @@ fn play(app: AppHandle) -> Result<(), String> {
         .env("SUSPECT_NATIVE_MODS_DIR", &mods)
         .stdin(Stdio::null())
         .stdout(Stdio::from(out))
-        .stderr(err.map_or_else(Stdio::null, Stdio::from))
-        .creation_flags(CREATE_NO_WINDOW);
+        .stderr(err.map_or_else(Stdio::null, Stdio::from));
+    plateforme::hide(&mut cmd);
+    if cfg.real {
+        // VISE cherche le jeu à côté du moteur ; ici, c'est Mirage qui sait où il est.
+        cmd.env("VISE_GAME_DIR", &cfg.game_dir);
+    }
     if !cfg.console.is_empty() {
         cmd.arg("--console").arg(&cfg.console);
     }
@@ -898,7 +1230,7 @@ fn play(app: AppHandle) -> Result<(), String> {
         }
     };
     journal::log("info", "jeu: lancement");
-    let program = root.join("native").join(STARTER);
+    let program = game_program(&root);
     std::thread::spawn(move || {
         let mut discord = discord_start();
         let mut began: Option<Instant> = None;
@@ -933,7 +1265,7 @@ fn play(app: AppHandle) -> Result<(), String> {
                 IN_GAME.store(true, Ordering::SeqCst);
                 let _ = app.emit("launch", Launch { stage: "playing", ..Launch::default() });
                 if let Some(w) = app.get_webview_window("main") {
-                    let _ = w.hide();
+                    put_away(&w);
                 }
                 journal::log("info", "jeu: ouvert");
                 began = Some(Instant::now());
@@ -952,17 +1284,11 @@ fn play(app: AppHandle) -> Result<(), String> {
             None => journal::log("error", "jeu: ne s'est jamais ouvert"),
         }
         if began.is_some() {
-            let mut cfg = load_config();
-            cfg.last_session_secs = secs;
-            let _ = save_config(&cfg);
-            let p = places(&cfg);
-            if let Ok(id) = active_party(&mut cfg, &p) {
-                saves::after_session(&p, &id, secs, engine::now());
-            }
+            session_done(secs);
         }
         RUNNING.store(false, Ordering::SeqCst);
         show_window(&app);
-        let _ = app.emit("game-ended", Ended { secs, played: began.is_some() });
+        let _ = app.emit("game-ended", Ended { secs, played: began.is_some(), why: None, said: String::new() });
     });
     Ok(())
 }
@@ -991,6 +1317,10 @@ fn self_update(app: AppHandle) {
         };
         say("check", "", 0.0);
         let done = (|| -> Result<Option<String>, String> {
+            // (Une AppImage posée là où Mirage ne peut pas écrire, ou un Mirage compilé à la main : rien à remplacer.)
+            if !plateforme::can_update() {
+                return Ok(None);
+            }
             let Some(found) = update::check()? else { return Ok(None) };
             journal::log("info", &format!("mise à jour: Mirage {} trouvé", found.version));
             say("get", &found.version, 0.0);
@@ -1001,7 +1331,7 @@ fn self_update(app: AppHandle) {
                 std::thread::sleep(Duration::from_secs(5));
             }
             say("install", &found.version, 100.0);
-            Command::new(&file).arg("/S").stdin(Stdio::null()).stdout(Stdio::null()).stderr(Stdio::null()).spawn().map_err(|e| format!("start_failed: {e}"))?;
+            plateforme::apply_update(&file)?;
             Ok(Some(found.version))
         })();
         match done {
@@ -1041,6 +1371,16 @@ fn mp_get() -> MpView {
     MpView { name: cfg.mp_name, version: mp::installed(&mp_dir()).unwrap_or_default() }
 }
 
+/// Le compte du joueur peut-il entrer sur le serveur ? Rien si le panel ne répond pas.
+#[tauri::command(async)]
+fn mp_access() -> Option<bool> {
+    let token = load_config().account_token;
+    if token.is_empty() {
+        return None;
+    }
+    account::mp_allowed(&token).ok()
+}
+
 /// Les serveurs que le panel de Mirage annonce : un nom et une adresse chacun.
 #[tauri::command(async)]
 fn mp_servers() -> Vec<journal::Server> {
@@ -1051,6 +1391,17 @@ fn mp_servers() -> Vec<journal::Server> {
 #[tauri::command]
 fn play_now() -> Result<(), String> {
     let cfg = load_config();
+    if plateforme::LINUX {
+        // Le Ctrl+C du terminal : PengVIn garde les shaders déjà faits et s'arrête ; `play_linux` le relance.
+        NOW.store(true, Ordering::SeqCst);
+        let mine = game_program(&native_dir(&cfg)).display().to_string().to_lowercase();
+        let found = processes_ids(&mine);
+        if found.is_empty() {
+            NOW.store(false, Ordering::SeqCst);
+            return Err("start_failed".into());
+        }
+        return Command::new("kill").arg("-INT").args(found).status().map(drop).map_err(|e| e.to_string());
+    }
     fs::write(native_dir(&cfg).join("native").join("preload.play"), "").map_err(|e| e.to_string())
 }
 
@@ -1065,14 +1416,12 @@ fn mp_back(p: &saves::Places, party: &str, before: &str) {
 
 /// Un réglage de VI:MP, dans le fichier de réglages que Mirage lui garde (pas celui d'un VI:MP installé à part).
 fn vimp_config(program: &Path, key: &str, value: &str) -> Result<(), String> {
-    use std::os::windows::process::CommandExt;
-    let done = Command::new(program)
+    let done = plateforme::hide(&mut Command::new(program))
         .args(["config", key, value])
         .env("VIMP_CONFIG", mp_dir().join("config.ini"))
         .stdin(Stdio::null())
         .stdout(Stdio::null())
         .stderr(Stdio::null())
-        .creation_flags(CREATE_NO_WINDOW)
         .status()
         .map_err(|e| format!("start_failed: {e}"))?;
     if done.success() { Ok(()) } else { Err(format!("vimp_config: {key}")) }
@@ -1081,14 +1430,19 @@ fn vimp_config(program: &Path, key: &str, value: &str) -> Result<(), String> {
 /// Rejoint un serveur : VI:MP lance le jeu avec le moteur de Mirage. Les sauvegardes du solo sont mises de côté
 /// le temps de la partie : le multijoueur joue dans sa propre partie, « Multijoueur ».
 #[tauri::command(async)]
-fn mp_join(app: AppHandle, address: String, password: String, name: String) -> Result<(), String> {
+fn mp_join(app: AppHandle, address: String, name: String) -> Result<(), String> {
     if !MP_OPEN {
         return Err("mp_closed".into());
     }
-    if !may_play() {
+    // Le serveur est privé : sans compte, pas de laissez-passer.
+    let token = load_config().account_token;
+    if token.is_empty() {
         return Err("login".into());
     }
-    use std::os::windows::process::CommandExt;
+    // Le client de VI:MP est fait pour Windows et pour un moteur Windows : PengVIn ne peut pas encore l'ouvrir (notes, PASSAGE-linux).
+    if plateforme::LINUX {
+        return Err("mp_linux".into());
+    }
     // Le nom en jeu est celui du compte Discord ; sans compte (Discord en panne), celui que l'interface donne.
     let account_name = load_config().account_name;
     let (address, name) = (address.trim().to_owned(), if account_name.is_empty() { mp::name_from(&name) } else { mp::name_from(&account_name) });
@@ -1098,17 +1452,16 @@ fn mp_join(app: AppHandle, address: String, password: String, name: String) -> R
     if !mp::name_ok(&name) {
         return Err("mp_name".into());
     }
-    if password.len() > 64 || password.chars().any(|c| c.is_control() || c == '"') {
-        return Err("mp_password".into());
-    }
     let mut cfg = load_config();
     if !game_ok(&cfg) {
         return Err("no_game".into());
     }
     let root = native_dir(&cfg);
-    if RUNNING.load(Ordering::SeqCst) || game_running(&root.join("native").join(STARTER)) {
+    if RUNNING.load(Ordering::SeqCst) || game_running(&game_program(&root)) {
         return Err("running".into());
     }
+    // Avant tout le reste : un compte retiré de la liste n'attend pas le lancement du jeu pour le savoir.
+    let (pass, password) = account::mp_pass(&token)?;
     cfg.mp_name = name.clone();
     save_config(&cfg)?;
     let starter = ensure_engine(&app).map_err(|e| format!("no_engine: {e}"))?;
@@ -1120,6 +1473,8 @@ fn mp_join(app: AppHandle, address: String, password: String, name: String) -> R
         RUNNING.store(false, Ordering::SeqCst);
         e
     };
+    // Real, comme en solo : posé s'il est allumé, retiré sinon. VI:MP lance le même moteur, au même endroit.
+    real_ready(&app, &cfg, &root).map_err(free)?;
     // VI:MP : téléchargé s'il manque, mis à jour s'il a changé.
     let _ = app.emit("launch", Launch { stage: "vimp", ..Launch::default() });
     let version = {
@@ -1149,7 +1504,7 @@ fn mp_join(app: AppHandle, address: String, password: String, name: String) -> R
         // La liste de serveurs que VI:MP montre en jeu (F2) est celle de Mirage, pas la sienne.
         ("masterlist", "https://vi.felicien.xyz/v1/masterlist".to_owned()),
         // L'interface de VI:MP en jeu dans la langue de Mirage.
-        ("language", if cfg.lang == "en" { "en" } else { "fr" }.to_owned()),
+        ("language", if cfg.lang.is_empty() { "fr".to_owned() } else { cfg.lang.clone() }),
     ] {
         vimp_config(&program, key, &value).map_err(free)?;
     }
@@ -1191,6 +1546,8 @@ fn mp_join(app: AppHandle, address: String, password: String, name: String) -> R
     if !password.is_empty() {
         cmd.arg("--password").arg(&password);
     }
+    // Le jeu le montre au serveur en entrant (docs/DISCORD.md de VI:MP) ; il ne vaut que pour cette adresse.
+    cmd.arg("--vimp").arg(format!("discord_pass={address}|{pass}"));
     cmd.current_dir(&root)
         .env("VIMP_CONFIG", mp_dir().join("config.ini"))
         .env("SUSPECT_NATIVE_HOME", &home)
@@ -1209,8 +1566,11 @@ fn mp_join(app: AppHandle, address: String, password: String, name: String) -> R
         .env("SUSPECT_NATIVE_CONTROLS_INI", controls_file(&cfg))
         .stdin(Stdio::null())
         .stdout(Stdio::from(out))
-        .stderr(err.map_or_else(Stdio::null, Stdio::from))
-        .creation_flags(CREATE_NO_WINDOW);
+        .stderr(err.map_or_else(Stdio::null, Stdio::from));
+    plateforme::hide(&mut cmd);
+    if cfg.real {
+        cmd.env("VISE_GAME_DIR", &cfg.game_dir);
+    }
     match input_of(&cfg) {
         "keys" => {
             cmd.env("SUSPECT_NATIVE_MNK", "1").env("SUSPECT_NATIVE_NO_PADS", "1");
@@ -1236,7 +1596,8 @@ fn mp_join(app: AppHandle, address: String, password: String, name: String) -> R
         }
     };
     journal::log("info", &format!("multijoueur: lancement vers {address}"));
-    let playing = root.join("native").join(STARTER);
+    let playing = game_program(&root);
+    couverture::start(app.clone(), playing.clone(), mods.clone(), name.clone(), cfg.lang.clone());
     std::thread::spawn(move || {
         let mut began: Option<Instant> = None;
         let mut quiet = 0;
@@ -1267,7 +1628,7 @@ fn mp_join(app: AppHandle, address: String, password: String, name: String) -> R
                 IN_GAME.store(true, Ordering::SeqCst);
                 let _ = app.emit("launch", Launch { stage: "playing", ..Launch::default() });
                 if let Some(w) = app.get_webview_window("main") {
-                    let _ = w.hide();
+                    put_away(&w);
                 }
                 journal::log("info", "multijoueur: jeu ouvert");
                 began = Some(Instant::now());
@@ -1292,60 +1653,37 @@ fn mp_join(app: AppHandle, address: String, password: String, name: String) -> R
         mp_back(&p, &party, &before);
         RUNNING.store(false, Ordering::SeqCst);
         show_window(&app);
-        let _ = app.emit("game-ended", Ended { secs, played: began.is_some() });
+        let _ = app.emit("game-ended", Ended { secs, played: began.is_some(), why: None, said: String::new() });
     });
     Ok(())
 }
 
-#[link(name = "shell32")]
-extern "system" {
-    fn IsUserAnAdmin() -> i32;
-    fn ShellExecuteW(window: *mut std::ffi::c_void, verb: *const u16, file: *const u16, args: *const u16, dir: *const u16, show: i32) -> isize;
-}
 
-/// Mirage demande les droits administrateur à son ouverture (le moteur en a besoin pour régler le pilote de la carte).
-/// Vrai : Windows a dit oui et une copie de Mirage avec ces droits s'ouvre, celle-ci s'arrête. Sur un non, Mirage continue sans.
-fn ask_admin() -> bool {
-    use std::os::windows::ffi::OsStrExt;
-    if cfg!(debug_assertions) || std::env::args().any(|a| a == "--sans-admin") || unsafe { IsUserAnAdmin() } != 0 {
-        return false;
-    }
-    let Ok(exe) = std::env::current_exe() else { return false };
-    let wide = |s: &std::ffi::OsStr| s.encode_wide().chain(Some(0)).collect::<Vec<u16>>();
-    let (verb, file, args) = (wide("runas".as_ref()), wide(exe.as_os_str()), wide("--sans-admin".as_ref()));
-    unsafe { ShellExecuteW(std::ptr::null_mut(), verb.as_ptr(), file.as_ptr(), args.as_ptr(), std::ptr::null(), 1) > 32 }
-}
 
 fn main() {
-    if ask_admin() {
+    if !std::env::args().any(|a| a == "--essai-couverture") && plateforme::ask_admin() {
         return;
     }
     tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
         .setup(|app| {
+            // Essai de la couverture seule, sur un jeu lancé autrement : --essai-couverture <programme> <mods>.
+            let args: Vec<String> = std::env::args().collect();
+            if let Some(i) = args.iter().position(|a| a == "--essai-couverture").filter(|i| args.len() > i + 2) {
+                if let Some(w) = app.get_webview_window("main") {
+                    let _ = w.hide();
+                }
+                RUNNING.store(true, Ordering::SeqCst);
+                couverture::start(app.handle().clone(), args[i + 1].clone().into(), args[i + 2].clone().into(), "essai".into(), args.get(i + 3).cloned().unwrap_or_else(|| "fr".into()));
+                return Ok(());
+            }
             journal::start();
             adopt_suspect();
-            let open = MenuItem::with_id(app, "open", "Ouvrir Mirage", true, None::<&str>)?;
-            let quit = MenuItem::with_id(app, "quit", "Quitter Mirage", true, None::<&str>)?;
-            let menu = Menu::with_items(app, &[&open, &quit])?;
-            let mut tray = TrayIconBuilder::new().tooltip("Mirage Launcher").menu(&menu).show_menu_on_left_click(false);
-            if let Some(icon) = app.default_window_icon() {
-                tray = tray.icon(icon.clone());
-            }
-            tray.on_menu_event(|app, event| match event.id.as_ref() {
-                "open" => show_window(app),
-                "quit" => app.exit(0),
-                _ => {}
-            })
-            .on_tray_icon_event(|tray, event| {
-                if let TrayIconEvent::Click { button: MouseButton::Left, button_state: MouseButtonState::Up, .. } = event {
-                    show_window(tray.app_handle());
-                }
-            })
-            .build(app)?;
+            couverture::repair();
+
             Ok(())
         })
-        .invoke_handler(tauri::generate_handler![options_set_all, clean_scan, clean_delete, account_get, account_login, account_logout, self_update, play_now, mp_get, mp_servers, mp_join, status, set_lang, pick_folder, window_action, play, engine_update, saves_list, saves_change, saves_find, saves_pick, saves_import, set_send_logs, home_images, options_get, options_set, launch_get, launch_set, keys_get, keys_set, overlay_get, overlay_set, tune_get, tune_set, hardware, bug_send])
+        .invoke_handler(tauri::generate_handler![real_get, real_pick, real_auto, real_stop, real_set, real_forget, options_set_all, clean_scan, clean_delete, account_get, account_login, account_logout, self_update, play_now, mp_get, mp_servers, mp_access, mp_join, status, set_lang, pick_folder, window_action, play, engine_update, saves_list, saves_change, saves_find, saves_pick, saves_import, set_send_logs, home_images, options_get, options_set, launch_get, launch_set, keys_get, keys_set, overlay_get, overlay_set, tune_get, tune_set, hardware, bug_send])
         .run(tauri::generate_context!())
         .expect("Mirage n'a pas pu démarrer");
 }

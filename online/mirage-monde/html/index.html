@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="fr"><meta charset="utf-8"><title>Mirage</title>
+<script>(function langue(n) { const s = document.createElement('script'); s.src = 'https://cfx-nui-mirage-langue/html/langue.js'; s.onerror = () => { s.remove(); if (n) setTimeout(langue, 200, n - 1); }; document.head.append(s); })(300);</script>
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:transparent;color:#f1edff;font:500 1.7vh/1.4 "Segoe UI",system-ui,sans-serif}
+#carte{position:fixed;left:3vh;top:12vh;width:44vh;padding:2.4vh;border-radius:2vh;background:linear-gradient(150deg,#2a1c5e,#130c30);border:1px solid #7c5cff66;box-shadow:0 2vh 6vh #0009}
+#vol{position:fixed;inset:0;display:grid;place-content:center;text-align:center;gap:1.4vh;background:radial-gradient(circle at 50% 120%,#5b3fd0,#1b1145 45%,#080516)}
+[hidden]{display:none!important}
+small{color:#b9adf0;letter-spacing:.08em}
+b{display:block;font-size:2.4vh;font-weight:700}
+.trajet{display:flex;flex-direction:column;gap:1vh;margin:1.6vh 0}
+.reste{font-size:3.4vh;font-weight:800;color:#c9bcff;font-variant-numeric:tabular-nums}
+#vol b{font-size:5vh}#vol .m-plein{height:17vh;margin:0 auto 2vh;filter:drop-shadow(0 0 3vh #8b5cff88)}#vol .eau path{animation:vague 1.5s linear infinite}@keyframes vague{to{transform:translateX(200px)}}
+.ligne{width:50vh;height:.6vh;border-radius:1vh;background:#ffffff1f;overflow:hidden;margin:2vh auto 0}
+.ligne i{display:block;height:100%;width:0;background:#8f7bff}
+</style>
+<div id="carte" hidden><small>CARTE D’EMBARQUEMENT</small><b id="nom"></b>
+<div class="trajet"><div><small>DE</small><div id="de"></div></div><div><small>VERS</small><div id="a"></div><div id="pays"></div></div></div>
+<small>DÉPART DANS</small><div class="reste" id="reste"></div></div>
+<div id="vol" hidden><svg class="m-plein" viewBox="20 40 360 320"><defs><linearGradient id="wg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#9a6bff"/></linearGradient><mask id="wt" maskUnits="userSpaceOnUse" x="-50" y="-50" width="500" height="520"><rect x="-50" y="-50" width="500" height="520" fill="#fff"/><path d="M-50 282.75L450 135.25" stroke="#000" stroke-width="16"/></mask><clipPath id="wc"><polygon points="40,340 40,60 118,60 200,190 282,60 360,60 360,340 284,340 284,196 200,326 116,196 116,340"/></clipPath></defs><g mask="url(#wt)"><polygon points="40,340 40,60 118,60 200,190 282,60 360,60 360,340 284,340 284,196 200,326 116,196 116,340" fill="#c9a8ff" opacity=".2"/><g clip-path="url(#wc)"><g class="eau"><path d="M-400 60 q50 -26 100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 V400 H-400Z" fill="url(#wg)"/></g></g></g></svg><small>EN VOL VERS</small><b id="va"></b><div id="vp"></div><div class="ligne"><i id="barre"></i></div></div>
+<script>
+const $=i=>document.getElementById(i);let compte;
+const fin=()=>{clearInterval(compte);$('carte').hidden=$('vol').hidden=true};
+addEventListener('message',({data:m})=>{
+  if(!m||!m.type)return;
+  if(m.type==='fin')fin();
+  if(m.type==='carte'){fin();for(const k of['nom','de','a','pays'])$(k).textContent=m[k]||'';
+    const t=performance.now()+m.reste*1000,dire=()=>{const s=Math.max(0,Math.ceil((t-performance.now())/1000));$('reste').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+    dire();compte=setInterval(dire,250);$('carte').hidden=false}
+  if(m.type==='vol'){fin();$('va').textContent=m.a||'';$('vp').textContent=m.pays||'';$('vol').hidden=false;
+    document.querySelector('#vol .eau').animate([{transform:'translateY(285px)'},{transform:'translateY(-30px)'}],{duration:(m.duree||15)*1000,fill:'forwards'});
+    $('barre').animate([{width:'0%'},{width:'100%'}],{duration:(m.duree||15)*1000,fill:'forwards'})}
+});
+</script>
+</html>

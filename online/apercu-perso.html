@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><title>Aperçu du créateur de personnage</title>
+<style>html,body{margin:0;height:100%;background:#4a5670 center/cover}iframe{position:absolute;inset:0;width:100%;height:100%;border:0}</style>
+<!-- apercu-perso.html#choix, #vide, #allure, #corps, #tete, #habits, #nom -->
+<iframe id="p" src="mirage-perso/html/index.html"></iframe>
+<script>
+const f=document.getElementById('p'),s=location.hash.slice(1)||'choix',P=(x,n)=>({nom:n,profil:{sexe:x}});
+const R=['cheveux','couleur','hauts','chemises','pulls','vestes','pantalons','shorts','chaussures','chapeaux','lunettes','masques'].map((cle,i)=>({cle,i:i%3?0:12,n:80+i*17}));
+f.onload=()=>{const c=!['choix','vide'].includes(s);f.contentWindow.postMessage({type:'montrer',vue:c?'creation':'choix',liste:s==='vide'?[false,false,false]:[P('f','Camille Rivière'),P('m','Sacha'),false],joue:false,n:c?3:1,occupe:s==='allure',message:s==='habits'?'Rien de ce rayon ne va à ce corps.':'',zoom:'corps',
+ details:['neck_muscle','shoulder_muscle','chest_muscle','biceps','belly_fat','hip_width','butt_size','thigh_muscle','calf_muscle'],p:c?{sexe:'f',famille:'habitants',i:12,sur:93,taille:102,gras:10,muscle:-20,detail:{biceps:20},rayons:R}:undefined},'*');
+ const i=['allure','corps','tete','habits','nom'].indexOf(s);if(i>0)setTimeout(()=>f.contentDocument.querySelectorAll('#onglets button')[i].click(),150)};
+</script>

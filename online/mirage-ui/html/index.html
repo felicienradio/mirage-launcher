@@ -3,23 +3,52 @@
 <head>
 <meta charset="utf-8">
 <title>Mirage</title>
-<link rel="stylesheet" href="style.css">
+<script>(function langue(n) { const s = document.createElement('script'); s.src = 'https://cfx-nui-mirage-langue/html/langue.js'; s.onerror = () => { s.remove(); if (n) setTimeout(langue, 200, n - 1); }; document.head.append(s); })(300);</script>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="carte.css"><link rel="stylesheet" href="telephone.css">
 </head>
-<body>
+<body class="jeu-pause">
 <svg width="0" height="0" aria-hidden="true" style="position:absolute">
   <defs>
     <linearGradient id="mg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#b9a4e6"/></linearGradient>
     <mask id="mm" maskUnits="userSpaceOnUse" x="-50" y="-50" width="500" height="520"><rect x="-50" y="-50" width="500" height="520" fill="#fff"/><path d="M-50 282.75L450 135.25" stroke="#000" stroke-width="16"/></mask>
     <symbol id="m" viewBox="30 50 340 300"><g mask="url(#mm)"><polygon points="40,340 40,60 118,60 200,190 282,60 360,60 360,340 284,340 284,196 200,326 116,196 116,340" fill="url(#mg)"/></g></symbol>
+    <radialGradient id="g-soleil" cx=".38" cy=".34" r=".75"><stop offset="0" stop-color="#fffbe6"/><stop offset=".45" stop-color="#ffdf8a"/><stop offset="1" stop-color="#ff9d3c"/></radialGradient>
+    <radialGradient id="g-halo"><stop offset=".3" stop-color="#ffc561" stop-opacity=".75"/><stop offset="1" stop-color="#ff9d3c" stop-opacity="0"/></radialGradient>
+    <linearGradient id="g-lune" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#b9a4e6"/></linearGradient>
+    <linearGradient id="g-nuage" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#b8b0d2"/></linearGradient>
+    <linearGradient id="g-gris" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9c3dc"/><stop offset="1" stop-color="#6f688c"/></linearGradient>
+    <linearGradient id="g-eclair" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3b8"/><stop offset="1" stop-color="#ffb52e"/></linearGradient>
+    <path id="p-nuage" d="M15 47a10.500 10.500 0 0 1-.6-21A15 15 0 0 1 43 21.500 11.800 11.800 0 0 1 49.500 47z"/>
+    <symbol id="i-pompier" viewBox="0 0 24 24"><path d="M12.500 1.500c.6 3.800 5.900 6.500 5.900 12.300A6.400 6.400 0 0 1 12 20.500a6.400 6.400 0 0 1-6.400-6.500c0-2.700 1.400-4.500 2.700-6 .2 1.700.8 2.700 1.700 3.300-.3-3.800.6-7.300 2.500-9.800z"/></symbol>
+    <symbol id="i-eboueur" viewBox="0 0 24 24"><path d="M9 3h6l1 2h4v2.500H4V5h4zM5.500 9h13l-1 11.200a1.500 1.500 0 0 1-1.500 1.300H8a1.500 1.500 0 0 1-1.500-1.300z"/></symbol>
     <symbol id="i-sante" viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11.2A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.8C20 16 12 21 12 21z"/></symbol>
     <symbol id="i-armure" viewBox="0 0 24 24"><path d="M12 2l8 3.2v5.6c0 5-3.4 9.2-8 11.2-4.6-2-8-6.2-8-11.2V5.2z"/></symbol>
     <symbol id="i-faim" viewBox="0 0 24 24"><path d="M3.5 10.5a8.5 7 0 0 1 17 0zM3 12.500h18v2.500H3zM4.500 17h15a2.500 2.500 0 0 1-2.500 3h-10a2.500 2.500 0 0 1-2.500-3z"/></symbol>
     <symbol id="i-soif" viewBox="0 0 24 24"><path d="M12 2.500s6.500 7 6.500 12a6.500 6.500 0 0 1-13 0c0-5 6.500-12 6.500-12z"/></symbol>
+    <symbol id="i-essence" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M5 3h8v18H4v-1h1zM7 5v5h4V5zM15 8l3 3v7a1 1 0 0 0 2 0V9l-3-3 1-1 4 4v9a3 3 0 0 1-6 0v-5h-1z"/></symbol>
     <symbol id="i-micro" viewBox="0 0 24 24"><rect x="8.5" y="2" width="7" height="12.5" rx="3.5"/><path d="M5 10.5v1a7 7 0 0 0 6 6.9V22h2v-3.6a7 7 0 0 0 6-6.900v-1h-2v1a5 5 0 0 1-10 0v-1z"/></symbol>
     <symbol id="i-etoile" viewBox="0 0 24 24"><path d="M12 2l3 6.700 7.300.8-5.400 5 1.500 7.200L12 18l-6.400 3.700 1.500-7.200-5.400-5L9 8.700z"/></symbol>
     <symbol id="i-voiture" viewBox="0 0 24 24"><path d="M5.500 6h13l2.500 6v7h-3v-2H6v2H3v-7zM7 8l-1.500 4h13L17 8zM6.500 13.500a1.300 1.300 0 1 0 0 2.600 1.300 1.300 0 0 0 0-2.600zm11 0a1.300 1.300 0 1 0 0 2.600 1.300 1.300 0 0 0 0-2.600z"/></symbol>
+    <symbol id="i-buste" viewBox="0 0 80 100"><path d="M40 14c12 0 20 9 20 22 0 9-3 17-8 22v7l17 7c7 3 11 9 11 17v11H0V89c0-8 4-14 11-17l17-7v-7c-5-5-8-13-8-22 0-13 8-22 20-22z"/></symbol>
     <symbol id="i-soin" viewBox="0 0 24 24"><path d="M9.500 3h5v6.500H21v5h-6.500V21h-5v-6.500H3v-5h6.500z"/></symbol>
     <symbol id="i-gilet" viewBox="0 0 24 24"><path d="M6 2h3a3 3 0 0 0 6 0h3v5.500l2 2.500v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V10l2-2.500z"/></symbol>
+    <symbol id="a-pistolet" viewBox="0 0 96 48"><path d="M14 8h63l3 3h4v9h-5l-3 3H53l-3 7a5 5 0 0 1-5 3h-9l-5 13a3 3 0 0 1-3 2H16a2.500 2.500 0 0 1-2.400-3.200L20 23h-6a3 3 0 0 1-3-3v-9a3 3 0 0 1 3-3zm25 15-3 6h7a2 2 0 0 0 2-1.200L47 23z"/></symbol>
+    <symbol id="a-fusil" viewBox="0 0 96 48"><path d="M3 19 24 15h30v-3h6v3h27v-2h4v7h-4v2H64v4H50l3 12h-8l-4-12h-7l-4 9h-7l2-9-7 1L6 32H3z"/></symbol>
+    <symbol id="a-mitraillette" viewBox="0 0 96 48"><path d="M6 13h16v3h42v-4h6v4h15v6H70v4H56l4 17h-9l-4-17h-9l-5 12h-9l4-12H12v7H6z"/></symbol>
+    <symbol id="a-lame" viewBox="0 0 96 48"><path d="M4 27h26v-5h4v5h4C58 27 78 22 92 12c-6 14-22 23-46 23h-8v-1h-4v5h-4v-5H4a3 3 0 0 1-3-3v-1a3 3 0 0 1 3-3z"/></symbol>
+    <symbol id="a-grenade" viewBox="0 0 96 48"><path d="M43 5h13l10 6-3 5-7-4v3a15 15 0 1 1-13 0z"/></symbol>
+    <symbol id="a-main" viewBox="0 0 96 48"><circle cx="48" cy="24" r="14"/></symbol>
+    <symbol id="i-maison" viewBox="0 0 24 24"><path d="M12 2.500 22 11h-2.800v10H14v-6.500h-4V21H4.800V11H2z"/></symbol>
+    <symbol id="i-lieu" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 1.500a7.500 7.500 0 0 1 7.500 7.500c0 5.500-7.500 13.500-7.500 13.500S4.500 14.500 4.500 9A7.500 7.500 0 0 1 12 1.500zM12 6a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></symbol>
+    <symbol id="i-magasin" viewBox="0 0 24 24"><path d="M4 3h16l1.500 5.500a3 3 0 0 1-2 3V21H4.500v-9.500a3 3 0 0 1-2-3zm3 10v5h10v-5z"/></symbol>
+    <symbol id="i-metier" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M9 3h6a2 2 0 0 1 2 2v2h5v5.500h-8v-1.500h-4v1.500H2V7h5V5a2 2 0 0 1 2-2zm0 2v2h6V5zM2 14h8v1.500h4V14h8v7H2z"/></symbol>
+    <symbol id="i-mission" viewBox="0 0 24 24"><path d="M5 2h2v1.500h13l-3 5 3 5H7V22H5z"/></symbol>
+    <symbol id="i-banque" viewBox="0 0 24 24"><path d="M12 2l10 5v2H2V7zM4 11h3v7H4zm6.500 0h3v7h-3zM17 11h3v7h-3zM2 19.500h20V22H2z"/></symbol>
+    <symbol id="i-gens" viewBox="0 0 24 24"><path d="M8.500 4a4 4 0 1 1 0 8 4 4 0 0 1 0-8zm8 1.500a3.200 3.200 0 1 1 0 6.400 3.200 3.200 0 0 1 0-6.400zM1.500 20c0-4 3-6.500 7-6.500s7 2.500 7 6.500zm15.700 0c0-2.600-.8-4.600-2.200-6.200 4-1 7.500 1.200 7.500 5.200v1z"/></symbol>
+    <symbol id="i-reglage" viewBox="0 0 24 24"><path d="M3 5.500h9.200a3 3 0 0 1 5.600 0H21v2h-3.200a3 3 0 0 1-5.600 0H3zm0 5.500h3.200a3 3 0 0 1 5.600 0H21v2h-9.200a3 3 0 0 1-5.600 0H3zm0 5.500h9.200a3 3 0 0 1 5.600 0H21v2h-3.200a3 3 0 0 1-5.600 0H3z"/></symbol>
+    <symbol id="i-sac" viewBox="0 0 24 24"><path d="M8 7V6a4 4 0 0 1 8 0v1h2.2a1 1 0 0 1 1 .9l1 11.9a1.1 1.1 0 0 1-1.1 1.2H4.9a1.1 1.1 0 0 1-1.1-1.2l1-11.9a1 1 0 0 1 1-.9zm2 0h4V6a2 2 0 0 0-4 0z"/></symbol>
+    <symbol id="i-moteur" viewBox="0 0 24 24"><path d="M8 4h8v2h-3v2h4l2 3h1V9h2v9h-2v-2h-1l-2 3H8l-3-3H4v2H2v-7h2v2h1V9l2-1h4V6H8z"/></symbol>
+    <symbol id="i-pneu" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 4.500a5.500 5.500 0 1 1 0 11 5.500 5.500 0 0 1 0-11zm0 3.500a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></symbol>
     <symbol id="i-reparer" viewBox="0 0 24 24"><path d="M21 6.500l-3.500 3.500-3-.5-.5-3L17.500 3A6 6 0 0 0 10 10.500L3 17.500a2.500 2.500 0 0 0 3.500 3.500l7-7A6 6 0 0 0 21 6.500z"/></symbol>
   </defs>
 </svg>
@@ -35,30 +64,48 @@
 
   <section id="haut" class="sh">
     <div id="voix">
-      <span class="portee"><small id="voix-nom">VOIX</small><span class="barres"><i></i><i></i><i></i></span></span>
-      <span class="orbe"><i class="o2"></i><i class="o1"></i><i class="fond"></i><svg><use href="#i-micro"/></svg></span>
+      <small id="voix-nom"></small>
+      <svg class="micro" viewBox="0 0 40 24"><use href="#i-micro" x="0" y="1" width="21" height="21"/><path class="arc a1" d="M24.500 8.500a5.500 5.500 0 0 1 0 7"/><path class="arc a2" d="M28.500 5.500a10 10 0 0 1 0 13"/><path class="arc a3" d="M32.500 2.500a14.500 14.500 0 0 1 0 19"/><path class="barre" d="M2.500 2.500l17 19"/></svg>
     </div>
-    <div id="horloge"><span><b id="heure">--:--</b><small id="jour"></small></span><i id="astre"></i></div>
+    <div id="horloge"><span><b id="heure">--:--</b><small id="jour"></small></span><svg id="astre" viewBox="0 0 64 64"></svg></div>
   </section>
   <section id="compte" class="sh">
-    <div id="argent"></div>
+    <div id="argent"></div><div id="en-banque"></div>
     <div id="metier"></div>
     <div id="etoiles"></div>
   </section>
-  <section id="parleurs" class="sh"></section>
   <section id="notes"></section>
 
   <section id="jauges"></section>
 
-  <section id="course" class="verre" hidden><small>LIVRAISON</small><b id="course-m"></b><span id="course-p"></span></section>
-  <section id="invite" class="verre" hidden><kbd class="au-clavier">F1</kbd><kbd class="a-la-manette">Garde ⧉</kbd><span><b id="invite-nom"></b><small id="invite-aide"></small></span></section>
+  <div id="droite">
+    <section id="parleurs" class="sh"></section>
+    <section id="course" class="verre" hidden><small>LIVRAISON</small><b id="course-m"></b><span id="course-p"></span></section>
+    <section id="arme" class="sh" hidden><svg viewBox="0 0 96 48"><use id="arme-dessin"/></svg><span><b id="arme-n"></b><small id="arme-nom"></small></span></section>
+    <section id="mission" class="verre" hidden><small id="mission-titre"></small><div><b id="mission-gros"></b><span id="mission-fin"></span></div><p id="mission-texte"></p><i><em id="mission-part"></em></i></section>
+  </div>
+  <section id="alerte" class="verre" hidden><svg><use href="#i-etoile"/></svg><span><b id="alerte-titre"></b><small id="alerte-texte"></small></span></section>
+  <section id="question" class="verre" hidden><b id="question-titre"></b><p id="question-texte"></p><div><span><kbd class="au-clavier">E</kbd><kbd class="a-la-manette">✚ →</kbd> <em id="question-oui"></em></span><span><kbd class="au-clavier">X</kbd><kbd class="a-la-manette">✚ ←</kbd> <em id="question-non"></em></span></div><i><em id="question-temps"></em></i></section>
+  <section id="carte" hidden></section>
+  <section id="invite" class="verre" hidden><kbd class="au-clavier">E</kbd><kbd class="a-la-manette">✚ →</kbd><span><b id="invite-nom"></b><small id="invite-aide"></small></span></section>
 
   <section id="compteur" class="sh" hidden>
-    <svg viewBox="0 0 220 220"><path class="piste" d="M44.900 175.100A92 92 0 1 1 175.100 175.100" pathLength="100"/><path class="plein" id="aiguille" d="M44.900 175.100A92 92 0 1 1 175.100 175.100" pathLength="100" stroke-dasharray="0 200"/></svg>
-    <div class="vitesse"><b id="kmh">0</b><small>KM/H</small></div>
-    <div class="moteur"><svg><use href="#i-reparer"/></svg><i><em id="etat-moteur"></em></i></div>
+    <svg class="cadran" viewBox="0 0 240 240">
+      <defs>
+        <linearGradient id="g-vitesse" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#7c4dff"/><stop offset=".6" stop-color="#c79bff"/><stop offset="1" stop-color="#ff8ac6"/></linearGradient>
+        <mask id="m-vitesse"><path id="aiguille" d="M42.200 197.800A110 110 0 1 1 197.800 197.800" pathLength="100" fill="none" stroke="#fff" stroke-width="16" stroke-dasharray="0 200"/></mask>
+      </defs>
+      <circle class="verre-rond" cx="120" cy="120" r="96"/>
+      <path class="crans" d="M42.200 197.800A110 110 0 1 1 197.800 197.800" pathLength="100"/>
+      <path class="crans allume" d="M42.200 197.800A110 110 0 1 1 197.800 197.800" pathLength="100" mask="url(#m-vitesse)"/>
+      <path class="regime" d="M57.800 182.200A88 88 0 1 1 182.200 182.200" pathLength="100"/>
+      <path class="regime plein" id="regime" d="M57.800 182.200A88 88 0 1 1 182.200 182.200" pathLength="100" stroke-dasharray="0 200"/>
+    </svg>
+    <div class="vitesse"><b id="kmh">0</b><small>KM/H</small><i id="rapport"></i></div>
+    <div class="sante-auto" id="sante-auto"><svg id="mal-moteur"><use href="#i-moteur"/></svg><svg id="mal-caisse"><use href="#i-voiture"/></svg><svg id="mal-pneus"><use href="#i-pneu"/></svg><span id="etat-auto"></span></div>
   </section>
 </div>
+
 
 <div id="mort" hidden><div><svg class="logo"><use href="#m"/></svg><h1>À terre</h1><p id="mort-par"></p><small>Retour à l’hôpital dans un instant</small></div></div>
 
@@ -68,16 +115,22 @@
   <div id="joueurs-liste" class="defile"></div>
 </div></div>
 
-<div id="menu" hidden><div class="verre panneau">
-  <header><svg class="logo"><use href="#m"/></svg><b class="marque">Mirage</b><nav id="onglets"></nav><span class="solde" id="menu-argent"></span></header>
+<div id="menu" hidden><div class="ecran">
+  <aside>
+    <div class="enseigne"><svg class="logo"><use href="#m"/></svg><b class="marque">Mirage</b></div>
+    <nav id="onglets"></nav>
+    <div class="moi"><b id="menu-nom"></b><small id="menu-metier"></small><span class="solde" id="menu-argent"></span></div>
+  </aside>
   <div id="vue" class="defile"></div>
   <footer class="au-clavier"><span><kbd>↑</kbd><kbd>↓</kbd> Choisir</span><span><kbd>←</kbd><kbd>→</kbd> Onglet</span><span><kbd>Entrée</kbd> Valider</span><span><kbd>Échap</kbd> Fermer</span></footer><footer class="a-la-manette"><span><kbd>✚</kbd> Choisir</span><span><kbd>LB</kbd><kbd>RB</kbd> Onglet</span><span><kbd class="a">A</kbd> Valider</span><span><kbd class="b">B</kbd> Retour</span></footer>
 </div></div>
+
+<div id="mini" hidden><canvas></canvas><p hidden></p></div>
 
 <div id="pause" hidden>
   <div class="colonne"><h1 class="titre">Mirage</h1><p id="pause-serveur"></p><nav id="pause-choix"></nav></div>
   <svg class="grand" viewBox="30 50 340 300"><use href="#m" x="30" y="50" width="340" height="300"/></svg>
 </div>
-<script src="app.js"></script>
+<script src="sons.js"></script><script src="carte.js"></script><script src="rues.js"></script><script src="fond/index.js"></script><script src="fond.js"></script><script src="plan.js"></script><script src="mini.js"></script><script src="app.js"></script><script src="telephone.js"></script>
 </body>
 </html>

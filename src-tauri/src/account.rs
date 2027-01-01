@@ -64,6 +64,32 @@ pub fn me(token: &str) -> Result<Option<User>, String> {
     Ok(Some(user_of(&v["user"])))
 }
 
+/// Ce compte est-il sur la whitelist du serveur ? `Err` : le panel ne répond pas.
+pub fn mp_allowed(token: &str) -> Result<bool, String> {
+    let c = crate::engine::client()?;
+    let r = c.get(format!("{PANEL}/v1/mp/access")).bearer_auth(token).timeout(Duration::from_secs(15)).send().map_err(|e| e.to_string())?;
+    if r.status().as_u16() == 401 {
+        return Ok(false);
+    }
+    let v: serde_json::Value = r.error_for_status().map_err(|e| e.to_string())?.json().map_err(|e| e.to_string())?;
+    Ok(v["allowed"].as_bool() == Some(true))
+}
+
+/// Le laissez-passer de cette partie et le mot de passe du serveur. C'est le serveur qui le fait vérifier par le panel.
+pub fn mp_pass(token: &str) -> Result<(String, String), String> {
+    let c = crate::engine::client().map_err(|_| "mp_down")?;
+    let r = c.post(format!("{PANEL}/v1/mp/pass")).bearer_auth(token).header("content-type", "application/json").body("{}").timeout(Duration::from_secs(15)).send().map_err(|_| "mp_down")?;
+    if matches!(r.status().as_u16(), 401 | 403) {
+        return Err("mp_refused".into());
+    }
+    let v: serde_json::Value = r.error_for_status().map_err(|_| "mp_down")?.json().map_err(|_| "mp_down")?;
+    let (pass, password) = (v["pass"].as_str().unwrap_or_default(), v["password"].as_str().unwrap_or_default());
+    if pass.len() != 64 || !pass.bytes().all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b)) {
+        return Err("mp_down".into());
+    }
+    Ok((pass.to_owned(), password.to_owned()))
+}
+
 pub fn logout(token: &str) {
     if let Ok(c) = crate::engine::client() {
         let _ = c.post(format!("{PANEL}/v1/logout")).bearer_auth(token).timeout(Duration::from_secs(10)).send();

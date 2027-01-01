@@ -302,9 +302,9 @@ pub struct Source {
     pub last: u64,
 }
 
-const LAUNCHERS: [(&str, &str); 13] = [
+const LAUNCHERS: [(&str, &str); 14] = [
     ("tequila", "Tequila"), ("vodka", "VODKA"), ("larp", "LARP"), ("lmb", "LARP"), ("victory", "VIctory"), ("suspect", "Suspect"), ("pastis", "Pastis"),
-    ("julia", "Julia's Launcher"), ("coroq", "Coroq"), ("kelvaroq", "Kelvaroq"), ("darner", "Darner"), ("virage", "Virage"), ("whiskey", "Whiskey"),
+    ("julia", "Julia's Launcher"), ("coroq", "Coroq"), ("kelvaroq", "Kelvaroq"), ("darner", "Darner"), ("virage", "Virage"), ("whiskey", "Whiskey"), ("pengvin", "PengVIn"),
 ];
 
 fn launcher(name: &str) -> Option<&'static str> {

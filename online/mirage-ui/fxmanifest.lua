@@ -11,12 +11,15 @@ provide 'chat'
 provide 'voice'
 
 server_script 'server.lua'
-client_script 'client.lua'
+client_scripts { 'armes.lua', 'client.lua' }
 
 ui_page 'html/index.html'
 files {
     'html/index.html',
     'html/style.css',
-    'html/app.js',
+    'html/app.js', 'html/carte.js', 'html/carte.css',
+    'html/fond.js', 'html/fond/*.js', 'html/fond/*.png', -- le fond de carte (voir html/fond.js)
+    'html/fond/0/*.webp', 'html/fond/1/*.webp', 'html/fond/2/*.webp', 'html/fond/3/*.webp',
+    'html/rues.js', 'html/plan.js', 'html/mini.js', 'html/sons.js', 'html/telephone.js', 'html/telephone.css',
     'html/fonts/*.ttf',
 }

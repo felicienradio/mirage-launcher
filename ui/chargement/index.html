@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Mirage Online</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="mg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#b9a4e6"/></linearGradient>
+    <linearGradient id="mg2" gradientUnits="userSpaceOnUse" x1="0" y1="60" x2="0" y2="340"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#8b5cff"/></linearGradient><mask id="mm" maskUnits="userSpaceOnUse" x="-50" y="-50" width="500" height="520"><rect x="-50" y="-50" width="500" height="520" fill="#fff"/><path d="M-50 282.75L450 135.25" stroke="#000" stroke-width="16"/></mask>
+    <symbol id="m" viewBox="30 50 340 300"><g mask="url(#mm)"><polygon points="40,340 40,60 118,60 200,190 282,60 360,60 360,340 284,340 284,196 200,326 116,196 116,340" fill="url(#mg)"/></g></symbol></defs></svg>
+<div id="ecran">
+  <div id="photos"></div>
+  <div id="voile"></div>
+  <header><svg class="logo"><use href="#m"/></svg><span class="marque">Mirage</span><span id="gens"></span></header>
+  <main>
+    <h1 id="titre">Mirage Online</h1>
+    <p id="sous"></p>
+    <p id="conseil"></p>
+  </main>
+  <aside id="lecteur" hidden>
+    <svg id="ondes" viewBox="30 50 340 300"><defs><clipPath id="dans-m"><polygon points="40,340 40,60 118,60 200,190 282,60 360,60 360,340 284,340 284,196 200,326 116,196 116,340"/></clipPath></defs><g mask="url(#mm)"><g clip-path="url(#dans-m)"><rect x="30" y="50" width="340" height="300" fill="#c9a8ff38"/><g id="niveaux"><rect x="40" y="60" width="36.2" height="280" fill="url(#mg2)"/><rect x="75.6" y="60" width="36.2" height="280" fill="url(#mg2)"/><rect x="111.2" y="60" width="36.2" height="280" fill="url(#mg2)"/><rect x="146.8" y="60" width="36.2" height="280" fill="url(#mg2)"/><rect x="182.4" y="60" width="36.2" height="280" fill="url(#mg2)"/><rect x="218" y="60" width="36.2" height="280" fill="url(#mg2)"/><rect x="253.60000000000002" y="60" width="36.2" height="280" fill="url(#mg2)"/><rect x="289.20000000000005" y="60" width="36.2" height="280" fill="url(#mg2)"/><rect x="324.8" y="60" width="35.6" height="280" fill="url(#mg2)"/></g></g></g></svg>
+    <span class="morceau"><small id="etat-son">En musique</small><b id="morceau"></b></span>
+    <button id="precedent" title="Précédente"><svg style="transform:scaleX(-1)" viewBox="0 0 24 24"><path d="M5 5.2v13.6a.8.8 0 0 0 1.2.7L16 13v5.5a1 1 0 0 0 1 1h1a1 1 0 0 0 1-1v-13a1 1 0 0 0-1-1h-1a1 1 0 0 0-1 1V11L6.200 4.500A.8.8 0 0 0 5 5.200z"/></svg></button>
+    <button id="suivant" title="Suivante"><svg viewBox="0 0 24 24"><path d="M5 5.2v13.6a.8.8 0 0 0 1.2.7L16 13v5.5a1 1 0 0 0 1 1h1a1 1 0 0 0 1-1v-13a1 1 0 0 0-1-1h-1a1 1 0 0 0-1 1V11L6.200 4.500A.8.8 0 0 0 5 5.200z"/></svg></button>
+    <button id="couper" title="Couper le son"><svg viewBox="0 0 24 24"><path d="M4 9.500v5a1 1 0 0 0 1 1h3l4.300 3.700a.7.7 0 0 0 1.200-.5V5.300a.7.7 0 0 0-1.200-.5L8 8.500H5a1 1 0 0 0-1 1z"/><path class="son" d="M16.200 8.800a4.500 4.500 0 0 1 0 6.400M18.600 6.400a8 8 0 0 1 0 11.200" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="muet" d="M16.500 9.500l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    <div id="volume"><div><i id="niveau"></i></div></div>
+  </aside>
+  <footer>
+    <div class="ligne"><span id="etape">Connexion au serveur</span><span id="pct">0 %</span></div>
+    <div class="barre"><div id="barre"></div></div>
+  </footer>
+</div>
+<script src="media.js"></script>
+<script src="langues.js"></script>
+<script src="chargement.js"></script>
+</body>
+</html>

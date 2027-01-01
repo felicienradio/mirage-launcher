@@ -39,7 +39,7 @@ struct Hidden(Vec<(String, &'static str)>);
 impl Hidden {
     fn new(cfg: &crate::Config) -> Self {
         let home = dirs::home_dir().map(|h| h.display().to_string()).unwrap_or_default();
-        let user = std::env::var("USERNAME").unwrap_or_default();
+        let user = crate::plateforme::user_name();
         let mut list = Vec::new();
         if !cfg.account_token.is_empty() {
             list.push((cfg.account_token.clone(), "<jeton>"));
@@ -160,6 +160,7 @@ fn pack(said: &str, kind: &str) -> Vec<u8> {
     };
     add("mirage.log", Some(here.with_file_name("mirage.log")), 0, 80 * 1024);
     add("lancement.log", Some(here.with_file_name("lancement.log")), 20 * 1024, 40 * 1024);
+    add("lancement-erreurs.log", Some(here.with_file_name("lancement-erreurs.log")), 20 * 1024, 60 * 1024);
     add("multijoueur.log", Some(here.with_file_name("multijoueur.log")), 0, 60 * 1024);
     add("moteur.log", newest(&logs, ".log"), 20 * 1024, 60 * 1024);
     add("jeu.log", newest(&logs, "-native.log"), 150 * 1024, 950 * 1024);

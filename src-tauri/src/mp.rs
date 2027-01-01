@@ -3,6 +3,7 @@
 //! puis posé dans le dossier de Mirage. Mirage ne le modifie pas : il lui demande de lancer le jeu avec son
 //! moteur vers un serveur (`vimp play`), comme VI:MP le prévoit pour un autre launcher.
 
+use crate::plateforme;
 use serde::Deserialize;
 use sha2::{Digest, Sha256};
 use std::fs;
@@ -63,7 +64,6 @@ pub fn name_from(account: &str) -> String {
 
 /// Met dans `dir` la dernière version de VI:MP, si elle n'y est pas déjà. Sans réseau, celle en place sert.
 pub fn ensure(dir: &Path, progress: &dyn Fn(u64, u64)) -> Result<String, String> {
-    use std::os::windows::process::CommandExt;
     let c = crate::engine::client()?;
     let found = c
         .get(LATEST)
@@ -117,8 +117,7 @@ pub fn ensure(dir: &Path, progress: &dyn Fn(u64, u64)) -> Result<String, String>
         // (L'archive vérifiée est ouverte par le tar de Windows.)
         let _ = fs::remove_dir_all(&fresh);
         fs::create_dir_all(&fresh).map_err(|e| e.to_string())?;
-        let tar = PathBuf::from(std::env::var_os("SystemRoot").unwrap_or_else(|| "C:\\Windows".into())).join("System32").join("tar.exe");
-        let opened = Command::new(tar).arg("-xf").arg(&part).arg("-C").arg(&fresh).creation_flags(0x0800_0000).status().map_err(|e| format!("vimp_unpack: {e}"))?;
+        let opened = plateforme::hide(Command::new(plateforme::tar()).arg("-xf").arg(&part).arg("-C").arg(&fresh)).status().map_err(|e| format!("vimp_unpack: {e}"))?;
         if !opened.success() {
             return Err("vimp_unpack".into());
         }

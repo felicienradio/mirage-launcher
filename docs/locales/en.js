@@ -21,7 +21,7 @@ SITE['en'] = {
   s4: "Saves", s4t: "Several separate playthroughs, to name, copy or delete.",
   soon: "Coming soon", soonT: "Coming soon: your profile and your level", soonP: "You will find your profile on this site, with a level that goes up as you play online. It is not open yet.",
   pName: "Your profile", pEx: "Example", lvl: "Level",
-  mpT: "Multiplayer is not available yet", mpP: "It will come in a later version of Mirage.",
+  mpT: "Multiplayer is open, by invitation", mpP: "Sign in with Discord in Mirage. The server is private: the Mirage team chooses who can join.",
   q1: "Do I need a Discord account?", a1: "Not for single player. Discord is only used for multiplayer.",
   q2: "Why “beta”?", a2: "Mirage is young. There may be bugs, and updates are frequent. They install by themselves.",
   q3: "Windows shows a warning?", a3: "It can happen: the installer is not signed. Only download it here or from our GitHub page, which shows its SHA-256 hash.",

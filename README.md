@@ -15,7 +15,8 @@ Mirage est en version bêta. Ce qui marche aujourd’hui :
 - **Solo** : Mirage installe son moteur, le garde à jour, prépare le jeu et le lance. S'il trouve une installation de Suspect sur le PC, il reprend son dossier (jeu déjà préparé, sauvegardes, réglages).
 - **Graphismes** et **Touches** : les réglages du moteur (`settings.ini`, `controls.ini`), avec des préréglages AZERTY et QWERTY.
 - **Sauvegardes** : plusieurs parties séparées, à nommer, copier ou supprimer.
-- **Multijoueur** (pas encore disponible, fermé dans le launcher) : Mirage télécharge le client [VI:MP](https://github.com/VI-MP/VI-MP) depuis sa page de versions, le vérifie, et lui fait lancer le jeu vers un serveur.
+- **Multijoueur** (sur invitation : la whitelist du panel dit quels comptes Discord peuvent entrer) : Mirage télécharge le client [VI:MP](https://github.com/VI-MP/VI-MP) depuis sa page de versions, le vérifie, et lui fait lancer le jeu vers un serveur.
+- **Rendu réaliste** : [KZIOX Real](https://libertycity.net/files/file252065.html), de Kziox. Mirage ne le contient pas : il ouvre la page de l’auteur, puis installe le fichier que tu y as téléchargé, avec [VISE](https://github.com/letilav0/VISE) (MIT).
 - **Mises à jour automatiques** : à chaque ouverture, Mirage regarde la dernière version publiée ici, télécharge son installateur, contrôle sa taille et son empreinte SHA-256, l'installe et se rouvre. Le moteur Mirage est dans l'installateur : il suit.
 
 | Écran | Maquette | Capture |
@@ -41,7 +42,7 @@ Les fichiers de `maquettes/` s'ouvrent dans un navigateur par un double-clic. Ce
 - L'interface du multijoueur en jeu, au style de Mirage.
 - Au clic sur Jouer, le M se fend en deux, puis Mirage se range dans la zone de notification pendant le jeu.
 - Statut Discord « Joue à GTA VI depuis Mirage ».
-- Interface en français et en anglais.
+- Interface en 12 langues.
 
 ## Le moteur Mirage
 

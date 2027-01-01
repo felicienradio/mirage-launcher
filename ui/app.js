@@ -36,7 +36,7 @@ const TEXT = {
     never: 'Aucune', minutes: ' min', play: 'Jouer', setup: 'Ouvrir les réglages', launching: 'Lancement',
     noGame: 'Mirage lance ta copie du jeu. Il ne fournit pas le jeu.',
     goTitleMp: 'Connexion au serveur', pipesDone: '{a} pipelines sur {b}', pipesLeft: 'il en reste {n}', left: 'encore environ {t}', leftSoon: 'moins d’une minute', presetAzerty: 'Tout régler · AZERTY', presetQwerty: 'Tout régler · QWERTY', lmb: 'Clic gauche sans arme', lmbOff: 'Gâchette (d’origine)', lmbX: 'Coup de poing', lmbB: 'S’accroupir', lmbBoth: 'Coup de poing + gâchette',
-    mpHint: 'Tu rejoindras le serveur de Mirage.', mpDown: 'Le serveur de Mirage ne répond pas pour l’instant. Réessaie dans un moment.',
+    mpRefused: 'Serveur privé : ton compte Discord n’est pas sur la liste. Demande l’accès à l’équipe de Mirage.', mpChecking: 'Vérification de ton accès…', mpHint: 'Tu rejoindras le serveur de Mirage.', mpDown: 'Le serveur de Mirage ne répond pas pour l’instant. Réessaie dans un moment.',
     cpuLabel: 'Préréglages', cpuQuality: 'Qualité', cpuBalanced: 'Équilibré', cpuSmooth: 'Fluide', bug: "Signaler un bug", bugText: "Dis ce qui s’est passé. Ton message arrive directement à l’équipe de Mirage.", bugPh: "Exemple : le jeu se ferme quand j’entre dans une voiture.", bugGame: "Le jeu", bugLauncher: "Mirage", bugNote: "Mirage joint tes réglages, ton matériel et les derniers journaux. Ton nom Windows et le dossier du jeu sont masqués.", bugSend: "Envoyer", bugSending: "Envoi…", bugSent: "Merci ! Ton rapport n° {n} est bien arrivé.", bugTitle: "Signaler un bug", bugOpen: "Signaler", err_bug_empty: "Écris d’abord ce qui s’est passé.", err_bug_net: "Le rapport n’est pas parti. Vérifie ta connexion et réessaie.", err_bug_many: "Tu as envoyé beaucoup de rapports. Réessaie dans une heure.", mpClosed: "Le multijoueur n’est pas encore disponible.", cardLabel: "Carte graphique", cpuTiny: "Petite config", cpuAuto: "Automatique", cpuNote: 'Tout d’un coup : ray tracing, DLSS, textures, foule, trafic et distance. « Fluide » et « Petite config » coupent le ray tracing. Compte au prochain lancement.',
 c_engine: "Moteur (essais)", tuOff: "Désactivé", tuOn: "Activé", tu_fast_simulation: "Simulation rapide", tua_fast_simulation: "Les passants, voitures et objets loin ou cachés sont calculés moins souvent : environ 4 % d’images en plus en ville. Allumée par défaut ; coupe-la si des gens bougent bizarrement au loin.", tu_record_side: "Fils de rendu prioritaires", tua_record_side: "Le fil de rendu du jeu et ses fils d’enregistrement passent au niveau de ses fils de travail.", tuNote: "Essais du moteur, pas encore mesurés : allume-en un seul à la fois et regarde les ms sur l’overlay (F9). Si c’est pire ou instable, remets « Par défaut ».",
     language: 'Langue',
@@ -53,6 +53,15 @@ c_engine: "Moteur (essais)", tuOff: "Désactivé", tuOn: "Activé", tu_fast_simu
     err_mp_never: 'Le jeu ne s’est pas ouvert en multijoueur. Le détail est dans le journal envoyé au panel.', err_mp_address: 'Cette adresse de serveur n’est pas valable (exemple : jeu.exemple.fr:7788).', err_mp_name: 'Choisis un nom de 2 à 24 lettres ou chiffres.', err_mp_password: 'Ce mot de passe contient un caractère refusé.', err_vimp_no_file: 'La version de VI:MP n’a pas été trouvée sur sa page.', err_vimp_no_hash: 'VI:MP n’a pas pu être vérifié : rien n’a été installé.', err_vimp_unpack: 'L’archive de VI:MP n’a pas pu être ouverte.', err_bad_download: 'Le téléchargement est arrivé abîmé : rien n’a été installé. Réessaie.',
     err_running: 'Le jeu est déjà en cours.', err_start: "Le moteur Mirage n’a pas pu démarrer : ",
     err_never: "Le jeu ne s’est pas ouvert. Réessaie, et si ça recommence, clique sur « Signaler un bug ».",
+    // Linux et rendu réaliste
+    goTextLinux: 'Mirage se réduit pendant la partie et revient quand tu quittes le jeu.', cleanIdleLinux: 'Cherche un PengVIn installé à part et son cache pour libérer de la place. Mirage et son moteur ne sont jamais touchés.', bugNoteLinux: 'Mirage joint tes réglages, ton matériel et les derniers journaux. Ton nom de session et le dossier du jeu sont masqués.',
+    keyNoteLinux: 'Clique sur une touche puis appuie sur la nouvelle (Échap pour annuler). AZERTY et QWERTY remettent toutes les touches et changent les lettres affichées. Se change jeu fermé.',
+    stepReal: 'Mise en place du rendu réaliste',
+    err_linux_cpu: 'Le processeur de ce PC est trop ancien pour le moteur de Linux (il lui faut l’AVX2).', err_linux_card: 'Sous Linux, le moteur a besoin d’une carte graphique AMD. Avec une autre carte, il pourrait figer le PC : Mirage ne le lance pas.', err_linux_driver: 'Le pilote de la carte graphique ne convient pas au moteur.', err_linux_game: 'Le moteur ne reconnaît pas cette version du jeu.', err_linux_locked: 'Le moteur tourne déjà. Ferme le jeu, puis réessaie.', err_linux_requirement: 'Il manque quelque chose sur ce PC pour préparer le moteur.', err_linux_build: 'Le moteur n’a pas pu préparer ses pièces.', err_linux_engine: 'Le moteur n’a pas pu lancer le jeu.', err_linux_card_lost: 'La carte graphique a cessé de répondre et le jeu s’est arrêté.', err_linux_crash: 'Le jeu s’est arrêté tout seul. Si ça recommence, clique sur « Signaler un bug ».',
+    err_mp_linux: 'Le multijoueur n’est pas encore possible sous Linux : VI:MP n’existe que pour Windows.', err_network: 'Le téléchargement a échoué. Vérifie ta connexion et réessaie.', err_update_write: 'La mise à jour n’a pas pu être écrite.',
+    realTitle: 'Rendu réaliste (KZIOX Real)', realNone: 'Clique sur « Installer Real » : la page de Kziox s’ouvre. Télécharge le fichier là-bas, Mirage le repère et l’installe tout seul. En solo et en multijoueur.', realAuto: 'Installer Real', realStop: 'Arrêter d’attendre', realWait: 'J’attends le fichier de Real dans ton dossier Téléchargements. Laisse Mirage ouvert.', err_real_wait: 'Mirage n’a pas trouvé le fichier dans ton dossier Téléchargements. Choisis-le avec « Choisir le .zip ».', realHas: '{n} · {f} fichiers · {s}. En solo et en multijoueur. Au premier lancement, Mirage prend VISE sur sa page officielle.', realHasLinux: '{n} · {f} fichiers · {s}. Solo seulement. Sous Linux, il faut aussi la version Linux de VISE.', realOdd: 'Attention : ce fichier ne ressemble pas à KZIOX Real.', realBusy: 'Rangement du fichier · {p} %', realZip: 'Choisir le .zip', realFolder: 'Choisir un dossier', realOn: 'Activé', realOff: 'Coupé', realForget: 'Enlever',
+    err_real_full: 'Il n’y a pas assez de place sur le disque pour le rendu réaliste.', err_real_write: 'Un fichier du rendu réaliste n’a pas pu être écrit : ', err_real_in_use: 'Un fichier est encore utilisé. Ferme le jeu, puis réessaie : ', err_real_bad: 'Ce fichier est abîmé. Télécharge-le de nouveau.', err_real_too_big: 'Ce fichier est trop gros pour être KZIOX Real.', err_real_open: 'Ce fichier n’a pas pu être ouvert.', err_real_not_zip: 'Ce n’est pas un fichier .zip. Ouvre l’archive, puis choisis son dossier.', err_real_unsafe: 'Ce fichier contient des chemins dangereux : rien n’a été pris.', err_real_method: 'Ce .zip est compressé d’une façon que Mirage ne sait pas lire. Ouvre-le, puis choisis son dossier.', err_real_empty: 'Aucun fichier de mod trouvé (scripts, mods, plugins).', err_real_not_real: 'Ce fichier ne ressemble pas à KZIOX Real.', err_real_ours: 'Ce dossier est celui de Mirage. Choisis celui de KZIOX Real.', err_real_damaged: 'Les fichiers du rendu réaliste ont changé ou manquent. Donne de nouveau le fichier à Mirage.', err_real_journal: 'Mirage ne retrouve pas la liste des fichiers posés : il n’a rien changé.', err_real_missing: 'Choisis d’abord le fichier de KZIOX Real.', err_vise_missing: 'VISE n’est pas là. Vérifie ta connexion, puis relance.', err_vise_bad: 'VISE n’a pas pu être ouvert : rien n’a été installé.', err_real_linux_vise: 'Sous Linux, le rendu réaliste a besoin de la version Linux de VISE, qui n’est pas là. Coupe « Rendu réaliste » dans les réglages pour jouer sans.',
+    credits2: 'Sous Linux, moteur : PengVIn (GPL-3.0). Rendu réaliste : KZIOX Real, de Kziox, donné par toi, avec VISE (MIT).',
   },
   en: {
     navPlay: 'Play', navSaves: 'Saves', navGraphics: 'Graphics', navKeys: 'Controls', navMulti: 'Multiplayer', navSettings: 'Settings',
@@ -85,7 +94,7 @@ c_engine: "Moteur (essais)", tuOff: "Désactivé", tuOn: "Activé", tu_fast_simu
     never: 'None', minutes: ' min', play: 'Play', setup: 'Open settings', launching: 'Starting',
     noGame: 'Mirage launches your copy of the game. It does not provide the game.',
     goTitleMp: 'Joining the server', pipesDone: '{a} of {b} pipelines', pipesLeft: '{n} left', left: 'about {t} left', leftSoon: 'less than a minute', presetAzerty: 'Set everything · AZERTY', presetQwerty: 'Set everything · QWERTY', lmb: 'Left click when unarmed', lmbOff: 'Trigger (original)', lmbX: 'Punch', lmbB: 'Crouch', lmbBoth: 'Punch + trigger',
-    mpHint: 'You will join the Mirage server.', mpDown: 'The Mirage server is not answering right now. Try again in a moment.',
+    mpRefused: 'Private server: your Discord account is not on the list. Ask the Mirage team for access.', mpChecking: 'Checking your access…', mpHint: 'You will join the Mirage server.', mpDown: 'The Mirage server is not answering right now. Try again in a moment.',
     cpuLabel: 'Presets', cpuQuality: 'Quality', cpuBalanced: 'Balanced', cpuSmooth: 'Smooth', bug: "Report a bug", bugText: "Tell us what happened. Your message goes straight to the Mirage team.", bugPh: "Example: the game closes when I get into a car.", bugGame: "The game", bugLauncher: "Mirage", bugNote: "Mirage adds your settings, your hardware and the latest logs. Your Windows name and game folder are hidden.", bugSend: "Send", bugSending: "Sending…", bugSent: "Thank you! Your report no. {n} has arrived.", bugTitle: "Report a bug", bugOpen: "Report", err_bug_empty: "Write what happened first.", err_bug_net: "The report was not sent. Check your connection and try again.", err_bug_many: "You have sent many reports. Try again in an hour.", mpClosed: "Multiplayer is not available yet.", cardLabel: "Graphics card", cpuTiny: "Small PC", cpuAuto: "Automatic", cpuNote: 'All at once: ray tracing, DLSS, textures, crowd, traffic and distance. “Smooth” and “Small PC” turn ray tracing off. Counts at the next launch.',
 c_engine: "Engine (trials)", tuOff: "Off", tuOn: "On", tu_fast_simulation: "Fast simulation", tua_fast_simulation: "People, cars and objects that are far away or out of sight are worked out less often: about 4% more frames in the city. On by default; turn it off if people move oddly in the distance.", tu_record_side: "Render threads first", tua_record_side: "The game's render thread and recording threads run at the level of its job threads.", tuNote: "Engine trials, not measured yet: turn on one at a time and watch the ms on the overlay (F9). If it is worse or unstable, set it back to “Default”.",
     language: 'Language',
@@ -102,6 +111,15 @@ c_engine: "Engine (trials)", tuOff: "Off", tuOn: "On", tu_fast_simulation: "Fast
     err_mp_never: 'The game did not open in multiplayer. The detail is in the log sent to the panel.', err_mp_address: 'This server address is not valid (example: jeu.exemple.fr:7788).', err_mp_name: 'Pick a name of 2 to 24 letters or digits.', err_mp_password: 'This password has a character that is not accepted.', err_vimp_no_file: 'VI:MP’s version was not found on its page.', err_vimp_no_hash: 'VI:MP could not be verified: nothing was installed.', err_vimp_unpack: 'VI:MP’s archive could not be opened.', err_bad_download: 'The download arrived damaged: nothing was installed. Try again.',
     err_running: 'The game is already running.', err_start: "The Mirage engine could not start: ",
     err_never: "The game did not open. Try again, and if it happens again, click “Report a bug”.",
+    // Linux and realistic look
+    goTextLinux: 'Mirage minimizes while you play and comes back when you quit the game.', cleanIdleLinux: 'Looks for a separately installed PengVIn and its cache to free space. Mirage and its engine are never touched.', bugNoteLinux: 'Mirage adds your settings, your hardware and the latest logs. Your session name and game folder are hidden.',
+    keyNoteLinux: 'Click a key, then press the new one (Esc to cancel). AZERTY and QWERTY put back every key and change the letters shown. Change them with the game closed.',
+    stepReal: 'Setting up the realistic look',
+    err_linux_cpu: 'This PC’s processor is too old for the Linux engine (it needs AVX2).', err_linux_card: 'On Linux, the engine needs an AMD graphics card. With another card it could freeze the PC, so Mirage does not start it.', err_linux_driver: 'The graphics driver does not suit the engine.', err_linux_game: 'The engine does not recognise this version of the game.', err_linux_locked: 'The engine is already running. Close the game, then try again.', err_linux_requirement: 'Something is missing on this PC to prepare the engine.', err_linux_build: 'The engine could not prepare its parts.', err_linux_engine: 'The engine could not start the game.', err_linux_card_lost: 'The graphics card stopped answering and the game closed.', err_linux_crash: 'The game stopped by itself. If it happens again, click “Report a bug”.',
+    err_mp_linux: 'Multiplayer is not possible on Linux yet: VI:MP only exists for Windows.', err_network: 'The download failed. Check your connection and try again.', err_update_write: 'The update could not be written.',
+    realTitle: 'Realistic look (KZIOX Real)', realNone: 'Click “Install Real”: Kziox’s page opens. Download the file there, and Mirage finds it and installs it by itself. For solo and multiplayer.', realAuto: 'Install Real', realStop: 'Stop waiting', realWait: 'Waiting for the Real file in your Downloads folder. Keep Mirage open.', err_real_wait: 'Mirage did not find the file in your Downloads folder. Pick it with “Choose the .zip”.', realHas: '{n} · {f} files · {s}. For solo and multiplayer. At the first launch, Mirage gets VISE from its official page.', realHasLinux: '{n} · {f} files · {s}. Solo only. On Linux, the Linux version of VISE is needed too.', realOdd: 'Careful: this file does not look like KZIOX Real.', realBusy: 'Storing the file · {p} %', realZip: 'Choose the .zip', realFolder: 'Choose a folder', realOn: 'On', realOff: 'Off', realForget: 'Remove',
+    err_real_full: 'There is not enough disk space for the realistic look.', err_real_write: 'A file of the realistic look could not be written: ', err_real_in_use: 'A file is still in use. Close the game, then try again: ', err_real_bad: 'This file is damaged. Download it again.', err_real_too_big: 'This file is too big to be KZIOX Real.', err_real_open: 'This file could not be opened.', err_real_not_zip: 'This is not a .zip file. Open the archive, then choose its folder.', err_real_unsafe: 'This file contains unsafe paths: nothing was taken.', err_real_method: 'This .zip is compressed in a way Mirage cannot read. Open it, then choose its folder.', err_real_empty: 'No mod file found (scripts, mods, plugins).', err_real_not_real: 'This file does not look like KZIOX Real.', err_real_ours: 'This is Mirage’s own folder. Choose the one of KZIOX Real.', err_real_damaged: 'The files of the realistic look changed or are missing. Give the file to Mirage again.', err_real_journal: 'Mirage cannot find the list of the files it placed: it changed nothing.', err_real_missing: 'Choose the KZIOX Real file first.', err_vise_missing: 'VISE is not there. Check your connection, then start again.', err_vise_bad: 'VISE could not be opened: nothing was installed.', err_real_linux_vise: 'On Linux, the realistic look needs the Linux version of VISE, which is not there. Turn “Realistic look” off in the settings to play without it.',
+    credits2: 'On Linux, engine: PengVIn (GPL-3.0). Realistic look: KZIOX Real, by Kziox, supplied by you, with VISE (MIT).',
   },
 };
 
@@ -116,7 +134,10 @@ const slotsText = (n) => !n ? t('empty') : n + (n > 1 ? t('slotsWord') : t('slot
 // Les langues de Mirage : celles du moteur. Le français et l'anglais sont ici ; les autres dans `locales/<code>.js`.
 const LANGS = [['fr', 'Français'], ['en', 'English'], ['de', 'Deutsch'], ['es', 'Español'], ['it', 'Italiano'], ['pl', 'Polski'], ['pt-BR', 'Português (Brasil)'], ['ru', 'Русский'], ['tr', 'Türkçe'], ['cs', 'Čeština'], ['zh-CN', '简体中文'], ['zh-TW', '繁體中文']];
 const LOC = () => (window.LOCALES || {})[lang] || {};
-const t = (key) => (TEXT[lang] || {})[key] ?? (LOC().text || {})[key] ?? TEXT.en[key] ?? key;
+const said = (key) => (TEXT[lang] || {})[key] ?? (LOC().text || {})[key] ?? TEXT.en[key];
+// Sous Linux, son moteur ne connaît pas tout : `linux()` dit les réglages et les touches qu'il suit (pengvin.rs). Rien sous Windows.
+const linux = () => (st && st.linux) || null;
+const t = (key) => (linux() ? said(key + 'Linux') : undefined) ?? said(key) ?? key;
 const french = () => lang === 'fr';
 // Le nom d'une option ou d'une touche dans la langue choisie (à défaut, en anglais).
 const named = (kind, x) => lang === 'fr' ? x.fr : (LOC()[kind] || {})[x.key] ?? x.en;
@@ -127,7 +148,12 @@ function explain(error) {
   for (const k of ['login_down', 'login_refused', 'login_banned', 'login_timeout', 'login_browser', 'login']) if (text.startsWith(k)) return t('err_' + k);
   if (text.startsWith('start_failed')) return t('err_start') + text.slice(13);
   if (text.startsWith('no_engine:')) return t('err_engine');
-  return t('err_' + text) === 'err_' + text ? text : t('err_' + text);
+  // « clé: détail » : la phrase de la clé, et le détail quand il nomme un fichier.
+  if (text === 'mp_refused') return t('mpRefused');
+  if (text === 'mp_down') return t('mpDown');
+  const cut = text.indexOf(':'), key = cut > 0 ? text.slice(0, cut) : text, words = said('err_' + key);
+  if (words === undefined) return text;
+  return words + (['real_write', 'real_in_use'].includes(key) ? text.slice(cut + 1).trim() : '');
 }
 
 function render() {
@@ -140,7 +166,7 @@ function render() {
   $('langNow').textContent = lang.slice(0, 2).toUpperCase();
   document.querySelectorAll('#langMenu button').forEach((b) => { b.classList.toggle('on', b.dataset.lang === lang); b.setAttribute('aria-checked', b.dataset.lang === lang); });
   for (const [id, m] of [['modeSolo', 'solo'], ['modeMulti', 'multi']]) { $(id).classList.toggle('on', mode === m); $(id).setAttribute('aria-pressed', mode === m); }
-  $('modeHint').textContent = !MP_OPEN ? t('mpClosed') : mode === 'multi' ? t('mpHint') : '';
+  $('modeHint').textContent = st && st.missing ? t('err_' + st.missing) : !MP_OPEN ? t('mpClosed') : mode === 'multi' ? t(!account.signed ? 'mpHint' : mpMay === false ? 'mpRefused' : mpMay === null && mpAsking ? 'mpChecking' : mpMay === null ? 'mpDown' : 'mpHint') : '';
   $('modeMulti').classList.toggle('off', !MP_OPEN); $('modeMulti').disabled = !MP_OPEN;
 document.querySelectorAll('button.tab').forEach((el) => el.classList.toggle('on', el.dataset.view === view));
   $('view-play').hidden = view !== 'play';
@@ -155,6 +181,7 @@ document.querySelectorAll('button.tab').forEach((el) => el.classList.toggle('on'
   renderLaunch();
   renderSaves();
   renderImport();
+  renderReal();
   $('mark').style.display = view === 'play' ? '' : 'none';
   if (!st) return;
   const ready = st.game_ok;
@@ -171,7 +198,8 @@ document.querySelectorAll('button.tab').forEach((el) => el.classList.toggle('on'
   $('cardRow').hidden = !(pcInfo && pcInfo.card);
   $('cardName').textContent = pcInfo ? pcInfo.card.replace(/^(NVIDIA|AMD|Intel(\(R\))?) /, '') : '';
   $('playLabel').textContent = busy || st.running ? t('launching') : ready ? t('play') : t('setup');
-  $('play').disabled = busy || st.running;
+  // Multijoueur : le bouton ne marche que pour un compte de la whitelist (sans compte, il ouvre la connexion).
+  $('play').disabled = busy || st.running || (mode === 'multi' && account.signed && mpMay !== true);
   $('gamePath').textContent = st.game_dir || t('notSet');
   $('gamePath').className = st.game_ok ? 'v' : 'v bad';
   const up = { check: 'mirBusy', get: 'mirGet', wait: 'mirWait', install: 'mirInstall', failed: 'mirFail' }[selfUp.phase] || 'mirHave';
@@ -198,7 +226,7 @@ function renderLaunch() {
   const step = launch && launch.stage !== 'playing' ? launch : null;
   const count = (n) => Number(n).toLocaleString(lang);
   $('goTitle').textContent = t(mpGoing ? 'goTitleMp' : 'goTitle');
-  $('goStep').textContent = !step ? t(mpGoing ? 'mpStarting' : 'stepWait') : (step.stage === 'vimp' ? t('mpGet') : step.stage === 'pipelines' ? t('stepPipelines') : t('stepPrograms')) + (step.parts > 1 ? ' · ' + step.part + t('stepOf') + step.parts : '') + ' · ' + Math.floor(step.percent) + ' %';
+  $('goStep').textContent = !step ? t(mpGoing ? 'mpStarting' : 'stepWait') : (step.stage === 'vimp' ? t('mpGet') : step.stage === 'pipelines' ? t('stepPipelines') : step.stage === 'real' ? t('stepReal') : t('stepPrograms')) + (step.parts > 1 ? ' · ' + step.part + t('stepOf') + step.parts : '') + ' · ' + Math.floor(step.percent) + ' %';
   const more = [];
   if (step && step.stage === 'pipelines' && step.total > 0) {
     more.push(t('pipesDone').replace('{a}', count(step.done)).replace('{b}', count(step.total)), t('pipesLeft').replace('{n}', count(step.total - step.done)));
@@ -342,13 +370,16 @@ async function setOpt(o, v) {
 function renderOptions() {
   renderCpu();
   document.querySelector('.ofoot .note').textContent = optCat === 'engine' && !optFind ? t('tuNote') : t('optNote');
-  const box = $('opts'), nav = $('optNav'), stamp = lang + optCat + optFind + JSON.stringify(optValues) + JSON.stringify(launchChoices) + JSON.stringify(overlay) + JSON.stringify(tune);
+  const known = linux(), stampNow = () => (known ? 'linux' : '') + lang + optCat + optFind + JSON.stringify(optValues) + JSON.stringify(launchChoices) + JSON.stringify(overlay) + JSON.stringify(tune);
+  const box = $('opts'), nav = $('optNav'), stamp = stampNow();
   if (box.dataset.stamp === stamp) return;
   box.dataset.stamp = stamp;
   const fail = (error) => { $('optError').textContent = explain(error); return false; };
-  const keep = () => { box.dataset.stamp = lang + optCat + optFind + JSON.stringify(optValues) + JSON.stringify(launchChoices) + JSON.stringify(overlay) + JSON.stringify(tune); };
+  const keep = () => { box.dataset.stamp = stampNow(); };
   const TU = { fast_simulation: ['0'], record_side: ['1'] };
   const OV = { show: ['off', 'small', 'medium'], size: ['50', '60', '75', '90', '100', '125', '150'], corner: ['top-left', 'top-right', 'bottom-left', 'bottom-right'], color: ['violet', 'midnight', 'plum', 'black', 'graphite', 'navy', 'petrol', 'forest', 'wine', 'brown'], opacity: ['0', '25', '50', '75', '100'] };
+  // (Le moteur de Linux ne prend ni la couleur du fond, ni les fils de rendu prioritaires.)
+  if (known) { delete OV.color; delete TU.record_side; }
   // Chaque réglage : sa catégorie, son nom, et de quoi faire sa carte.
   const all = [{ cat: 'launch', name: t('console'), make: () => optCard('o_console', t('console'), '', t('optStart'), [['', t('optDefault')], ['series-x', t('consoleX')], ['series-s', t('consoleS')]], launchChoices.console, async (v) => {
     $('optError').textContent = '';
@@ -367,13 +398,16 @@ function renderOptions() {
     }) });
   }
   for (const o of OPTIONS) {
+    if (known && !known.options[o.key]) continue;
+    const choices = known && known.options[o.key].length ? o.choices.filter((c) => known.options[o.key].includes(c)) : o.choices;
     const name = optName(o), hint = [o.av ? t('optAv') : '', o.when === 'Start' ? t('optStart') : o.when === 'Reset' ? t('optReset') : ''].filter(Boolean).join(' · ');
-    all.push({ cat: o.group, name, key: o.key, make: () => optCard('o_' + o.key, name, optAbout(o), hint, [...(o.def ? [] : [['default', t('optDefault')]]), ...o.choices.map((c) => [c, optWord(o, c)])], optIs(o), async (v) => {
+    all.push({ cat: o.group, name, key: o.key, make: () => optCard('o_' + o.key, name, optAbout(o), hint, [...(o.def ? [] : [['default', t('optDefault')]]), ...choices.map((c) => [c, optWord(o, c)])], optIs(o), async (v) => {
       $('optError').textContent = '';
       try { await setOpt(o, v); keep(); renderCpu(); return true; } catch (error) { return fail(error); }
     }) });
   }
-  const cats = ['picture', 'scale', 'rays', 'shadows', 'effects', 'textures', 'world', 'water', 'frames', 'memory', 'game', 'engine', 'overlay', 'launch'];
+  const cats = ['picture', 'scale', 'rays', 'shadows', 'effects', 'textures', 'world', 'water', 'frames', 'memory', 'game', 'engine', 'overlay', 'launch'].filter((c) => all.some((x) => x.cat === c));
+  if (!cats.includes(optCat)) optCat = cats[0];
   nav.replaceChildren(...cats.map((c) => {
     const b = document.createElement('button'); b.type = 'button'; b.className = !optFind && c === optCat ? 'ocat on' : 'ocat';
     const nm = document.createElement('span'); nm.textContent = t('c_' + c);
@@ -397,7 +431,30 @@ function renderOptions() {
 // Les noms de touches que le moteur connaît (parse_vk) : les lettres et chiffres sont ceux du clavier du joueur.
 const KEYNAMES = { ' ': 'SPACE', Shift: 'SHIFT', Control: 'CTRL', Alt: 'ALT', Tab: 'TAB', Enter: 'ENTER', Backspace: 'BACKSPACE', ArrowUp: 'UP', ArrowDown: 'DOWN', ArrowLeft: 'LEFT', ArrowRight: 'RIGHT', CapsLock: 'CAPSLOCK', Insert: 'INSERT', Delete: 'DELETE', Home: 'HOME', End: 'END', PageUp: 'PAGEUP', PageDown: 'PAGEDOWN' };
 const NUMPAD = { NumpadMultiply: 'NUMMULTIPLY', NumpadAdd: 'NUMADD', NumpadSubtract: 'NUMSUBTRACT', NumpadDecimal: 'NUMDECIMAL', NumpadDivide: 'NUMDIVIDE' };
+// Le moteur de Linux connaît les touches par leur place sur le clavier (celles d'un QWERTY), pas par leur lettre.
+const PLACES = { Semicolon: 'SEMICOLON', Comma: 'COMMA', Period: 'PERIOD', Slash: 'SLASH', Backslash: 'BACKSLASH', Quote: 'QUOTE', Backquote: 'BACKQUOTE', Minus: 'MINUS', Equal: 'EQUALS', BracketLeft: 'LEFTBRACKET', BracketRight: 'RIGHTBRACKET' };
+const SIGNS = { SEMICOLON: ';', COMMA: ',', PERIOD: '.', SLASH: '/', BACKSLASH: '\\', QUOTE: "'", BACKQUOTE: '`', MINUS: '-', EQUALS: '=', LEFTBRACKET: '[', RIGHTBRACKET: ']' };
+const AZERTY = { Q: 'A', A: 'Q', W: 'Z', Z: 'W', M: ',', SEMICOLON: 'M', COMMA: ';', PERIOD: ':', SLASH: '!', BACKSLASH: '*', QUOTE: 'Ù', BACKQUOTE: '²', MINUS: ')', EQUALS: '=', LEFTBRACKET: '^', RIGHTBRACKET: '$' };
+const placeOf = (code) => (/^Key[A-Z]$/.test(code) ? code.slice(3) : PLACES[code] || null);
+// Ce qui est écrit sur chaque touche : le clavier choisi, corrigé par ce que le joueur tape. Seulement pour l'affichage.
+let labels = null;
+function labelsNow() {
+  if (!labels) { try { labels = JSON.parse(localStorage.getItem('labels')); } catch { labels = null; } }
+  return labels || (french() ? AZERTY : {});
+}
+function labelsSet(next) { labels = next; try { localStorage.setItem('labels', JSON.stringify(next)); } catch { /* gardé jusqu'à la fermeture */ } }
+addEventListener('keydown', (event) => {
+  const place = linux() && placeOf(event.code), letter = event.key.length === 1 ? event.key.toUpperCase() : '';
+  if (!place || !letter.trim() || event.shiftKey || event.ctrlKey || event.altKey || event.metaKey || event.getModifierState('AltGraph') || (event.getModifierState('CapsLock') && !/\p{L}/u.test(letter))) return;
+  if ((labelsNow()[place] ?? SIGNS[place] ?? place) !== letter) labelsSet({ ...labelsNow(), [place]: letter });
+}, true);
 function keyName(event) {
+  if (linux()) {
+    if (/^Numpad\d$/.test(event.code)) return 'NUM' + event.code.slice(6);
+    if (/^Digit\d$/.test(event.code)) return event.code.slice(5);
+    if (/^F([1-9]|1[0-2])$/.test(event.code)) return event.code;
+    return placeOf(event.code) || (event.code.startsWith('Numpad') ? null : KEYNAMES[event.key]) || null;
+  }
   if (/^Numpad\d$/.test(event.code)) return 'NUM' + event.code.slice(6);
   if (NUMPAD[event.code]) return NUMPAD[event.code];
   if (/^Digit\d$/.test(event.code)) return event.code.slice(5);
@@ -405,14 +462,19 @@ function keyName(event) {
   if (KEYNAMES[event.key]) return KEYNAMES[event.key];
   return /^[a-z]$/i.test(event.key) ? event.key.toUpperCase() : null;
 }
-const keyOf = (c) => keyValues[c.key] ?? c.def;
-const shown = (text) => !text || text.toLowerCase() === 'none' ? t('keyNone') : text.split(',').map((k) => k.trim()).join(' · ');
+// Sous Linux, une touche jamais réglée (« none ») est celle du moteur, et une touche enlevée s'écrit « off ».
+const usual = (c) => linux().keys[c.key].toUpperCase();
+const keyRaw = (c) => { const v = keyValues[c.key]; return v && v !== 'none' ? v : usual(c); };
+const keyOf = (c) => linux() ? (keyRaw(c) === 'off' ? 'none' : keyRaw(c)) : keyValues[c.key] ?? c.def;
+const controls = () => (linux() ? CONTROLS.filter((c) => linux().keys[c.key]) : CONTROLS);
+const label = (k) => (linux() ? labelsNow()[k] ?? SIGNS[k] ?? k : k);
+const shown = (text) => !text || text.toLowerCase() === 'none' ? t('keyNone') : text.split(',').map((k) => label(k.trim())).join(' · ');
 
 async function keysWrite(changes) {
   $('keyError').textContent = '';
   // Tout le tableau est écrit : le fichier dit alors toutes les touches, pas seulement celle changée.
   const all = { enabled: '1', profile: 'custom' };
-  for (const c of CONTROLS) all[c.key] = keyOf(c) || 'none';
+  for (const c of controls()) all[c.key] = (linux() ? keyRaw(c) : keyOf(c)) || 'none';
   for (const k of ['sensitivity', 'invert_y', 'lmb_melee']) if (keyValues[k]) all[k] = keyValues[k];
   Object.assign(all, changes);
   try { await invoke('keys_set', { values: all }); keyValues = all; } catch (error) { $('keyError').textContent = explain(error); }
@@ -420,30 +482,31 @@ async function keysWrite(changes) {
 }
 
 function presetKeys(azerty) {
+  if (linux()) return Object.fromEntries(controls().map((c) => [c.key, usual(c)]));
   const swap = { W: 'Z', Z: 'W', A: 'Q', Q: 'A' };
   // Le clic gauche sans arme donne un coup de poing, comme dans les jeux PC ; d'origine il appuie la gâchette, ce qui met à couvert.
   const changes = { lmb_melee: 'x' };
   for (const c of CONTROLS) changes[c.key] = (c.best || c.def || 'none').split(',').map((k) => k.trim()).map((k) => (azerty && swap[k.toUpperCase()]) || k).join(', ');
   return changes;
 }
-const preset = (azerty) => keysWrite(presetKeys(azerty));
-const isPreset = (azerty) => { const want = presetKeys(azerty); return CONTROLS.every((c) => (keyOf(c) || 'none') === want[c.key]); };
+const preset = (azerty) => { if (linux()) labelsSet(azerty ? { ...AZERTY } : {}); return keysWrite(presetKeys(azerty)); };
+const isPreset = (azerty) => { const want = presetKeys(azerty); return (!linux() || (label('Q') === 'A') === azerty) && controls().every((c) => (keyOf(c) || 'none') === want[c.key]); };
 
 function renderKeys(force) {
-  const box = $('keys'), stamp = lang + launchChoices.input;
+  const box = $('keys'), stamp = (linux() ? 'linux' : '') + lang + launchChoices.input;
   if (!force && box.dataset.stamp === stamp) return;
   box.dataset.stamp = stamp;
   const nodes = [heading(t('k_mouse'))];
   nodes.push(optRow('k_input', t('input'), '', t('optStart'), [['auto', t('inputAuto')], ['keys', t('inputKeys')], ['pad', t('inputPad')]], launchChoices.input, async (v) => {
-    try { await invoke('launch_set', { key: 'input', value: v }); launchChoices.input = v; box.dataset.stamp = lang + v; return true; } catch (error) { $('keyError').textContent = explain(error); return false; }
+    try { await invoke('launch_set', { key: 'input', value: v }); launchChoices.input = v; box.dataset.stamp = (linux() ? 'linux' : '') + lang + v; return true; } catch (error) { $('keyError').textContent = explain(error); return false; }
   }));
   nodes.push(optRow('k_sens', t('sens'), '', '', ['0.25', '0.5', '0.75', '1.0', '1.25', '1.5', '2.0', '3.0'].map((v) => [v, v]), keyValues.sensitivity ?? '1.0', async (v) => { await keysWrite({ sensitivity: v }); return false; }));
   nodes.push(optRow('k_inv', t('invertY'), '', '', [['0', t('no')], ['1', t('yes')]], keyValues.invert_y === '1' ? '1' : '0', async (v) => { await keysWrite({ invert_y: v }); return false; }));
-  nodes.push(optRow('k_lmb', t('lmb'), '', '', [['0', t('lmbOff')], ['x', t('lmbX')], ['b', t('lmbB')], ['1', t('lmbBoth')]], keyValues.lmb_melee || '0', async (v) => { await keysWrite({ lmb_melee: v }); return false; }));
+  if (!linux()) nodes.push(optRow('k_lmb', t('lmb'), '', '', [['0', t('lmbOff')], ['x', t('lmbX')], ['b', t('lmbB')], ['1', t('lmbBoth')]], keyValues.lmb_melee || '0', async (v) => { await keysWrite({ lmb_melee: v }); return false; }));
   nodes.push(document.createElement('div'));
   for (const group of ['move', 'foot', 'car', 'air', 'other']) {
     nodes.push(heading(t('k_' + group)));
-    for (const c of CONTROLS.filter((x) => x.group === group)) {
+    for (const c of controls().filter((x) => x.group === group)) {
       const row = document.createElement('div'); row.className = 'opt';
       const name = document.createElement('label'); name.textContent = named('controls', c);
       const cap = document.createElement('button'); cap.type = 'button'; const value = keyOf(c);
@@ -451,7 +514,7 @@ function renderKeys(force) {
       cap.textContent = waiting === c.key ? t('keyWait') : shown(value); cap.setAttribute('aria-label', name.textContent + ' : ' + cap.textContent);
       cap.addEventListener('click', () => { waiting = waiting === c.key ? null : c.key; $('keyError').textContent = ''; renderKeys(true); });
       const clear = document.createElement('button'); clear.type = 'button'; clear.className = 'keyx'; clear.textContent = '×'; clear.title = t('keyClear'); clear.setAttribute('aria-label', t('keyClear'));
-      clear.addEventListener('click', () => keysWrite({ [c.key]: 'none' }));
+      clear.addEventListener('click', () => keysWrite({ [c.key]: linux() ? 'off' : 'none' }));
       row.append(name, cap, clear); nodes.push(row);
     }
   }
@@ -595,7 +658,7 @@ $('mpJoin').addEventListener('click', async () => {
   $('mpError').textContent = '';
   busy = true; mpGoing = true; launch = null; pace = null; view = 'play'; setGo(true); render(); renderLaunch();
   try {
-    await invoke('mp_join', { address: $('mpAddress').value, password: $('mpPass').value, name: $('mpName').value });
+    await invoke('mp_join', { address: $('mpAddress').value, name: $('mpName').value });
   } catch (error) {
     busy = false; mpGoing = false; launch = null; setGo(false); view = 'mp'; render();
     $('mpError').textContent = explain(error);
@@ -648,6 +711,35 @@ $('cleanGo').addEventListener('click', async () => {
   await cleanScan(); cleanNote = note + (cleanFound.length ? '' : ' ' + t('cleanNone')); renderClean();
 });
 
+// ---- Rendu réaliste : KZIOX Real, (real.rs). Mirage ne le fournit pas : le joueur le télécharge chez Kziox, Mirage l'installe.
+let real = null, realAt = -1, realWaits = false;
+function renderReal() {
+  const i = real && real.info, going = realAt >= 0, stuck = going || busy || !!(st && st.running);
+  $('realText').textContent = realWaits ? t('realWait') : going ? t('realBusy').replace('{p}', realAt) : !i ? t('realNone') : t('realHas').replace('{n}', () => i.name).replace('{f}', i.files.toLocaleString(lang)).replace('{s}', sizeText(i.bytes)) + (i.known ? '' : ' ' + t('realOdd'));
+  $('realToggle').textContent = t(real && real.on ? 'realOn' : 'realOff');
+  $('realToggle').hidden = $('realForget').hidden = !i;
+  $('realZip').hidden = $('realFolder').hidden = !!i || realWaits;
+  $('realAuto').hidden = !!i || going; $('realAuto').textContent = t(realWaits ? 'realStop' : 'realAuto'); $('realAuto').disabled = stuck && !realWaits;
+  for (const id of ['realToggle', 'realForget', 'realZip', 'realFolder']) $(id).disabled = stuck;
+}
+async function loadReal() { try { real = await invoke('real_get'); } catch { real = null; } renderReal(); }
+async function realDo(command, args) {
+  $('setError').textContent = '';
+  if (command === 'real_pick') { realAt = 0; renderReal(); }
+  try { await invoke(command, args); } catch (error) { $('setError').textContent = explain(error); }
+  realAt = -1; realWaits = false; await loadReal();
+}
+$('realAuto').addEventListener('click', async () => {
+  if (realWaits) { invoke('real_stop'); return; }
+  realWaits = true; renderReal();
+  await realDo('real_auto', {});
+});
+$('realZip').addEventListener('click', () => realDo('real_pick', { folder: false }));
+$('realFolder').addEventListener('click', () => realDo('real_pick', { folder: true }));
+$('realToggle').addEventListener('click', () => realDo('real_set', { on: !(real && real.on) }));
+$('realForget').addEventListener('click', () => realDo('real_forget', {}));
+listen('real', (event) => { if (realAt >= 0 || realWaits) { realWaits = false; realAt = event.payload; renderReal(); } });
+
 let account = { signed: false, name: '', avatar: '' };
 // Le compte n'est demandé que pour le multijoueur, ou depuis Réglages ; `gateNext` : la suite, une fois connecté.
 let gateNext = null;
@@ -669,11 +761,11 @@ $('gateGo').addEventListener('click', async () => {
   $('gateGo').disabled = false; renderAccount();
 });
 $('gateQuit').addEventListener('click', () => { gateNext = null; $('gate').hidden = true; });
-$('accOut').addEventListener('click', async () => { if (!account.signed) { openGate(); return; } try { await invoke('account_logout'); } catch (error) { /* rien */ } account = { signed: false, name: '', avatar: '' }; renderAccount(); });
+$('accOut').addEventListener('click', async () => { if (!account.signed) { openGate(); return; } try { await invoke('account_logout'); } catch (error) { /* rien */ } account = { signed: false, name: '', avatar: '' }; mpMay = null; render(); });
 
 let pcInfo = null;
-// Le multijoueur est fermé pour l'instant (voir aussi `MP_OPEN` dans main.rs).
-const MP_OPEN = false;
+// Le multijoueur est ouvert aux comptes de la whitelist (voir aussi `MP_OPEN` dans main.rs).
+const MP_OPEN = true;
 async function refresh() {
   st = await invoke('status');
   if (!pcInfo) { try { pcInfo = await invoke('hardware'); } catch { pcInfo = null; } }
@@ -689,46 +781,50 @@ function setGo(on) {
 }
 
 // Le mode de l'accueil : solo, ou multijoueur sur le serveur de Mirage (le premier que le panel annonce).
-let mode = 'solo', mpTarget = null;
-$('modeSolo').addEventListener('click', () => { mode = 'solo'; render(); });
-$('modeMulti').addEventListener('click', () => { mode = 'multi'; render(); });
+let mode = 'solo', mpTarget = null, mpMay = null, mpAsking = false;
+$('modeSolo').addEventListener('click', () => { mode = 'solo'; $('error').textContent = ''; render(); });
+$('modeMulti').addEventListener('click', () => { mode = 'multi'; $('error').textContent = ''; render(); askAccess(); });
+// La whitelist du serveur : true, false, ou null si le panel n'a pas répondu. Redemandée tant que le multijoueur est choisi.
+async function askAccess() {
+  if (!account.signed || mpAsking) return;
+  mpAsking = true; render();
+  let may = null;
+  try { may = await invoke('mp_access'); } catch (error) { /* pas de réseau */ }
+  mpAsking = false; mpMay = may === true || may === false ? may : null; render();
+}
+setInterval(() => { if (mode === 'multi' && view === 'play' && !busy && mpMay !== true) askAccess(); }, 15000);
 async function askMp() {
-  if (!account.signed && !account.pass) { openGate(askMp); return; }
-  let me = {}, list = [];
+  if (!account.signed) { openGate(async () => { mpMay = null; await askAccess(); if (mpMay === true) askMp(); }); return; }
+  if (mpMay !== true) return;
+  let list = [];
   $('play').disabled = true;
-  try { me = await invoke('mp_get'); } catch (error) { /* pas de nom gardé */ }
   try { list = await invoke('mp_servers'); } catch (error) { list = []; }
   $('play').disabled = false;
   mpTarget = Array.isArray(list) && list.length ? list[0] : null;
   if (!mpTarget) { $('error').textContent = t('mpDown'); return; }
-  $('mpAskServer').textContent = mpTarget.name;
-  $('mpAskName').textContent = account.name || '';
-  if (!mpTarget.password) return joinMp();
-  $('mpAskPass').value = ''; $('mpAskPass').hidden = !mpTarget.password; $('mpAskPassLab').hidden = !mpTarget.password;
-  $('mpAsk').hidden = false;
-  $('mpAskPass').focus();
+  return joinMp();
 }
 async function joinMp() {
   if (!mpTarget || busy) return;
-  $('mpAsk').hidden = true; $('error').textContent = '';
+  $('error').textContent = '';
   busy = true; mpGoing = true; launch = null; pace = null; view = 'play'; setGo(true); render(); renderLaunch();
   try {
-    await invoke('mp_join', { address: mpTarget.address, password: $('mpAskPass').value, name: account.name || '' });
+    await invoke('mp_join', { address: mpTarget.address, name: account.name || '' });
   } catch (error) {
-    busy = false; mpGoing = false; launch = null; setGo(false); render();
-    $('error').textContent = explain(error);
+    busy = false; mpGoing = false; launch = null; setGo(false);
+    // Refusé par la whitelist : la phrase sous le mode le dit déjà, et le bouton se bloque.
+    if (error === 'mp_refused') mpMay = false;
+    render();
+    $('error').textContent = error === 'mp_refused' ? '' : explain(error);
   }
-  $('mpAskPass').value = '';
 }
-$('mpAskGo').addEventListener('click', joinMp);
-$('mpAskNo').addEventListener('click', () => { $('mpAsk').hidden = true; $('mpAskPass').value = ''; });
-$('mpAsk').addEventListener('keydown', (e) => { if (e.key === 'Enter') joinMp(); else if (e.key === 'Escape') $('mpAskNo').click(); });
 
 async function play() {
   if (!st || busy) return;
   if (!st.game_ok) { view = 'settings'; render(); return; }
   $('error').textContent = '';
   if (mode === 'multi') return askMp();
+  if (st.missing) { $('error').textContent = t('err_' + st.missing); return; }
   busy = true; launch = null; pace = null; setGo(true); render(); renderLaunch();
   // Le M se fend, puis le jeu démarre et Mirage se range.
   await new Promise((done) => setTimeout(done, 1500));
@@ -776,13 +872,17 @@ document.addEventListener('contextmenu', (event) => event.preventDefault());
 
 listen('game-ended', async (event) => {
   busy = false; setGo(false);
-  if (mpGoing) { mpGoing = false; launch = null; view = 'play'; $('error').textContent = event.payload.played ? '' : t('err_mp_never'); } else $('error').textContent = event.payload.played ? '' : t('err_never');
+  if (mpGoing) { mpGoing = false; launch = null; view = 'play'; $('error').textContent = event.payload.played ? '' : t('err_mp_never'); } else {
+    // Le moteur a dit pourquoi (Linux) : sa raison, et ses mots à lui.
+    const { why, said: words, played } = event.payload;
+    $('error').textContent = why ? t('err_' + why) + (words ? ' (' + words + ')' : '') : played ? '' : t('err_never');
+  }
   await refresh();
 });
 
 listen('selfupdate', (event) => { selfUp = event.payload; if (st) render(); });
 $('mirCheck').addEventListener('click', () => invoke('self_update'));
-refresh().then(() => { loadAccount(); invoke('engine_update'); invoke('self_update'); });
+refresh().then(() => { loadAccount(); loadReal(); invoke('engine_update'); invoke('self_update'); });
 invoke('home_images').then((list) => { if (Array.isArray(list) && list.every((u) => /^https:\/\/vi\.felicien\.xyz\/files\/slides\/[0-9]+\.(jpg|png)$/.test(u))) { images = list; render(); } }).catch(() => {});
 setTimeout(() => $('intro')?.remove(), 3300);
 

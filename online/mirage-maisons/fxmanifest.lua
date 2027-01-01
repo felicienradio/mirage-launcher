@@ -1,0 +1,11 @@
+fx_version 'cerulean'
+game 'gta6'
+lua54 'yes'
+name 'mirage-maisons'
+description 'Mirage Online : 34 maisons à visiter, acheter et habiter'
+version '1.0.0'
+
+dependency 'mirage-online'
+shared_script 'donnees.lua'
+server_script 'server.lua'
+client_script 'client.lua'

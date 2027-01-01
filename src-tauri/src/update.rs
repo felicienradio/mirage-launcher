@@ -3,6 +3,7 @@
 //! téléchargé, contrôlé (taille et empreinte SHA-256 données par GitHub), puis lancé sans fenêtre ; il remplace
 //! le launcher et le moteur Mirage qu'il contient, et rouvre Mirage.
 
+use crate::plateforme;
 use serde::Deserialize;
 use sha2::{Digest, Sha256};
 use std::fs;
@@ -48,8 +49,11 @@ fn pick(release: Release, current: &str) -> Result<Option<Found>, String> {
         return Ok(None);
     }
     let version = release.tag_name.trim_start_matches('v').to_owned();
-    let name = format!("Mirage-Launcher-Setup-{version}.exe");
-    let asset = release.assets.into_iter().find(|a| a.name == name).ok_or("update_no_file")?;
+    let name = plateforme::update_name(&version);
+    let Some(asset) = release.assets.into_iter().find(|a| a.name == name) else {
+        // Une version sortie sans son AppImage : pas de mise à jour sous Linux, et pas une panne.
+        return if plateforme::LINUX { Ok(None) } else { Err("update_no_file".into()) };
+    };
     let sha256 = asset.digest.as_deref().and_then(|d| d.strip_prefix("sha256:")).filter(|h| h.len() == 64 && h.bytes().all(|b| b.is_ascii_hexdigit())).ok_or("update_no_hash")?.to_lowercase();
     if asset.browser_download_url != format!("{FROM}{}/{name}", release.tag_name) || asset.size == 0 || asset.size > MOST {
         return Err("update_no_file".into());
@@ -86,7 +90,7 @@ pub fn fetch(found: &Found, dir: &Path, progress: &dyn Fn(u64, u64)) -> Result<P
             if n == 0 {
                 break;
             }
-            if first && !buf[..n].starts_with(b"MZ") {
+            if first && !buf[..n].starts_with(plateforme::UPDATE_MAGIC) {
                 return Err("bad_download".into());
             }
             first = false;
@@ -108,7 +112,7 @@ pub fn fetch(found: &Found, dir: &Path, progress: &dyn Fn(u64, u64)) -> Result<P
         let _ = fs::remove_file(&part);
         return Err(e);
     }
-    let file = dir.join(format!("Mirage-Launcher-Setup-{}.exe", found.version));
+    let file = dir.join(plateforme::update_name(&found.version));
     fs::rename(&part, &file).map_err(|e| e.to_string())?;
     Ok(file)
 }
@@ -124,17 +128,18 @@ mod tests {
     #[test]
     fn only_a_newer_checked_installer_from_our_releases_is_taken() {
         let hash = format!("sha256:{}", "ab".repeat(32));
-        let url = format!("{FROM}v0.9.1/Mirage-Launcher-Setup-0.9.1.exe");
-        let good = || release("v0.9.1", "Mirage-Launcher-Setup-0.9.1.exe", Some(&hash), &url);
+        let url = format!("{FROM}v0.9.1/{}", plateforme::update_name("0.9.1"));
+        let good = || release("v0.9.1", &plateforme::update_name("0.9.1"), Some(&hash), &url);
         assert_eq!(pick(good(), "0.9.0").unwrap().unwrap().version, "0.9.1");
         assert!(pick(good(), "0.9.1").unwrap().is_none());
         assert!(pick(good(), "0.10.0").unwrap().is_none());
-        assert!(pick(release("v0.10.0", "Mirage-Launcher-Setup-0.10.0.exe", Some(&hash), &format!("{FROM}v0.10.0/Mirage-Launcher-Setup-0.10.0.exe")), "0.9.9").unwrap().is_some());
+        assert!(pick(release("v0.10.0", &plateforme::update_name("0.10.0"), Some(&hash), &format!("{FROM}v0.10.0/{}", plateforme::update_name("0.10.0"))), "0.9.9").unwrap().is_some());
         // Une version d'essai n'est pas une version.
-        assert!(pick(release("v0.9.1-essai14", "Mirage-Launcher-Setup-0.9.1.exe", Some(&hash), &url), "0.9.0").unwrap().is_none());
+        assert!(pick(release("v0.9.1-essai14", &plateforme::update_name("0.9.1"), Some(&hash), &url), "0.9.0").unwrap().is_none());
         // Sans empreinte, sans le bon fichier ou d'ailleurs : refusé.
-        assert!(pick(release("v0.9.1", "Mirage-Launcher-Setup-0.9.1.exe", None, &url), "0.9.0").is_err());
-        assert!(pick(release("v0.9.1", "autre.exe", Some(&hash), &url), "0.9.0").is_err());
-        assert!(pick(release("v0.9.1", "Mirage-Launcher-Setup-0.9.1.exe", Some(&hash), "https://example.com/Mirage-Launcher-Setup-0.9.1.exe"), "0.9.0").is_err());
+        assert!(pick(release("v0.9.1", &plateforme::update_name("0.9.1"), None, &url), "0.9.0").is_err());
+        let other = pick(release("v0.9.1", "autre.exe", Some(&hash), &url), "0.9.0");
+        assert!(if plateforme::LINUX { matches!(other, Ok(None)) } else { other.is_err() });
+        assert!(pick(release("v0.9.1", &plateforme::update_name("0.9.1"), Some(&hash), &format!("https://example.com/{}", plateforme::update_name("0.9.1"))), "0.9.0").is_err());
     }
 }

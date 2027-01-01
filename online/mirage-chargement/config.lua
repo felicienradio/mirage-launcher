@@ -5,9 +5,9 @@ Config.Tips = {
     'F1 ouvre le menu Mirage : boutique, métiers, livraison, joueurs.',
     'Entrée pour écrire à tout le serveur, N pour parler à ceux qui sont près de toi.',
     'Garde F3 enfoncé pour voir qui est en ville.',
-    'Un salaire tombe toutes les dix minutes, même sans métier.',
-    'Un livreur gagne 25 % de plus sur chaque livraison.',
-    'Abattre un joueur te rend recherché. La police touche 300 $ par étoile.',
+    'M ouvre la carte. Choisis un lieu, le GPS te guide jusqu’à la porte.',
+    'Flèche du haut : ton téléphone, avec tes messages, ta banque et ta carte.',
+    'La paie tombe le premier du mois. Entre-temps, livraisons et missions rapportent.',
 }
 Config.TipSeconds = 7
 Config.Links = {}

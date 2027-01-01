@@ -1,0 +1,35 @@
+@font-face{font-family:Inter;src:url(fonts/Inter-Regular.ttf);font-weight:400}
+@font-face{font-family:Inter;src:url(fonts/Inter-SemiBold.ttf);font-weight:600}
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}
+html,body{height:100%;overflow:hidden;background:#05030a;color:#faf8ff;font:400 1rem Inter,sans-serif;letter-spacing:-.01em;user-select:none}
+button{font:inherit;color:inherit;border:0;background:none;padding:0}
+#ecran{position:absolute;inset:0;background:radial-gradient(ellipse 60% 70% at 70% 35%,#5b32b8aa,transparent 78%),linear-gradient(160deg,#1a0f36,#05030a 75%);transition:opacity 1.2s}#ecran.parti{opacity:0}
+/* Les photos : fondu de l'une à l'autre, et un zoom très lent. */
+#photos,#photos img,#voile{position:absolute;inset:0;width:100%;height:100%}
+#photos{overflow:hidden}
+#photos img{object-fit:cover;opacity:0;transition:opacity 1.8s;animation:zoom 16s linear forwards}#photos img.la{opacity:1}
+#photos img:nth-child(even){animation-name:dezoom}
+@keyframes zoom{from{transform:scale(1.02)}to{transform:scale(1.11)}}@keyframes dezoom{from{transform:scale(1.11)}to{transform:scale(1.02)}}
+#voile{background:linear-gradient(0deg,#07040fF5 0,#0b0618d0 22%,#0b061840 48%,transparent 66%),linear-gradient(90deg,#0b0618b0 0,transparent 55%),linear-gradient(180deg,#07040f99 0,transparent 20%)}
+header{position:absolute;left:4.5rem;right:4.5rem;top:4.2rem;display:flex;align-items:center;gap:.8rem}
+.logo{width:2.7rem;height:2.4rem}.marque{flex:1;font-size:1.9rem;font-weight:600;letter-spacing:-.045em}
+#gens{padding:.45rem 1rem;border-radius:2rem;background:#0f081fb0;border:.06rem solid #e6dcff3a;font-size:.98rem;font-weight:600;color:#e3d6ff}#gens:empty{display:none}
+main{position:absolute;left:4.5rem;bottom:12.2rem;width:56rem}
+h1{font-size:5.4rem;line-height:1.08;letter-spacing:-.055em;font-weight:600;padding-bottom:.08em;background:linear-gradient(172deg,#fff 37%,#dccdff 82%,#ab8fe4);-webkit-background-clip:text;background-clip:text;color:transparent}
+#sous{margin-top:.5rem;font-size:1.35rem;color:#e6def6}#sous:empty{display:none}
+#conseil{margin-top:1.3rem;font-size:1.12rem;line-height:1.45;color:#cfc6e4;min-height:1.6rem;transition:opacity .35s}#conseil.cache{opacity:0}
+footer{position:absolute;left:4.5rem;right:4.5rem;bottom:4.6rem}
+.ligne{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:.9rem}
+#etape{font-size:1.2rem;font-weight:600}#pct{font-size:2rem;font-weight:600;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.barre{height:.42rem;border-radius:1rem;background:#ffffff2b;overflow:hidden}
+#barre{height:100%;width:0;border-radius:1rem;background:linear-gradient(90deg,#8b5cff,#c9a8ff 60%,#fff);box-shadow:0 0 1.4rem #8b5cffcc;transition:width .6s}
+/* La musique */
+#lecteur{position:absolute;right:4.5rem;bottom:12.2rem;display:flex;align-items:center;gap:1.1rem;height:4.6rem;padding:0 1.5rem;border-radius:1.3rem;background:linear-gradient(145deg,#e6daff18,transparent 70%),#0f081fcc;border:.06rem solid #e6dcff3a;box-shadow:0 .6rem 2.4rem #0007}
+.morceau{width:15rem;display:grid;gap:.15rem}.morceau small{font-size:.82rem;color:#c9a8ff;font-weight:600}.morceau b{font-weight:600;font-size:1.05rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#lecteur button{width:2.5rem;height:2.5rem;border-radius:.8rem;display:grid;place-items:center;transition:background .15s}#lecteur button:hover{background:#ffffff1f}
+#lecteur button svg{width:1.55rem;height:1.55rem;fill:currentColor}.muet{display:none}.coupe .muet{display:block}.coupe .son{display:none}
+#volume{width:9rem;height:2.5rem;display:flex;align-items:center}#volume>div{position:relative;width:100%;height:.42rem;border-radius:1rem;background:#ffffff2b}
+#niveau{position:absolute;left:0;top:0;bottom:0;border-radius:1rem;background:linear-gradient(90deg,#8b5cff,#d9c4ff)}#niveau:after{content:"";position:absolute;right:-.55rem;top:50%;width:1.1rem;height:1.1rem;margin-top:-.55rem;border-radius:50%;background:#fff;box-shadow:0 0 1rem #8b5cff}
+/* Le M se remplit au rythme de la musique : neuf colonnes découpées dans sa forme. */
+#ondes{width:3.1rem;height:2.75rem;overflow:visible;transform:scale(var(--b,1));filter:drop-shadow(0 0 .7rem #8b5cffaa)}
+#niveaux rect{transform-box:fill-box;transform-origin:bottom;transform:scaleY(.12)}.coupe #ondes{filter:none;opacity:.7}

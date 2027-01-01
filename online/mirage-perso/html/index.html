@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><title>Personnage</title>
+<script>(function langue(n) { const s = document.createElement('script'); s.src = 'https://cfx-nui-mirage-langue/html/langue.js'; s.onerror = () => { s.remove(); if (n) setTimeout(langue, 200, n - 1); }; document.head.append(s); })(300);</script><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="carte.css"></head>
+<body class="rien">
+<div id="voile"><svg class="m-plein" viewBox="20 40 360 320"><defs><linearGradient id="vg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#9a6bff"/></linearGradient><mask id="vt" maskUnits="userSpaceOnUse" x="-50" y="-50" width="500" height="520"><rect x="-50" y="-50" width="500" height="520" fill="#fff"/><path d="M-50 282.75L450 135.25" stroke="#000" stroke-width="16"/></mask><clipPath id="vc"><polygon points="40,340 40,60 118,60 200,190 282,60 360,60 360,340 284,340 284,196 200,326 116,196 116,340"/></clipPath></defs><g mask="url(#vt)"><polygon points="40,340 40,60 118,60 200,190 282,60 360,60 360,340 284,340 284,196 200,326 116,196 116,340" fill="#c9a8ff" opacity=".2"/><g clip-path="url(#vc)"><g class="eau"><path d="M-400 60 q50 -26 100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 V400 H-400Z" fill="url(#vg)"/></g></g></g></svg><b id="voile-dit"></b></div>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+    <linearGradient id="mg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#b9a4e6"/></linearGradient>
+    <mask id="mm" maskUnits="userSpaceOnUse" x="-50" y="-50" width="500" height="520"><rect x="-50" y="-50" width="500" height="520" fill="#fff"/><path d="M-50 282.75L450 135.25" stroke="#000" stroke-width="16"/></mask>
+    <symbol id="m" viewBox="30 50 340 300"><g mask="url(#mm)"><polygon points="40,340 40,60 118,60 200,190 282,60 360,60 360,340 284,340 284,196 200,326 116,196 116,340" fill="url(#mg)"/></g></symbol>
+</defs></svg>
+<main class="verre">
+  <header><svg class="logo"><use href="#m"/></svg><h1 id="titre"></h1></header>
+  <nav id="onglets"></nav>
+  <div id="vue"></div>
+  <p id="message" role="status"></p>
+  <footer><span class="au-clavier"><kbd>↑</kbd><kbd>↓</kbd> Choisir</span><span class="au-clavier" id="aide-cote"><kbd>←</kbd><kbd>→</kbd> Changer</span><span class="au-clavier" id="aide-tab"><kbd>Tab</kbd> Page</span><span class="au-clavier"><kbd>Entrée</kbd> Valider</span>
+    <span class="a-la-manette"><kbd>✚</kbd> Choisir</span><span class="a-la-manette"><kbd>LB</kbd><kbd>RB</kbd> Onglet</span><span class="a-la-manette"><kbd class="a">A</kbd> Valider</span><span class="a-la-manette"><kbd class="b">B</kbd> Retour</span></footer>
+</main>
+<aside id="cadre"><button data-t="-1" aria-label="Tourner à gauche">↶</button><button data-z="corps">Entier</button><button data-z="buste">Buste</button><button data-z="visage">Visage</button><button data-z="pieds">Pieds</button><button data-t="1" aria-label="Tourner à droite">↷</button></aside>
+<section id="seance" hidden>
+  <div id="viseur"><i></i><i></i><i></i><i></i></div>
+  <p id="seance-dit"></p>
+  <div id="remise" hidden><h2>Ta carte d’identité est prête</h2><div id="la-carte"></div><button id="prendre" class="silver"><kbd class="au-clavier">Entrée</kbd><kbd class="a a-la-manette">A</kbd>Prendre ma carte</button></div>
+  <div id="eclair"></div>
+</section>
+<div id="attente" hidden><svg class="m-plein" viewBox="20 40 360 320"><defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#9a6bff"/></linearGradient><mask id="at" maskUnits="userSpaceOnUse" x="-50" y="-50" width="500" height="520"><rect x="-50" y="-50" width="500" height="520" fill="#fff"/><path d="M-50 282.75L450 135.25" stroke="#000" stroke-width="16"/></mask><clipPath id="ac"><polygon points="40,340 40,60 118,60 200,190 282,60 360,60 360,340 284,340 284,196 200,326 116,196 116,340"/></clipPath></defs><g mask="url(#at)"><polygon points="40,340 40,60 118,60 200,190 282,60 360,60 360,340 284,340 284,196 200,326 116,196 116,340" fill="#c9a8ff" opacity=".2"/><g clip-path="url(#ac)"><g class="eau"><path d="M-400 60 q50 -26 100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 V400 H-400Z" fill="url(#ag)"/></g></g></g></svg>Chargement</div>
+<script src="carte.js"></script><script src="app.js"></script>
+</body>
+</html>

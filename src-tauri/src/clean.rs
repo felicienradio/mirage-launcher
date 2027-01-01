@@ -21,6 +21,10 @@ pub struct Found {
 fn places() -> Vec<(&'static str, &'static str, PathBuf)> {
     let local = dirs::data_local_dir().unwrap_or_default();
     let roaming = dirs::config_dir().unwrap_or_default();
+    if crate::plateforme::LINUX {
+        let cache = dirs::cache_dir().unwrap_or_default();
+        return vec![("pengvin", "PengVIn", local.join("PengVIn")), ("pengvin-cache", "PengVIn · cache", cache.join("PengVIn"))];
+    }
     vec![
         ("vodka", "VODKA", local.join("VODKA")),
         ("vodka-data", "VODKA · jeu préparé et pipelines", local.join("app.skuza.vodka")),

@@ -21,10 +21,9 @@ fn scrub(text: &str) -> String {
             out = out.replace(&home, "~").replace(&home.replace('\\', "/"), "~");
         }
     }
-    if let Ok(user) = std::env::var("USERNAME") {
-        if user.len() > 2 {
-            out = out.replace(&user, "~");
-        }
+    let user = crate::plateforme::user_name();
+    if user.len() > 2 {
+        out = out.replace(&user, "~");
     }
     out.chars().filter(|c| !c.is_control()).take(400).collect()
 }
@@ -131,7 +130,8 @@ pub struct Server {
 /// Les serveurs multijoueur du panel de Mirage ; aucun si le panel ne répond pas.
 pub fn servers() -> Vec<Server> {
     let Ok(c) = crate::engine::client() else { return Vec::new() };
-    let Ok(resp) = c.get(format!("{PANEL}/v1/servers")).timeout(Duration::from_secs(15)).send().and_then(|r| r.error_for_status()) else { return Vec::new() };
+    // (Le panel ne donne l'adresse qu'aux comptes de la whitelist.)
+    let Ok(resp) = c.get(format!("{PANEL}/v1/servers")).bearer_auth(crate::load_config().account_token).timeout(Duration::from_secs(15)).send().and_then(|r| r.error_for_status()) else { return Vec::new() };
     let Ok(list) = resp.json::<Vec<Server>>() else { return Vec::new() };
     list.into_iter().filter(|s| crate::mp::address_ok(&s.address) && !s.name.is_empty() && s.name.chars().count() <= 60 && s.note.chars().count() <= 200).take(50).collect()
 }
